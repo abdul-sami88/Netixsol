@@ -1,0 +1,9 @@
+{
+  "infrastructure_state": {
+    "blocked_ips": [],
+    "disabled_accounts": [],
+    "isolated_hosts": [],
+    "quarantined_emails": []
+  },
+  "actions": {}
+}

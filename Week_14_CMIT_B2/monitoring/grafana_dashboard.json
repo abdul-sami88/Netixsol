@@ -1,0 +1,44 @@
+{
+  "title": "PayRah AI SOC Copilot — Production Telemetry & Drift",
+  "uid": "payrah-soc-copilot",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Pipeline Ingestion Rate (EPS)",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "rate(payrah_events_ingested_total[1m])"}]
+    },
+    {
+      "id": 2,
+      "title": "Low-Value Alert Reduction (%)",
+      "type": "gauge",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "payrah_alert_reduction_percent"}]
+    },
+    {
+      "id": 3,
+      "title": "Feature Concept Drift (PSI)",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 4},
+      "targets": [{"expr": "payrah_feature_psi_score"}]
+    },
+    {
+      "id": 4,
+      "title": "MTTD & MTTR (Minutes)",
+      "type": "bargauge",
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 6},
+      "targets": [{"expr": "payrah_soc_mttd_minutes"}, {"expr": "payrah_soc_mttr_minutes"}]
+    },
+    {
+      "id": 5,
+      "title": "Correlated Incidents by Severity",
+      "type": "piechart",
+      "gridPos": {"x": 12, "y": 4, "w": 12, "h": 6},
+      "targets": [{"expr": "sum by (priority) (payrah_incidents_total)"}]
+    }
+  ]
+}

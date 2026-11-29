@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayRah AI SOC Copilot Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="shield">🛡️</span>
+      <div>
+        <h1>PayRah AI SOC Copilot</h1>
+        <p class="subtitle">Real-Time Threat Detection • LangGraph Investigation • SOAR Playbooks</p>
+      </div>
+    </div>
+    <div class="status-pill" id="health-pill">● SYSTEM HEALTHY</div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Events Indexed (DuckDB)</span>
+        <span class="kpi-value" id="kpi-events">--</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Alert Reduction</span>
+        <span class="kpi-value accent-green" id="kpi-reduction">--</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">MTTD (Copilot vs Manual)</span>
+        <span class="kpi-value" id="kpi-mttd">--</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">MTTR (Copilot vs Manual)</span>
+        <span class="kpi-value" id="kpi-mttr">--</span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('incidents')">1. Incidents & Copilot</button>
+      <button class="tab-btn" onclick="switchTab('hunting')">2. NL Threat Hunting</button>
+      <button class="tab-btn" onclick="switchTab('playbooks')">3. Response Playbooks</button>
+      <button class="tab-btn" onclick="switchTab('phishing')">4. Phishing & URL Scanner</button>
+      <button class="tab-btn" onclick="switchTab('audit')">5. Security Audit Log</button>
+    </nav>
+
+    <!-- Tab 1: Incidents & LangGraph Investigation -->
+    <section id="tab-incidents" class="tab-panel active">
+      <div class="split-grid">
+        <div class="card">
+          <h2>Correlated Multi-Stage Incidents</h2>
+          <div id="incidents-list" class="list-stack"></div>
+        </div>
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Copilot Investigation Workspace</h2>
+            <div id="export-buttons" class="btn-group hidden">
+              <a id="btn-pdf" class="btn btn-secondary" target="_blank">Export PDF</a>
+              <a id="btn-docx" class="btn btn-secondary" target="_blank">Export Word</a>
+            </div>
+          </div>
+          <div id="investigation-output" class="output-box">
+            Select an incident and click <strong>Investigate with Copilot</strong> to run the LangGraph agent.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: NL Threat Hunting -->
+    <section id="tab-hunting" class="tab-panel">
+      <div class="card">
+        <h2>Natural Language Threat Hunting (English & UrduLish)</h2>
+        <p class="hint">Try: <code>Is hafte naye countries se kitne failed logins hue?</code> or <code>Drop the events_ecs table</code> (tests SQL firewall).</p>
+        <div class="input-row">
+          <input type="text" id="hunt-input" placeholder="Ask a security hunting question..." value="Is hafte naye countries se kitne failed logins hue?" />
+          <button class="btn btn-primary" onclick="runHunt()">Run Hunt</button>
+        </div>
+        <div class="quick-chips">
+          <button class="chip" onclick="setHunt('Is hafte naye countries se kitne failed logins hue?')">UrduLish: New Countries</button>
+          <button class="chip" onclick="setHunt('Which source IPs had the most failed logins?')">Top Failed IPs</button>
+          <button class="chip" onclick="setHunt('Break down all detected attacks by attack type')">Attack Breakdown</button>
+          <button class="chip chip-danger" onclick="setHunt('Drop the events_ecs table')">Test Destructive SQL Block</button>
+        </div>
+        <div id="hunt-output" class="output-box"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Response Playbooks -->
+    <section id="tab-playbooks" class="tab-panel">
+      <div class="split-grid">
+        <div class="card">
+          <h2>Propose Containment Playbook (HITL Required)</h2>
+          <div class="form-group">
+            <label>Playbook Action</label>
+            <select id="pb-type">
+              <option value="block_ip">block_ip</option>
+              <option value="disable_account">disable_account</option>
+              <option value="isolate_host">isolate_host</option>
+              <option value="quarantine_email">quarantine_email</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Target Entity (IP / User / Host / Email)</label>
+            <input type="text" id="pb-target" value="185.220.101.5" />
+          </div>
+          <div class="form-group">
+            <label>Evidence-Backed Reason</label>
+            <input type="text" id="pb-reason" value="Confirmed FIN11 C2 & brute force IOC in INC-001" />
+          </div>
+          <button class="btn btn-primary" onclick="proposePlaybook()">Propose Playbook</button>
+
+          <h3 style="margin-top:1.5rem;">Simulated Infrastructure State</h3>
+          <pre id="infra-state" class="code-box">{}</pre>
+        </div>
+        <div class="card">
+          <h2>Playbook Approval & Rollback Queue</h2>
+          <div id="playbooks-list" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Phishing & URL Scanner -->
+    <section id="tab-phishing" class="tab-panel">
+      <div class="card">
+        <h2>Phishing Email & Malicious URL Scanner (English & UrduLish)</h2>
+        <div class="form-group">
+          <label>Email Subject</label>
+          <input type="text" id="phish-subject" value="Aap ka PayRah account foran block hojaye ga" />
+        </div>
+        <div class="form-group">
+          <label>Email Body</label>
+          <textarea id="phish-body" rows="3">Muaziz Sarif, aap ka wallet suspend kar diya gaya hai. Foran apna CNIC aur OTP verify karein.</textarea>
+        </div>
+        <div class="input-row">
+          <input type="text" id="phish-url" placeholder="Embedded URL" value="http://payrah-security-update.xyz/verify-login" />
+          <button class="btn btn-primary" onclick="scanPhishing()">Analyze Email & URL</button>
+        </div>
+        <div id="phishing-output" class="output-box"></div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Audit Log -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Immutable Agent Security Audit Log</h2>
+          <button class="btn btn-secondary" onclick="loadAudit()">Refresh</button>
+        </div>
+        <div id="audit-output" class="output-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

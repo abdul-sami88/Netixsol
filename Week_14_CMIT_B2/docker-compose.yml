@@ -1,0 +1,137 @@
+version: '3.8'
+
+networks:
+  payrah-soc-net:
+    driver: bridge
+
+volumes:
+  redpanda-data:
+  clickhouse-data:
+  opensearch-data:
+
+services:
+  # =========================================================================
+  # 1. High-Performance Message Broker: Redpanda (Kafka API Compatible)
+  # =========================================================================
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.1.8
+    container_name: payrah-redpanda
+    command:
+      - redpanda start
+      - --smp 1
+      - --memory 1G
+      - --reserve-memory 0M
+      - --overprovisioned
+      - --node-id 0
+      - --check=false
+      - --kafka-addr PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
+      - --pandaproxy-addr 0.0.0.0:8082
+      - --advertise-pandaproxy-addr localhost:8082
+    ports:
+      - "9092:9092"
+      - "8082:8082"
+      - "9644:9644"
+    volumes:
+      - redpanda-data:/var/lib/redpanda/data
+    networks:
+      - payrah-soc-net
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -i healthy"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redpanda Web Console for Topic & Consumer Group Visibility
+  redpanda-console:
+    image: docker.redpanda.com/redpandadata/console:v2.5.2
+    container_name: payrah-redpanda-console
+    entrypoint: /bin/sh
+    command: -c "echo \"$$CONSOLE_CONFIG_FILE\" > /tmp/config.yml; /app/console"
+    environment:
+      CONFIG_FILEPATH: /tmp/config.yml
+      CONSOLE_CONFIG_FILE: |
+        kafka:
+          brokers: ["redpanda:29092"]
+        redpanda:
+          adminApi:
+            urls: ["http://redpanda:9644"]
+    ports:
+      - "8080:8080"
+    networks:
+      - payrah-soc-net
+    depends_on:
+      - redpanda
+
+  # =========================================================================
+  # 2. Analytical Columnar Store: ClickHouse
+  # =========================================================================
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3-alpine
+    container_name: payrah-clickhouse
+    ports:
+      - "8123:8123" # HTTP API
+      - "9000:9000" # Native Client
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./storage/clickhouse_schema.sql:/docker-entrypoint-initdb.d/init.sql
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - payrah-soc-net
+
+  # =========================================================================
+  # 3. Security Search & Inverted Index: OpenSearch (Optional SIEM target)
+  # =========================================================================
+  opensearch:
+    image: opensearchproject/opensearch:2.13.0
+    container_name: payrah-opensearch
+    environment:
+      - cluster.name=payrah-soc-cluster
+      - node.name=payrah-soc-node1
+      - discovery.type=single-node
+      - bootstrap.memory_lock=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - DISABLE_SECURITY_PLUGIN=true
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    networks:
+      - payrah-soc-net
+
+  # =========================================================================
+  # 4. AI SOC Copilot FastAPI & Analyst Dashboard
+  # =========================================================================
+  copilot-api:
+    build: .
+    container_name: payrah-copilot-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./docs/reports:/app/docs/reports
+    networks:
+      - payrah-soc-net
+    depends_on:
+      - redpanda
+      - clickhouse
+
+  # =========================================================================
+  # 5. Monitoring: Grafana Dashboards
+  # =========================================================================
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: payrah-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./monitoring/grafana_dashboard.json:/var/lib/grafana/dashboards/payrah.json
+    networks:
+      - payrah-soc-net
