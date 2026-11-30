@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+data/raw/
+data/osrm/
+*.pbf
+*.osrm*
+*.parquet
+*.db
+*.duckdb
+*.graphml
+.pytest_cache/
+outputs/*.html
+!outputs/.gitkeep

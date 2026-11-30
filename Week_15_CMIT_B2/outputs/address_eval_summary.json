@@ -1,0 +1,10 @@
+{
+  "n_addresses": 200,
+  "pct_within_100m": 99.0,
+  "pct_within_250m": 100.0,
+  "pct_within_500m": 100.0,
+  "mean_error_m": 41.52,
+  "median_error_m": 38.47,
+  "p90_error_m": 66.94,
+  "mean_confidence": 0.91
+}

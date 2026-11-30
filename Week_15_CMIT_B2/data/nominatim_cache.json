@@ -1,0 +1,470 @@
+{
+  "27, gulberg iii, Lahore, Pakistan": null,
+  "4, gulberg iii, Lahore, Pakistan": null,
+  "5, gulberg iii, Lahore, Pakistan": null,
+  "22 f gulberg iii near mm alam road, gulberg iii, Lahore, Pakistan": null,
+  "19, block y, gulberg iii, Lahore, Pakistan": null,
+  "26, gulberg ii, Lahore, Pakistan": null,
+  "27, block m, cantt, Lahore, Pakistan": {
+    "lat": 31.489218,
+    "lon": 74.4190734,
+    "display_name": "\u062e\u062f\u0627 \u0628\u062e\u0633 \u06a9\u0627\u0644\u0648\u0646\u06cc \u0628\u0644\u0627\u06a9 \u0627\u06cc\u0645, \u06af\u0648\u06c1\u0627\u0648\u06c1, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "cavalry ground, Lahore, Pakistan": {
+    "lat": 31.5023961,
+    "lon": 74.3691863,
+    "display_name": "Cavalry Ground, \u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 65000, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "12, cantt, Lahore, Pakistan": {
+    "lat": 31.5221005,
+    "lon": 74.3790353,
+    "display_name": "\u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54810, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "5, cantt, Lahore, Pakistan": {
+    "lat": 31.5221005,
+    "lon": 74.3790353,
+    "display_name": "\u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54810, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "johar town, Lahore, Pakistan": {
+    "lat": 31.4616343,
+    "lon": 74.2825191,
+    "display_name": "Johar Town, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0633\u0645\u0633\u0627\u0646\u06cc \u06a9\u06be\u0648\u0626\u06cc, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54782, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "24, block j, johar town, Lahore, Pakistan": null,
+  "27, block m, johar town, Lahore, Pakistan": null,
+  "16, block h, johar town, Lahore, Pakistan": null,
+  "23, johar town, Lahore, Pakistan": {
+    "lat": 31.4625773,
+    "lon": 74.2790146,
+    "display_name": "Johar Town, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0633\u0645\u0633\u0627\u0646\u06cc \u06a9\u06be\u0648\u0626\u06cc, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54782, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "22, block h, model town, Lahore, Pakistan": {
+    "lat": 31.4792967,
+    "lon": 74.3343073,
+    "display_name": "H Block, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "2, model town, Lahore, Pakistan": {
+    "lat": 31.4799637,
+    "lon": 74.3231458,
+    "display_name": "2, Model Town Link Road, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646 \u0628\u0644\u0627\u06a9 \u06a9\u06cc\u0648, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 55800, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "30, block a, garden town, Lahore, Pakistan": null,
+  "10, block g, garden town, Lahore, Pakistan": null,
+  "23, phase 5, dha phase 5, Lahore, Pakistan": {
+    "lat": 31.4630996,
+    "lon": 74.4152947,
+    "display_name": "CCA Phase 5 Road, DHA Phase 5, DHA Phase V, Sultan Colony, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54910, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "1, phase 5 block b, dha phase 5, Lahore, Pakistan": null,
+  "6, phase 5 block y, dha phase 5, Lahore, Pakistan": null,
+  "16, phase 3 block market, dha phase 3, Lahore, Pakistan": null,
+  "13, phase 1 block z, dha phase 1, Lahore, Pakistan": null,
+  "phase 6, dha phase 6, Lahore, Pakistan": {
+    "lat": 31.4759291,
+    "lon": 74.4465502,
+    "display_name": "Spice Bazaar Phase 6 DHA Lahore, Avenue 3, DHA phase 6, Lahore, \u0688\u06cc\u0641\u0646\u0633, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54920, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "bahria town, Lahore, Pakistan": {
+    "lat": 31.3528484,
+    "lon": 74.1683426,
+    "display_name": "bahria town, \u0628\u062d\u0631\u06cc\u06c1 \u0679\u0627\u0624\u0646\u202c\u200e, \u062c\u06af\u06be\u06cc\u0627\u06ba, \u062a\u062d\u0635\u06cc\u0644 \u0631\u0627\u0626\u06d2 \u0648\u0646\u0688, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "4, bahria town, Lahore, Pakistan": {
+    "lat": 31.3775532,
+    "lon": 74.1879688,
+    "display_name": "4, \u0628\u062d\u0631\u06cc\u06c1 \u0679\u0627\u0624\u0646\u202c\u200e, \u062c\u0644\u06cc\u0627\u0646\u06c1, \u062a\u062d\u0635\u06cc\u0644 \u0631\u0627\u0626\u06d2 \u0648\u0646\u0688, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "11, block m, walled city, Lahore, Pakistan": null,
+  "walled city, Lahore, Pakistan": {
+    "lat": 31.5831841,
+    "lon": 74.3184836,
+    "display_name": "\u0627\u0646\u062f\u0631\u0648\u0646 \u0634\u06c1\u0631 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "20, block b, walled city, Lahore, Pakistan": null,
+  "2, anarkali, Lahore, Pakistan": {
+    "lat": 31.5679445,
+    "lon": 74.3074319,
+    "display_name": "\u0627\u0646\u0627\u0631\u06a9\u0644\u06cc\u200e, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54100, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "4, block c, ichhra, Lahore, Pakistan": null,
+  "20, shadman, Lahore, Pakistan": {
+    "lat": 31.5402111,
+    "lon": 74.3269705,
+    "display_name": "\u0634\u0627\u062f\u0645\u0627\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 57760, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "33, township, Lahore, Pakistan": {
+    "lat": 31.4565063,
+    "lon": 74.3200799,
+    "display_name": "Township, 189, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54700, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "17, shahdara, Lahore, Pakistan": {
+    "lat": 31.6229699,
+    "lon": 74.294043,
+    "display_name": "Shahdara Underpass, \u062c\u06cc\u0627 \u0645\u0648\u0633\u06cc\u0670, \u0634\u0627\u06c1\u062f\u0631\u0647 \u0628\u0627\u063a, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54950, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "17, block m, gulberg iii, Lahore, Pakistan": null,
+  "15, block d, gulberg iii, Lahore, Pakistan": null,
+  "5, block d, gulberg iii, Lahore, Pakistan": null,
+  "10, block c, gulberg iii, Lahore, Pakistan": null,
+  "19, gulberg ii, Lahore, Pakistan": null,
+  "11, cantt, Lahore, Pakistan": {
+    "lat": 31.5221005,
+    "lon": 74.3790353,
+    "display_name": "\u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54810, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "9, cavalry ground, Lahore, Pakistan": {
+    "lat": 31.5023961,
+    "lon": 74.3691863,
+    "display_name": "Cavalry Ground, \u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 65000, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "15, cantt, Lahore, Pakistan": {
+    "lat": 31.5221005,
+    "lon": 74.3790353,
+    "display_name": "\u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54810, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "31, cantt, Lahore, Pakistan": {
+    "lat": 31.5221005,
+    "lon": 74.3790353,
+    "display_name": "\u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54810, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "27, block f, johar town, Lahore, Pakistan": null,
+  "26, block f, johar town, Lahore, Pakistan": null,
+  "21, johar town, Lahore, Pakistan": {
+    "lat": 31.4685995,
+    "lon": 74.2693893,
+    "display_name": "Adamjee Life Assurance Co. Ltd., 21-L, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54782, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "27, johar town, Lahore, Pakistan": {
+    "lat": 31.4616343,
+    "lon": 74.2825191,
+    "display_name": "Johar Town, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0633\u0645\u0633\u0627\u0646\u06cc \u06a9\u06be\u0648\u0626\u06cc, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54782, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "1, block c, johar town, Lahore, Pakistan": null,
+  "5, block d, model town, Lahore, Pakistan": {
+    "lat": 31.4895483,
+    "lon": 74.3187117,
+    "display_name": "D Block, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "7 y model town near model town link road, model town, Lahore, Pakistan": null,
+  "5, block g, garden town, Lahore, Pakistan": null,
+  "11, garden town, Lahore, Pakistan": {
+    "lat": 31.5082751,
+    "lon": 74.3232818,
+    "display_name": "Garden Town, \u06af\u0627\u0631\u0688\u0646 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "10, phase 5, dha phase 5, Lahore, Pakistan": {
+    "lat": 31.4630996,
+    "lon": 74.4152947,
+    "display_name": "CCA Phase 5 Road, DHA Phase 5, DHA Phase V, Sultan Colony, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54910, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "22, phase 5 block y, dha phase 5, Lahore, Pakistan": null,
+  "33, phase 5 block b, dha phase 5, Lahore, Pakistan": null,
+  "phase 3 block market, dha phase 3, Lahore, Pakistan": null,
+  "phase 1 block market, dha phase 1, Lahore, Pakistan": null,
+  "21, phase 6, dha phase 6, Lahore, Pakistan": {
+    "lat": 31.4697641,
+    "lon": 74.4370876,
+    "display_name": "Phase 6 Main Bulevard, DHA phase 6, Lahore, \u0686\u0627\u0686\u0648 \u0648\u0627\u0644\u06cc, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54920, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "13, bahria town, Lahore, Pakistan": {
+    "lat": 31.3775903,
+    "lon": 74.1901406,
+    "display_name": "13, \u0628\u062d\u0631\u06cc\u06c1 \u0679\u0627\u0624\u0646\u202c\u200e, \u062c\u0644\u06cc\u0627\u0646\u06c1, \u062a\u062d\u0635\u06cc\u0644 \u0631\u0627\u0626\u06d2 \u0648\u0646\u0688, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "16, block h, bahria town, Lahore, Pakistan": {
+    "lat": 31.3892182,
+    "lon": 74.1766024,
+    "display_name": "H Block, \u0628\u062d\u0631\u06cc\u06c1 \u0679\u0627\u0624\u0646\u202c\u200e, \u0628\u06be\u0679\u06cc \u0648\u0627\u0644, \u062a\u062d\u0635\u06cc\u0644 \u0631\u0627\u0626\u06d2 \u0648\u0646\u0688, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 53720, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "28, block z, walled city, Lahore, Pakistan": null,
+  "32, block j, walled city, Lahore, Pakistan": null,
+  "4, block h, anarkali, Lahore, Pakistan": null,
+  "2, block g, ichhra, Lahore, Pakistan": null,
+  "11, block z, shadman, Lahore, Pakistan": null,
+  "2, block g, township, Lahore, Pakistan": null,
+  "20, shahdara, Lahore, Pakistan": {
+    "lat": 31.6325399,
+    "lon": 74.313318,
+    "display_name": "Band Road Shahdara Town, \u062c\u06cc\u0627 \u0645\u0648\u0633\u06cc\u0670, \u0634\u0627\u06c1\u062f\u0631\u0647 \u0628\u0627\u063a, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54950, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "29, block b, gulberg iii, Lahore, Pakistan": null,
+  "29, gulberg iii, Lahore, Pakistan": null,
+  "27, block j, gulberg iii, Lahore, Pakistan": null,
+  "19, block d, gulberg iii, Lahore, Pakistan": null,
+  "14, block k, gulberg iii, Lahore, Pakistan": null,
+  "17, gulberg ii, Lahore, Pakistan": null,
+  "13, block k, cantt, Lahore, Pakistan": {
+    "lat": 31.4900084,
+    "lon": 74.4200969,
+    "display_name": "\u062e\u062f\u0627 \u0628\u062e\u0633 \u06a9\u0627\u0644\u0648\u0646\u06cc \u0628\u0644\u0627\u06a9 \u06a9\u06d2, \u06af\u0648\u06c1\u0627\u0648\u06c1, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "11, cavalry ground, Lahore, Pakistan": {
+    "lat": 31.5023961,
+    "lon": 74.3691863,
+    "display_name": "Cavalry Ground, \u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 65000, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "12, block g, cantt, Lahore, Pakistan": {
+    "lat": 31.5032268,
+    "lon": 74.3427577,
+    "display_name": "G Block, \u0648\u0627\u0644\u0679\u0646 \u0641\u06cc\u0644\u0688, \u06af\u0644\u0628\u0631\u06af, \u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54660, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "28, block h, cantt, Lahore, Pakistan": {
+    "lat": 31.4956005,
+    "lon": 74.4146746,
+    "display_name": "\u06af\u0644\u0634\u0646 \u0639\u0644\u06cc \u06a9\u0627\u0644\u0648\u0646\u06cc \u0628\u0644\u0627\u06a9 \u0627\u06cc\u0686, Keer, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "25, block a, johar town, Lahore, Pakistan": null,
+  "21, block j, johar town, Lahore, Pakistan": null,
+  "32, block k, johar town, Lahore, Pakistan": null,
+  "9, block k, johar town, Lahore, Pakistan": null,
+  "20, block a, johar town, Lahore, Pakistan": null,
+  "model town, Lahore, Pakistan": {
+    "lat": 31.4729999,
+    "lon": 74.3108542,
+    "display_name": "Model Town, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646 \u0628\u0644\u0627\u06a9 \u0627\u06cc\u0646, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 55800, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "32, block y, model town, Lahore, Pakistan": null,
+  "23, garden town, Lahore, Pakistan": {
+    "lat": 31.49945,
+    "lon": 74.318972,
+    "display_name": "23, Aiback Block, \u0627\u06cc\u0628\u06a9 \u0628\u0644\u0627\u06a9, \u06af\u0627\u0631\u0688\u0646 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54600, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "12, garden town, Lahore, Pakistan": {
+    "lat": 31.5082751,
+    "lon": 74.3232818,
+    "display_name": "Garden Town, \u06af\u0627\u0631\u0688\u0646 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "13, phase 5 block h, dha phase 5, Lahore, Pakistan": null,
+  "32, phase 5, dha phase 5, Lahore, Pakistan": {
+    "lat": 31.4630996,
+    "lon": 74.4152947,
+    "display_name": "CCA Phase 5 Road, DHA Phase 5, DHA Phase V, Sultan Colony, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54910, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "19, phase 5, dha phase 5, Lahore, Pakistan": {
+    "lat": 31.4630996,
+    "lon": 74.4152947,
+    "display_name": "CCA Phase 5 Road, DHA Phase 5, DHA Phase V, Sultan Colony, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54910, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "13, phase 3 block market, dha phase 3, Lahore, Pakistan": null,
+  "5, phase 1 block market, dha phase 1, Lahore, Pakistan": null,
+  "29, block g, bahria town, Lahore, Pakistan": null,
+  "11, bahria town, Lahore, Pakistan": {
+    "lat": 31.3855529,
+    "lon": 74.1862095,
+    "display_name": "11, \u0628\u062d\u0631\u06cc\u06c1 \u0679\u0627\u0624\u0646\u202c\u200e, \u0628\u06be\u0679\u06cc \u0648\u0627\u0644, \u062a\u062d\u0635\u06cc\u0644 \u0631\u0627\u0626\u06d2 \u0648\u0646\u0688, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "34, walled city, Lahore, Pakistan": {
+    "lat": 31.5831841,
+    "lon": 74.3184836,
+    "display_name": "\u0627\u0646\u062f\u0631\u0648\u0646 \u0634\u06c1\u0631 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "4, walled city, Lahore, Pakistan": {
+    "lat": 31.5831841,
+    "lon": 74.3184836,
+    "display_name": "\u0627\u0646\u062f\u0631\u0648\u0646 \u0634\u06c1\u0631 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "anarkali, Lahore, Pakistan": {
+    "lat": 31.5763481,
+    "lon": 74.3130219,
+    "display_name": "Anarkali, \u0633\u0631\u06a9\u0644\u0631 \u0631\u0648\u0688, \u06af\u0631\u0648 \u0627\u0631\u062c\u0646 \u0646\u06af\u0631, \u0627\u064f\u0631\u062f\u0648 \u0628\u0627\u0632\u0627\u0631, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54100, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "23, block y, ichhra, Lahore, Pakistan": null,
+  "shadman, Lahore, Pakistan": {
+    "lat": 31.5343136,
+    "lon": 74.3303171,
+    "display_name": "Shadman, Shadman Colony, \u0634\u0627\u062f\u0645\u0627\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 57760, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "township, Lahore, Pakistan": {
+    "lat": 31.4565063,
+    "lon": 74.3200799,
+    "display_name": "Township, 189, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54700, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "24, shahdara, Lahore, Pakistan": {
+    "lat": 31.6325399,
+    "lon": 74.313318,
+    "display_name": "Band Road Shahdara Town, \u062c\u06cc\u0627 \u0645\u0648\u0633\u06cc\u0670, \u0634\u0627\u06c1\u062f\u0631\u0647 \u0628\u0627\u063a, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54950, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "22, gulberg iii, Lahore, Pakistan": null,
+  "7, block a, gulberg iii, Lahore, Pakistan": null,
+  "21, block h, gulberg iii, Lahore, Pakistan": null,
+  "31 g gulberg iii near mm alam road, gulberg iii, Lahore, Pakistan": null,
+  "7, gulberg iii, Lahore, Pakistan": null,
+  "22, block y, gulberg ii, Lahore, Pakistan": null,
+  "11, block g, cantt, Lahore, Pakistan": {
+    "lat": 31.5032268,
+    "lon": 74.3427577,
+    "display_name": "G Block, \u0648\u0627\u0644\u0679\u0646 \u0641\u06cc\u0644\u0688, \u06af\u0644\u0628\u0631\u06af, \u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54660, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "32, block b, cavalry ground, Lahore, Pakistan": null,
+  "17, block b, cantt, Lahore, Pakistan": {
+    "lat": 31.5436579,
+    "lon": 74.3856809,
+    "display_name": "Block 17, 17, Askari 1, \u0635\u062f\u0631, \u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54810, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "15, johar town, Lahore, Pakistan": {
+    "lat": 31.4625773,
+    "lon": 74.2790146,
+    "display_name": "Johar Town, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0633\u0645\u0633\u0627\u0646\u06cc \u06a9\u06be\u0648\u0626\u06cc, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54782, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "11, block z, johar town, Lahore, Pakistan": null,
+  "8, block b, johar town, Lahore, Pakistan": {
+    "lat": 31.4710405,
+    "lon": 74.2724564,
+    "display_name": "Johar Town L Block, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0631\u0633\u0648\u0644 \u067e\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54780, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "23, block j, johar town, Lahore, Pakistan": null,
+  "19, johar town, Lahore, Pakistan": {
+    "lat": 31.4712337,
+    "lon": 74.2809038,
+    "display_name": "Johar Town, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0633\u0645\u0633\u0627\u0646\u06cc \u06a9\u06be\u0648\u0626\u06cc, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54782, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "18, block k, model town, Lahore, Pakistan": {
+    "lat": 31.4857231,
+    "lon": 74.312556,
+    "display_name": "K Block, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "29, model town, Lahore, Pakistan": {
+    "lat": 31.4755914,
+    "lon": 74.311068,
+    "display_name": "Model Town, N Block, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 55800, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "29, block m, garden town, Lahore, Pakistan": null,
+  "6, block k, garden town, Lahore, Pakistan": null,
+  "29, phase 5, dha phase 5, Lahore, Pakistan": {
+    "lat": 31.4630996,
+    "lon": 74.4152947,
+    "display_name": "CCA Phase 5 Road, DHA Phase 5, DHA Phase V, Sultan Colony, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54910, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "21, phase 5 block k, dha phase 5, Lahore, Pakistan": null,
+  "phase 5, dha phase 5, Lahore, Pakistan": {
+    "lat": 31.4556796,
+    "lon": 74.413898,
+    "display_name": "154/5, DHA Phase 5 Block J, DHA Phase 5, DHA Phase V, Sultan Colony, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54910, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "24, phase 3 block market, dha phase 3, Lahore, Pakistan": null,
+  "8, phase 1 block m, dha phase 1, Lahore, Pakistan": null,
+  "29, phase 6, dha phase 6, Lahore, Pakistan": {
+    "lat": 31.4697641,
+    "lon": 74.4370876,
+    "display_name": "Phase 6 Main Bulevard, DHA phase 6, Lahore, \u0686\u0627\u0686\u0648 \u0648\u0627\u0644\u06cc, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54920, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "34, block j, bahria town, Lahore, Pakistan": null,
+  "6, block d, walled city, Lahore, Pakistan": null,
+  "8, block c, walled city, Lahore, Pakistan": null,
+  "17, block a, walled city, Lahore, Pakistan": null,
+  "22, block h, anarkali, Lahore, Pakistan": null,
+  "2, ichhra, Lahore, Pakistan": {
+    "lat": 31.5297476,
+    "lon": 74.3132286,
+    "display_name": "Ichhra, \u0646\u0626\u06cc \u0634\u0627\u06c1 \u06a9\u0645\u0627\u0644 \u06a9\u0627\u0644\u0648\u0646\u06cc, \u0627\u0686\u06be\u0631\u06c1\u200e, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "29, shadman, Lahore, Pakistan": {
+    "lat": 31.5402111,
+    "lon": 74.3269705,
+    "display_name": "\u0634\u0627\u062f\u0645\u0627\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 57760, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "18, township, Lahore, Pakistan": {
+    "lat": 31.4565063,
+    "lon": 74.3200799,
+    "display_name": "Township, 189, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54700, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "12, shahdara, Lahore, Pakistan": {
+    "lat": 31.6325399,
+    "lon": 74.313318,
+    "display_name": "Band Road Shahdara Town, \u062c\u06cc\u0627 \u0645\u0648\u0633\u06cc\u0670, \u0634\u0627\u06c1\u062f\u0631\u0647 \u0628\u0627\u063a, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54950, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "14, gulberg iii, Lahore, Pakistan": null,
+  "12, block d, gulberg iii, Lahore, Pakistan": null,
+  "16, block g, gulberg iii, Lahore, Pakistan": null,
+  "10 c gulberg iii near mm alam road, gulberg iii, Lahore, Pakistan": null,
+  "25, gulberg ii, Lahore, Pakistan": null,
+  "cantt, Lahore, Pakistan": {
+    "lat": 31.5221005,
+    "lon": 74.3790353,
+    "display_name": "\u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54810, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "23, cavalry ground, Lahore, Pakistan": {
+    "lat": 31.5018706,
+    "lon": 74.3649704,
+    "display_name": "Askari Bank, 23, Commercial Area Cavalry Ground, Cavalry Ground, \u0644\u0627\u06c1\u0648\u0631 \u06a9\u06cc\u0646\u0679, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 65000, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "16, johar town, Lahore, Pakistan": {
+    "lat": 31.4589136,
+    "lon": 74.2984297,
+    "display_name": "16 B3, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "3, block c, johar town, Lahore, Pakistan": null,
+  "28, block c, johar town, Lahore, Pakistan": null,
+  "31 j model town near model town link road, model town, Lahore, Pakistan": null,
+  "14, block b, garden town, Lahore, Pakistan": {
+    "lat": 31.5075057,
+    "lon": 74.3267866,
+    "display_name": "\u06af\u0627\u0631\u0688\u0646 \u0679\u0627\u0624\u0646 \u06af\u0627\u0631\u0688\u0646 \u0628\u0644\u0627\u06a9, \u06af\u0627\u0631\u0688\u0646 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "3, phase 5, dha phase 5, Lahore, Pakistan": {
+    "lat": 31.4553113,
+    "lon": 74.4137424,
+    "display_name": "254/3, DHA Phase 5 Block J, DHA Phase 5, DHA Phase V, Sultan Colony, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54910, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "34, phase 5 block j, dha phase 5, Lahore, Pakistan": null,
+  "20, phase 5, dha phase 5, Lahore, Pakistan": {
+    "lat": 31.4630996,
+    "lon": 74.4152947,
+    "display_name": "CCA Phase 5 Road, DHA Phase 5, DHA Phase V, Sultan Colony, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54910, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "14, phase 3 block market, dha phase 3, Lahore, Pakistan": null,
+  "13, phase 1 block a, dha phase 1, Lahore, Pakistan": null,
+  "16, phase 6 block z, dha phase 6, Lahore, Pakistan": null,
+  "31, block f, bahria town, Lahore, Pakistan": null,
+  "11, block y, walled city, Lahore, Pakistan": null,
+  "30, block a, walled city, Lahore, Pakistan": null,
+  "27, anarkali, Lahore, Pakistan": {
+    "lat": 31.5679445,
+    "lon": 74.3074319,
+    "display_name": "\u0627\u0646\u0627\u0631\u06a9\u0644\u06cc\u200e, \u0644\u0627\u06c1\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54100, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "ichhra, Lahore, Pakistan": {
+    "lat": 31.5297476,
+    "lon": 74.3132286,
+    "display_name": "Ichhra, \u0646\u0626\u06cc \u0634\u0627\u06c1 \u06a9\u0645\u0627\u0644 \u06a9\u0627\u0644\u0648\u0646\u06cc, \u0627\u0686\u06be\u0631\u06c1\u200e, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "7, block c, shadman, Lahore, Pakistan": null,
+  "33, block m, township, Lahore, Pakistan": null,
+  "33, block k, shahdara, Lahore, Pakistan": null,
+  "3, gulberg iii, Lahore, Pakistan": null,
+  "2, block y, gulberg iii, Lahore, Pakistan": null,
+  "24, block g, gulberg iii, Lahore, Pakistan": null,
+  "15, block b, gulberg iii, Lahore, Pakistan": null,
+  "1, block b, gulberg iii, Lahore, Pakistan": null,
+  "15 h gulberg ii near hali road, gulberg ii, Lahore, Pakistan": null,
+  "11, block j, cantt, Lahore, Pakistan": {
+    "lat": 31.4907448,
+    "lon": 74.4207982,
+    "display_name": "\u062e\u062f\u0627 \u0628\u062e\u0633 \u06a9\u0627\u0644\u0648\u0646\u06cc \u0628\u0644\u0627\u06a9 \u062c\u06d2, \u06af\u0648\u06c1\u0627\u0648\u06c1, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u06a9\u0646\u0679\u0648\u0646\u0645\u0646\u0679, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "8, block k, cavalry ground, Lahore, Pakistan": null,
+  "2, block b, johar town, Lahore, Pakistan": {
+    "lat": 31.4710405,
+    "lon": 74.2724564,
+    "display_name": "Johar Town L Block, \u062c\u0648\u06c1\u0631 \u0679\u0627\u0624\u0646, \u0631\u0633\u0648\u0644 \u067e\u0648\u0631, \u062a\u062d\u0635\u06cc\u0644 \u0644\u0627\u06c1\u0648\u0631 \u0634\u06c1\u0631, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, 54780, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "20, block c, johar town, Lahore, Pakistan": null,
+  "30, block h, johar town, Lahore, Pakistan": null,
+  "30, block d, johar town, Lahore, Pakistan": null,
+  "15, block j, model town, Lahore, Pakistan": {
+    "lat": 31.4975118,
+    "lon": 74.3293161,
+    "display_name": "\u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646 \u0628\u0644\u0627\u06a9 \u062c\u06d2, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "12, block f, model town, Lahore, Pakistan": {
+    "lat": 31.47895,
+    "lon": 74.3198194,
+    "display_name": "F Block, \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "garden town, Lahore, Pakistan": {
+    "lat": 31.5082751,
+    "lon": 74.3232818,
+    "display_name": "Garden Town, \u06af\u0627\u0631\u0688\u0646 \u0679\u0627\u0624\u0646, \u062a\u062d\u0635\u06cc\u0644 \u0645\u0627\u0688\u0644 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0644\u0627\u06c1\u0648\u0631, \u0644\u0627\u06c1\u0648\u0631 \u0688\u0648\u06cc\u0698\u0646, \u067e\u0646\u062c\u0627\u0628, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646"
+  },
+  "21, block c, garden town, Lahore, Pakistan": null
+}
