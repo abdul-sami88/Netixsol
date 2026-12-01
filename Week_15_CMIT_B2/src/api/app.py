@@ -87,11 +87,9 @@ def dashboard() -> str:
   </div>
 
   <div class="card">
-    <h3>Interactive Geospatial Maps &amp; Live API</h3>
-    <a class="btn" href="/maps/order-heatmap" target="_blank">Order Demand Heatmap (H3 Res-8)</a>
-    <a class="btn" href="/maps/hotspots" target="_blank">Late &amp; COD Refusal Hotspots</a>
-    <a class="btn alt" href="/docs" target="_blank">FastAPI Swagger Docs (/docs)</a>
-    <a class="btn alt" href="/api/summary" target="_blank">JSON Summary (/api/summary)</a>
+    <h3>Interactive Geospatial Maps</h3>
+    <a class="btn" href="/maps/order-heatmap">Order Demand Heatmap (H3 Res-8)</a>
+    <a class="btn" href="/maps/hotspots">Late &amp; COD Refusal Hotspots</a>
   </div>
 
   <div class="card">
