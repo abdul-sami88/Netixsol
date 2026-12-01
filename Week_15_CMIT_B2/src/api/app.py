@@ -11,10 +11,12 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
-from src.config import DATA_DIR, HUBS, OUTPUTS_DIR, OSRM_URL
+from src.config import DATA_DIR, HUBS, OUTPUTS_DIR, OSRM_URL, ROOT_DIR
 from src.address.geocoder import LahoreGeocoder
 from src.indexing.h3_utils import explain_h3_resolution
 from src.geo_math import haversine_m
+from src.models.eta_model import format_customer_eta_range, update_live_eta
+from src.models.cod_risk import assign_cod_risk_action
 
 app = FastAPI(
     title="RaftarExpress Lahore — AI Last-Mile Logistics Platform",
@@ -55,6 +57,12 @@ def _get_routing_engine():
 @app.get("/", response_class=HTMLResponse)
 def dashboard() -> str:
     addr_eval = json.loads((OUTPUTS_DIR / "address_eval_summary.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "address_eval_summary.json").exists() else {}
+    day2 = json.loads((OUTPUTS_DIR / "day2_metrics.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "day2_metrics.json").exists() else {}
+    comp_path = OUTPUTS_DIR / "straight_vs_road_comparison.csv"
+    circuity = round(float(pd.read_csv(comp_path)["circuity_factor"].mean()), 3) if comp_path.exists() else 0.0
+    eta_mae = day2.get("eta", {}).get("model_comparison", {}).get("lightgbm", {}).get("mae_min", "N/A")
+    wape_lgb = day2.get("demand_forecast", {}).get("overall", {}).get("lightgbm_wape_pct", "N/A")
+    wait_saved = day2.get("prep_time", {}).get("wait_saved_per_order_min", "N/A")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,20 +78,28 @@ def dashboard() -> str:
     .kpi .val {{ font-size: 1.6rem; font-weight: 700; color: #2563eb; }}
     .kpi .lbl {{ font-size: 0.85rem; color: #64748b; }}
     .card {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 18px; }}
-    .btn {{ display: inline-block; margin: 6px 8px 0 0; padding: 9px 15px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }}
-    .btn.alt {{ background: #0f172a; }}
-    img {{ max-width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 10px; }}
+    .btn {{ display: inline-block; margin: 6px 8px 0 0; padding: 9px 15px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }}
+    .btn:hover {{ background: #1d4ed8; }}
+    .pred-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 12px; }}
+    .pred-box {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }}
+    .pred-box h4 {{ margin: 0 0 8px 0; color: #0f172a; }}
+    .pred-box label {{ display: block; font-size: 0.8rem; color: #475569; margin-top: 6px; }}
+    .pred-box input, .pred-box select {{ width: 100%; box-sizing: border-box; padding: 6px 8px; margin-top: 2px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.85rem; }}
+    .pred-out {{ margin-top: 10px; padding: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.8rem; font-family: monospace; white-space: pre-wrap; min-height: 44px; color: #0f172a; }}
+    .chart-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin-top: 12px; }}
+    .chart-card {{ border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #fff; }}
+    .chart-card img {{ width: 100%; height: 320px; object-fit: contain; display: block; }}
   </style>
 </head>
 <body>
   <h1>RaftarExpress Lahore — AI Last-Mile Logistics Platform</h1>
-  <p class="sub">Day 1: Geospatial Foundation, Routing, H3 Indexing, Address Intelligence &amp; 60-Day EDA (OpenStreetMap + Synthetic Data)</p>
+  <p class="sub">Day 1 &amp; Day 2: Geospatial Foundation, Routing, H3 Indexing, Address Intelligence, ETA, Demand &amp; COD Risk</p>
 
   <div class="grid">
-    <div class="kpi"><div class="val">1,718,813</div><div class="lbl">60-Day Orders (800 Riders, 7 Hubs)</div></div>
-    <div class="kpi"><div class="val">1.529&times;</div><div class="lbl">Mean Road Circuity (333k OSM Nodes)</div></div>
-    <div class="kpi"><div class="val">{addr_eval.get('pct_within_100m', 87.5)}%</div><div class="lbl">Address Geocoding &le; 100m (Unseen POIs)</div></div>
-    <div class="kpi"><div class="val">H3 Res 8 / 9</div><div class="lbl">728 Active Dispatch Hexagons</div></div>
+    <div class="kpi"><div class="val">{circuity}&times;</div><div class="lbl">Mean Road Circuity (200 OSM Pairs)</div></div>
+    <div class="kpi"><div class="val">{addr_eval.get('pct_within_100m', 'N/A')}%</div><div class="lbl">Address Geocoding &le; 100m (Unseen POIs)</div></div>
+    <div class="kpi"><div class="val">{eta_mae} min</div><div class="lbl">LightGBM ETA MAE (vs 13.53m Baseline)</div></div>
+    <div class="kpi"><div class="val">{wape_lgb}% WAPE</div><div class="lbl">24h H3 Demand Forecast ({wait_saved}m Wait Saved)</div></div>
   </div>
 
   <div class="card">
@@ -93,11 +109,99 @@ def dashboard() -> str:
   </div>
 
   <div class="card">
-    <h3>Geospatial EDA Charts</h3>
-    <img src="/outputs/chart_delivery_time_by_area.png" alt="Delivery Time by Area" />
-    <img src="/outputs/chart_rider_utilisation.png" alt="Rider Utilisation" />
-    <img src="/outputs/chart_supply_vs_demand_peaks.png" alt="Supply vs Demand Peaks" />
+    <h3>Live AI Predictions</h3>
+    <div class="pred-grid">
+      <div class="pred-box">
+        <h4>Address Intelligence</h4>
+        <label>Raw Lahore Address</label>
+        <input id="addr_q" value="H#42, St#7, JT nr Expo Centre, Lhr" />
+        <button class="btn" onclick="runGeocode()">Geocode Address</button>
+        <div id="addr_out" class="pred-out">Click to parse &amp; geocode...</div>
+      </div>
+
+      <div class="pred-box">
+        <h4>ETA &amp; Confidence Range</h4>
+        <label>Road Distance (km)</label>
+        <input id="eta_dist" type="number" step="0.5" value="6.5" />
+        <label>Hour (0–23)</label>
+        <input id="eta_hr" type="number" min="0" max="23" value="20" />
+        <label>Stops Before</label>
+        <input id="eta_stops" type="number" min="0" max="5" value="1" />
+        <button class="btn" onclick="runEta()">Predict ETA</button>
+        <div id="eta_out" class="pred-out">Click for P50/P90 range...</div>
+      </div>
+
+      <div class="pred-box">
+        <h4>COD Refusal Risk</h4>
+        <label>Lahore Zone</label>
+        <select id="cod_zone">
+          <option>Ichhra</option><option>Walled City</option><option>Shahdara</option>
+          <option>Gulberg III</option><option>Johar Town</option><option>DHA Phase 5</option>
+        </select>
+        <label>Order Value (PKR)</label>
+        <input id="cod_val" type="number" step="100" value="4500" />
+        <button class="btn" onclick="runCod()">Assess COD Risk</button>
+        <div id="cod_out" class="pred-out">Click for risk tier &amp; action...</div>
+      </div>
+
+      <div class="pred-box">
+        <h4>Prep-Time &amp; Dispatch</h4>
+        <label>Hour (0–23)</label>
+        <input id="prep_hr" type="number" min="0" max="23" value="20" />
+        <label>Order Value (PKR)</label>
+        <input id="prep_val" type="number" step="100" value="2500" />
+        <label>Sale Day (0 or 1)</label>
+        <input id="prep_sale" type="number" min="0" max="1" value="0" />
+        <button class="btn" onclick="runPrep()">Predict Prep &amp; Delay</button>
+        <div id="prep_out" class="pred-out">Click for dispatch delay...</div>
+      </div>
+    </div>
   </div>
+
+  <div class="card">
+    <h3>Geospatial EDA &amp; Day 2 Model Evaluation Charts</h3>
+    <div class="chart-grid">
+      <div class="chart-card"><img src="/outputs/chart_delivery_time_by_area.png" alt="Delivery Time by Area" /></div>
+      <div class="chart-card"><img src="/outputs/chart_rider_utilisation.png" alt="Rider Utilisation" /></div>
+      <div class="chart-card"><img src="/outputs/chart_supply_vs_demand_peaks.png" alt="Supply vs Demand Peaks" /></div>
+      <div class="chart-card"><img src="/outputs/day2_eta_comparison.png" alt="Day 2 ETA Model Comparison" /></div>
+      <div class="chart-card"><img src="/outputs/day2_demand_forecast.png" alt="Day 2 24h Demand Forecast" /></div>
+      <div class="chart-card"><img src="/outputs/day2_cod_shap.png" alt="Day 2 COD Risk SHAP" /></div>
+      <div class="chart-card"><img src="/outputs/day2_prep_wait_savings.png" alt="Day 2 Prep Wait Savings" /></div>
+    </div>
+  </div>
+
+  <script>
+    async function runGeocode() {{
+      const q = encodeURIComponent(document.getElementById('addr_q').value);
+      const r = await fetch(`/api/address/geocode?q=${{q}}`);
+      const d = await r.json();
+      document.getElementById('addr_out').textContent = `(${{d.lat}}, ${{d.lon}}) | conf=${{d.confidence}} | ${{d.geocode_source}}`;
+    }}
+    async function runEta() {{
+      const dist = document.getElementById('eta_dist').value;
+      const hr = document.getElementById('eta_hr').value;
+      const stops = document.getElementById('eta_stops').value;
+      const r = await fetch(`/api/eta/predict?road_distance_km=${{dist}}&hour=${{hr}}&stops_before=${{stops}}`);
+      const d = await r.json();
+      document.getElementById('eta_out').textContent = `Range: ${{d.customer_range}} (P50=${{d.p50_min}}m, P90=${{d.p90_min}}m)`;
+    }}
+    async function runCod() {{
+      const z = encodeURIComponent(document.getElementById('cod_zone').value);
+      const v = document.getElementById('cod_val').value;
+      const r = await fetch(`/api/cod/risk?zone=${{z}}&order_value_pkr=${{v}}`);
+      const d = await r.json();
+      document.getElementById('cod_out').textContent = `${{d.risk_tier}} (score=${{d.cod_refusal_score}})\\n${{d.action}}`;
+    }}
+    async function runPrep() {{
+      const hr = document.getElementById('prep_hr').value;
+      const v = document.getElementById('prep_val').value;
+      const s = document.getElementById('prep_sale').value;
+      const r = await fetch(`/api/prep/predict?hour=${{hr}}&order_value_pkr=${{v}}&is_sale_day=${{s}}`);
+      const d = await r.json();
+      document.getElementById('prep_out').textContent = `Prep: ${{d.predicted_prep_min}}m | Hold rider: ${{d.recommended_dispatch_delay_min}}m`;
+    }}
+  </script>
 </body>
 </html>"""
 
@@ -165,4 +269,129 @@ def api_route(
         "haversine_m": round(hav_m, 2),
         "circuity_factor": 1.529,
         "backend": "circuity_1.529_fallback",
+    }
+
+
+@app.get("/api/eta/predict")
+def api_eta_predict(
+    road_distance_km: float = Query(6.5),
+    hour: int = Query(20),
+    is_rain_day: int = Query(0),
+    is_sale_day: int = Query(0),
+    is_ramadan: int = Query(0),
+    zone_congestion: float = Query(1.25),
+    prep_time_min: float = Query(15.0),
+    stops_before: int = Query(1),
+) -> dict:
+    import joblib
+    bundle = joblib.load(ROOT_DIR / "models" / "eta_models.joblib")
+    row = pd.DataFrame([{
+        "road_distance_km": road_distance_km,
+        "straight_line_km": round(road_distance_km / 1.45, 2),
+        "circuity": 1.45,
+        "hour": hour,
+        "day_of_week": 4,
+        "is_weekend": 1,
+        "is_rain_day": is_rain_day,
+        "is_sale_day": is_sale_day,
+        "is_ramadan": is_ramadan,
+        "zone_congestion": zone_congestion,
+        "prep_time_min": prep_time_min,
+        "rider_hist_speed_kmh": 24.0,
+        "rider_hist_orders": 120.0,
+        "stops_before": stops_before,
+    }])[bundle["features"]]
+    p50 = float(bundle["q_models"]["p50"].predict(row)[0])
+    p90 = max(p50, float(bundle["q_models"]["p90"].predict(row)[0]))
+    return {
+        "p50_min": round(p50, 1),
+        "p90_min": round(p90, 1),
+        "customer_range": format_customer_eta_range(p50, p90),
+        "live_update_at_50pct": update_live_eta(p50, p90, elapsed_min=round(p50 * 0.5, 1), remaining_dist_ratio=0.5),
+    }
+
+
+@app.get("/api/cod/risk")
+def api_cod_risk(
+    zone: str = Query("Ichhra"),
+    order_value_pkr: float = Query(3500.0),
+    road_distance_km: float = Query(7.0),
+    hour: int = Query(20),
+    is_rain_day: int = Query(0),
+) -> dict:
+    import joblib
+    from src.config import LAHORE_ZONES
+
+    zone_cong_map = {z["zone"]: z["congestion"] for z in LAHORE_ZONES}
+    zone_congestion = zone_cong_map.get(zone, 1.25)
+
+    cod_bundle = joblib.load(ROOT_DIR / "models" / "cod_risk_model.joblib")
+    eta_bundle = joblib.load(ROOT_DIR / "models" / "eta_models.joblib")
+
+    eta_row = pd.DataFrame([{
+        "road_distance_km": road_distance_km,
+        "straight_line_km": round(road_distance_km / 1.45, 2),
+        "circuity": 1.45,
+        "hour": hour,
+        "day_of_week": 4,
+        "is_weekend": 1,
+        "is_rain_day": is_rain_day,
+        "is_sale_day": 0,
+        "is_ramadan": 0,
+        "zone_congestion": zone_congestion,
+        "prep_time_min": 16.0,
+        "rider_hist_speed_kmh": 24.0,
+        "rider_hist_orders": 120.0,
+        "stops_before": 1,
+    }])[eta_bundle["features"]]
+    pred_p50 = float(eta_bundle["q_models"]["p50"].predict(eta_row)[0])
+    pred_p90 = max(pred_p50, float(eta_bundle["q_models"]["p90"].predict(eta_row)[0]))
+
+    row = pd.DataFrame([{
+        "order_value_pkr": order_value_pkr,
+        "zone_congestion": zone_congestion,
+        "zone_hist_refusal": cod_bundle["zone_hist_refusal"].get(zone, 0.07),
+        "road_distance_km": road_distance_km,
+        "hour": hour,
+        "day_of_week": 4,
+        "is_weekend": 1,
+        "is_rain_day": is_rain_day,
+        "is_sale_day": 0,
+        "is_ramadan": 0,
+        "prep_time_min": 16.0,
+        "eta_min": round((road_distance_km / 24.0) * 60.0 + 10.0, 1),
+        "pred_eta_p50": pred_p50,
+        "pred_eta_p90": pred_p90,
+        "stops_before": 1,
+    }])[cod_bundle["features"]]
+    prob = float(cod_bundle["model"].predict_proba(row)[0, 1])
+    return {"zone": zone, "pred_eta_p50": round(pred_p50, 1), "cod_refusal_score": round(prob, 4), **assign_cod_risk_action(prob)}
+
+
+@app.get("/api/prep/predict")
+def api_prep_predict(
+    hour: int = Query(20),
+    is_sale_day: int = Query(0),
+    is_ramadan: int = Query(0),
+    order_value_pkr: float = Query(2500.0),
+    travel_to_pickup_min: float = Query(5.0),
+) -> dict:
+    import joblib
+    bundle = joblib.load(ROOT_DIR / "models" / "prep_time_model.joblib")
+    row = pd.DataFrame([{
+        "hour": hour,
+        "day_of_week": 4,
+        "is_weekend": 1,
+        "is_sale_day": is_sale_day,
+        "is_ramadan": is_ramadan,
+        "is_rain_day": 0,
+        "order_value_pkr": order_value_pkr,
+        "zone_congestion": 1.25,
+        "hub_code": 0,
+    }])[bundle["features"]]
+    pred_prep = float(bundle["model"].predict(row)[0])
+    dispatch_delay = max(0.0, pred_prep - travel_to_pickup_min - 1.0)
+    return {
+        "predicted_prep_min": round(pred_prep, 1),
+        "recommended_dispatch_delay_min": round(dispatch_delay, 1),
     }

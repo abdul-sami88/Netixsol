@@ -1,0 +1,155 @@
+{
+  "eta": {
+    "model_comparison": {
+      "osrm_baseline": {
+        "mae_min": 13.527,
+        "rmse_min": 15.405,
+        "pct_within_5min": 8.28
+      },
+      "linear_regression": {
+        "mae_min": 6.353,
+        "rmse_min": 8.187,
+        "pct_within_5min": 47.54
+      },
+      "lightgbm": {
+        "mae_min": 6.176,
+        "rmse_min": 7.91,
+        "pct_within_5min": 48.38
+      },
+      "xgboost": {
+        "mae_min": 6.234,
+        "rmse_min": 7.957,
+        "pct_within_5min": 47.84
+      }
+    },
+    "quantile_calibration": {
+      "empirical_le_p10_pct": 10.13,
+      "empirical_le_p50_pct": 50.34,
+      "empirical_le_p90_pct": 89.07,
+      "interval_p10_p90_coverage_pct": 78.94,
+      "mean_interval_width_min": 19.13
+    },
+    "sample_customer_ranges": [
+      {
+        "actual_min": 22.9,
+        "p50_min": 26.6,
+        "p90_min": 36.7,
+        "customer_range": "20\u201340 min",
+        "live_update_midroute": {
+          "elapsed_min": 12.0,
+          "remaining_p50_min": 12.0,
+          "remaining_p90_min": 15.0,
+          "customer_message": "5\u201320 min"
+        }
+      },
+      {
+        "actual_min": 31.7,
+        "p50_min": 30.7,
+        "p90_min": 42.8,
+        "customer_range": "25\u201345 min",
+        "live_update_midroute": {
+          "elapsed_min": 12.0,
+          "remaining_p50_min": 13.8,
+          "remaining_p90_min": 17.5,
+          "customer_message": "10\u201320 min"
+        }
+      },
+      {
+        "actual_min": 48.5,
+        "p50_min": 50.3,
+        "p90_min": 59.7,
+        "customer_range": "45\u201360 min",
+        "live_update_midroute": {
+          "elapsed_min": 12.0,
+          "remaining_p50_min": 22.6,
+          "remaining_p90_min": 25.5,
+          "customer_message": "20\u201330 min"
+        }
+      }
+    ]
+  },
+  "demand_forecast": {
+    "top_k_hexes": 200,
+    "overall": {
+      "seasonal_naive_wape_pct": 43.11,
+      "lightgbm_wape_pct": 31.13
+    },
+    "by_regime": {
+      "normal": {
+        "rows": 28800,
+        "seasonal_naive_wape_pct": 43.12,
+        "lightgbm_wape_pct": 32.16
+      },
+      "ramadan": {
+        "rows": 33600,
+        "seasonal_naive_wape_pct": 43.02,
+        "lightgbm_wape_pct": 30.52
+      },
+      "sale_day": {
+        "rows": 9600,
+        "seasonal_naive_wape_pct": 42.92,
+        "lightgbm_wape_pct": 27.77
+      },
+      "rain_day": {
+        "rows": 9600,
+        "seasonal_naive_wape_pct": 41.64,
+        "lightgbm_wape_pct": 31.07
+      }
+    }
+  },
+  "cod_risk": {
+    "positive_rate_pct": 7.54,
+    "scale_pos_weight": 12.32,
+    "pr_auc": 0.1121,
+    "roc_auc": 0.611,
+    "recall_at_top_10pct": 17.84,
+    "precision_at_top_10pct": 13.45,
+    "lift_at_top_10pct": 1.78,
+    "risk_tier_distribution_test": {
+      "LOW": 43591,
+      "MEDIUM": 32593,
+      "HIGH": 3816
+    },
+    "top_shap_drivers": [
+      {
+        "feature": "zone_congestion",
+        "mean_abs_shap": 0.226
+      },
+      {
+        "feature": "zone_hist_refusal",
+        "mean_abs_shap": 0.1041
+      },
+      {
+        "feature": "pred_eta_p50",
+        "mean_abs_shap": 0.0787
+      },
+      {
+        "feature": "is_rain_day",
+        "mean_abs_shap": 0.0751
+      },
+      {
+        "feature": "pred_eta_p90",
+        "mean_abs_shap": 0.051
+      },
+      {
+        "feature": "order_value_pkr",
+        "mean_abs_shap": 0.0394
+      }
+    ],
+    "action_policy": {
+      "LOW (p < 0.45)": "Standard COD dispatch",
+      "MEDIUM (0.45 <= p < 0.65)": "Send automated WhatsApp / IVR OTP confirmation before rider dispatch",
+      "HIGH (p >= 0.65)": "Require digital prepayment / PKR 500 advance OR offer off-peak delivery slot"
+    }
+  },
+  "prep_time": {
+    "prep_mae_min": 2.202,
+    "mean_true_prep_min": 16.42,
+    "naive_mean_wait_min": 11.39,
+    "ml_timed_mean_wait_min": 1.57,
+    "wait_saved_per_order_min": 9.82,
+    "wait_reduction_pct": 86.19,
+    "daily_rider_hours_saved_at_25k": 4091.7,
+    "mean_food_wait_min": 0.6
+  }
+}

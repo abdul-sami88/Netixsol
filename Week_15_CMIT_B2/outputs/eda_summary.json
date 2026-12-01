@@ -1,0 +1,18 @@
+{
+  "total_orders": 1718813,
+  "total_riders": 800,
+  "active_h3_res8_cells": 728,
+  "overall_late_pct": 8.65,
+  "overall_cod_refusal_pct": 7.45,
+  "mean_utilisation_pct": 99.0,
+  "sale_day_utilisation_pct": 142.07,
+  "peak_deficit_slots": 56,
+  "artifacts": [
+    "C:\\Users\\MEE\\Anti-Gravity_projects\\AI_Logistic_platform\\outputs\\map_order_heatmap.html",
+    "C:\\Users\\MEE\\Anti-Gravity_projects\\AI_Logistic_platform\\outputs\\map_late_and_refusal_hotspots.html",
+    "C:\\Users\\MEE\\Anti-Gravity_projects\\AI_Logistic_platform\\outputs\\chart_delivery_time_by_area.png",
+    "C:\\Users\\MEE\\Anti-Gravity_projects\\AI_Logistic_platform\\outputs\\chart_rider_utilisation.png",
+    "C:\\Users\\MEE\\Anti-Gravity_projects\\AI_Logistic_platform\\outputs\\chart_supply_vs_demand_peaks.png",
+    "C:\\Users\\MEE\\Anti-Gravity_projects\\AI_Logistic_platform\\outputs\\eda_insights.md"
+  ]
+}
