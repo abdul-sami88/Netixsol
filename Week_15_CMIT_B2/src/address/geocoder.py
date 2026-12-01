@@ -12,7 +12,7 @@ import requests
 
 from src.config import DATA_DIR, NOMINATIM_BASE_URL, NOMINATIM_USER_AGENT
 from src.address.parser import ParsedAddress, parse_address
-from src.routing.network import haversine_m
+from src.geo_math import haversine_m
 
 # Curated OpenStreetMap-derived Lahore Landmark & Block Gazetteer (lat, lon, area)
 LAHORE_LANDMARKS: Dict[str, Tuple[float, float, str]] = {

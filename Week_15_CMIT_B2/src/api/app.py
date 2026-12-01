@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from src.config import DATA_DIR, HUBS, OUTPUTS_DIR, OSRM_URL
 from src.address.geocoder import LahoreGeocoder
 from src.indexing.h3_utils import explain_h3_resolution
-from src.routing.network import haversine_m
+from src.geo_math import haversine_m
 
 app = FastAPI(
     title="RaftarExpress Lahore — AI Last-Mile Logistics Platform",
@@ -43,9 +43,12 @@ def _get_routing_engine():
         return _routing_engine
     graph_path = DATA_DIR / "lahore_drive.graphml"
     if graph_path.exists():
-        from src.routing.engine import RoutingEngine
-        _routing_engine = RoutingEngine(osrm_url=OSRM_URL)
-        return _routing_engine
+        try:
+            from src.routing.engine import RoutingEngine
+            _routing_engine = RoutingEngine(osrm_url=OSRM_URL)
+            return _routing_engine
+        except ImportError:
+            return None
     return None
 
 

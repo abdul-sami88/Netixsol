@@ -11,7 +11,7 @@ import pandas as pd
 
 from src.config import DATA_DIR, OUTPUTS_DIR
 from src.address.geocoder import LAHORE_LANDMARKS, LahoreGeocoder
-from src.routing.network import haversine_m
+from src.geo_math import haversine_m
 
 
 def _extract_unseen_osm_pois(n_samples: int = 200, seed: int = 42) -> list[tuple[str, float, float]]:
