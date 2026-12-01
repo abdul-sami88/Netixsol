@@ -20,10 +20,13 @@ Geospatial foundation, road-network routing, H3 indexing, Lahore address intelli
 - **Synthetic Data Generator & PostGIS (`src/data_gen/`, `src/db/`):**
   - 60 days (~1.5M orders) & 800 riders across 7 Lahore hubs with lunch/dinner peaks, Ramadan Iftar/Sehri shifts, rain days, sale days, traffic congestion, and COD refusal behavior
   - PostgreSQL + PostGIS schema (`src/db/schema.sql`) with `GEOMETRY(Point, 4326)` and `GIST` indexes (plus DuckDB/Parquet fallback)
-- **Geospatial EDA (`src/eda/`):**
-  - Interactive Folium maps (`outputs/map_order_heatmap.html`, `outputs/map_late_and_refusal_hotspots.html`)
+- **Geospatial EDA (`src/eda/`, `notebooks/geospatial_eda.ipynb`):**
+  - Interactive Folium maps (`outputs/map_order_heatmap.html`, `outputs/map_late_and_refusal_hotspots.html`, also mirrored in `docs/` for GitHub Pages)
   - Analytical charts (`chart_delivery_time_by_area.png`, `chart_rider_utilisation.png`, `chart_supply_vs_demand_peaks.png`)
-  - Actionable insights (`outputs/eda_insights.md`)
+  - Actionable insights (`outputs/eda_insights.md`) and full EDA notebook (`notebooks/geospatial_eda.ipynb`)
+
+## Live Maps (GitHub Pages)
+Enable **Settings → Pages → Deploy from branch (`master` / `/docs`)** to publish the interactive maps at `https://<your-username>.github.io/<your-repo>/`.
 
 ## Quickstart
 

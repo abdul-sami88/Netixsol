@@ -1,201 +1,201 @@
 address_id,raw_address,normalized_address,pred_lat,pred_lon,true_lat,true_lon,error_m,within_100m,within_250m,within_500m,confidence,geocode_source
-ADDR-001,"Plot 41, Rd/St 27, Gulberg Iii, opp Liberty Market, Lahore","house 41, road, street 27, gulberg iii, opposite liberty market, lahore",31.5117,74.3418,31.51194,74.342129,41.05,True,True,True,0.91,landmark_gazetteer
-ADDR-002,H 91 St 4 Gulberg Iii samne Main Boulevard Gulberg lhr,house 91 street 4 gulberg iii opposite main boulevard gulberg lahore,31.5125,74.3465,31.512541,74.346389,11.47,True,True,True,0.91,landmark_gazetteer
-ADDR-003,"Plot 231, Rd/St 5, Gulberg Iii, opp Gaddafi Stadium, Lahore","house 231, road, street 5, gulberg iii, opposite gaddafi stadium, lahore",31.5137,74.3335,31.513981,74.333772,40.51,True,True,True,0.91,landmark_gazetteer
-ADDR-004,351/22 F Gulberg Iii near Mm Alam Road,"351, 22 f gulberg iii near mm alam road",31.513,74.349,31.51315,74.348699,33.05,True,True,True,0.895,landmark_gazetteer
-ADDR-005,"H#42, St#19, Blk Y, Gulberg Iii, nr Pace Gulberg, Lhr","house 42, street 19, block y, gulberg iii, near pace gulberg, lahore",31.5162,74.3452,31.516481,74.345183,31.29,True,True,True,0.925,landmark_gazetteer
-ADDR-006,"Plot 75, Rd/St 26, Gulberg Ii, opp Hali Road, Lahore","house 75, road, street 26, gulberg ii, opposite hali road, lahore",31.519,74.3435,31.519391,74.343446,43.78,True,True,True,0.91,landmark_gazetteer
-ADDR-007,Makan 305 Gali 27 Block M Cantt nazd Packages Mall,house 305 street 27 block m cantt near packages mall,31.4713,74.3547,31.47147,74.354828,22.47,True,True,True,0.925,landmark_gazetteer
-ADDR-008,246/6 K Cantt near Cavalry Ground,"246, 6 k cantt near cavalry ground",31.4988,74.3645,31.499485,74.364358,77.35,True,True,True,0.865,landmark_gazetteer
-ADDR-009,"Plot 185, Rd/St 12, Cantt, opp Fortress Stadium, Lahore","house 185, road, street 12, cantt, opposite fortress stadium, lahore",31.5315,74.3652,31.531697,74.365595,43.37,True,True,True,0.91,landmark_gazetteer
-ADDR-010,"Plot 208, Rd/St 5, Cantt, opp Mall Of Lahore, Lahore","house 208, road, street 5, cantt, opposite mall of lahore, lahore",31.5475,74.3672,31.547236,74.367428,36.45,True,True,True,0.91,landmark_gazetteer
-ADDR-011,423/15 B Johar Town near Expo Centre,"423, 15 b johar town near expo centre",31.466,74.261,31.465625,74.26119,45.43,True,True,True,0.88,landmark_gazetteer
-ADDR-012,345/29 G Johar Town near Emporium Mall,"345, 29 g johar town near emporium mall",31.4673,74.2659,31.467337,74.265977,8.38,True,True,True,0.88,landmark_gazetteer
-ADDR-013,"H#108, St#24, Blk J, Johar Town, nr Doctors Hospital, Lhr","house 108, street 24, block j, johar town, near doctors hospital, lahore",31.4796,74.2804,31.479817,74.280424,24.24,True,True,True,0.925,landmark_gazetteer
-ADDR-014,House 358 Street 27 Blk M Johar Town qareeb Shaukat Khanum,house 358 street 27 block m johar town near shaukat khanum,31.4547,74.2695,31.454234,74.269388,52.89,True,True,True,0.925,landmark_gazetteer
-ADDR-015,House 250 Street 16 Blk H Johar Town qareeb Ucp,house 250 street 16 block h johar town near ucp,31.4469,74.2682,31.446812,74.268723,50.57,True,True,True,0.925,landmark_gazetteer
-ADDR-016,"Plot 198, Rd/St 23, Johar Town, opp Allah Hoo Chowk, Lahore","house 198, road, street 23, johar town, opposite allah hoo chowk, lahore",31.4744,74.2943,31.473861,74.294183,60.95,True,True,True,0.91,landmark_gazetteer
-ADDR-017,House 258 Street 22 Blk H Model Town qareeb Model Town Park,house 258 street 22 block h model town near model town park,31.4836,74.3257,31.483828,74.325978,36.57,True,True,True,0.91,landmark_gazetteer
-ADDR-018,"Plot 271, Rd/St 2, Model Town, opp Model Town Link Road, Lahore","house 271, road, street 2, model town, opposite model town link road, lahore",31.4785,74.316,31.478775,74.315933,31.23,True,True,True,0.895,landmark_gazetteer
-ADDR-019,Makan 446 Gali 30 Block A Garden Town nazd Barkat Market,house 446 street 30 block a garden town near barkat market,31.5008,74.3204,31.500506,74.320574,36.62,True,True,True,0.925,landmark_gazetteer
-ADDR-020,House 413 Street 10 Blk G Garden Town qareeb Kalma Chowk,house 413 street 10 block g garden town near kalma chowk,31.5037,74.3315,31.503563,74.331555,16.1,True,True,True,0.925,landmark_gazetteer
-ADDR-021,"Plot 448, Rd/St 23, Dha Phase 5, opp Dha Phase 5 Penta Square, Lahore","house 448, road, street 23, dha phase 5, opposite dha phase 5 penta square, lahore",31.4622,74.4105,31.462346,74.410268,27.35,True,True,True,0.91,landmark_gazetteer
-ADDR-022,"H#151, St#1, Blk B, Dha Phase 5, nr Lumsu, Lhr","house 151, street 1, block b, dha phase 5, near lumsu, lahore",31.4706,74.4103,31.470217,74.41047,45.54,True,True,True,0.925,landmark_gazetteer
-ADDR-023,House 322 Street 6 Blk Y Dha Phase 5 qareeb Lums,house 322 street 6 block y dha phase 5 near lums,31.4706,74.4103,31.470754,74.410456,22.63,True,True,True,0.925,landmark_gazetteer
-ADDR-024,"Plot 223, Rd/St 16, Dha Phase 3, opp Y Block Market, Lahore","house 223, road, street 16, dha phase 3, opposite y block market, lahore",31.4747,74.3832,31.474565,74.383172,15.24,True,True,True,0.925,landmark_gazetteer
-ADDR-025,"H#273, St#13, Blk Z, Dha Phase 1, nr H Block Market, Lhr","house 273, street 13, block z, dha phase 1, near h block market, lahore",31.4795,74.391,31.479077,74.390651,57.51,True,True,True,0.925,landmark_gazetteer
-ADDR-026,165/31 G Dha Phase 6 near Raya Golf,"165, 31 g dha phase 6 near raya golf",31.4602,74.4472,31.460079,74.447655,45.21,True,True,True,0.895,landmark_gazetteer
-ADDR-027,119/27 D Bahria Town near Bahria Grand Mosque,"119, 27 d bahria town near bahria grand mosque",31.3672,74.1846,31.366901,74.184528,33.94,True,True,True,0.88,landmark_gazetteer
-ADDR-028,H 36 St 4 Bahria Town samne Eiffel Tower Bahria lhr,house 36 street 4 bahria town opposite eiffel tower bahria lahore,31.3562,74.1852,31.356469,74.184595,64.77,True,True,True,0.91,landmark_gazetteer
-ADDR-029,House 325 Street 11 Blk M Walled City qareeb Badshahi Mosque,house 325 street 11 block m walled city near badshahi mosque,31.588,74.3109,31.58781,74.310394,52.38,True,True,True,0.925,landmark_gazetteer
-ADDR-030,9/26 G Walled City near Delhi Gate,"9, 26 g walled city near delhi gate",31.5825,74.326,31.582574,74.326008,8.26,True,True,True,0.88,landmark_gazetteer
-ADDR-031,House 63 Street 20 Blk B Walled City qareeb Data Darbar,house 63 street 20 block b walled city near data darbar,31.5767,74.3046,31.576372,74.304663,36.96,True,True,True,0.925,landmark_gazetteer
-ADDR-032,"Plot 354, Rd/St 2, Anarkali, opp Anarkali Bazaar, Lahore","house 354, road, street 2, anarkali, opposite anarkali bazaar, lahore",31.5685,74.3125,31.568767,74.312625,31.96,True,True,True,0.895,landmark_gazetteer
-ADDR-033,House 305 Street 4 Blk C Ichhra qareeb Ichhra Bazaar,house 305 street 4 block c ichhra near ichhra bazaar,31.5298,74.3195,31.529595,74.319176,38.24,True,True,True,0.91,landmark_gazetteer
-ADDR-034,"Plot 445, Rd/St 20, Shadman, opp Shadman Market, Lahore","house 445, road, street 20, shadman, opposite shadman market, lahore",31.5405,74.327,31.540703,74.326922,23.75,True,True,True,0.895,landmark_gazetteer
-ADDR-035,"Plot 69, Rd/St 33, Township, opp Township Market, Lahore","house 69, road, street 33, township, opposite township market, lahore",31.4518,74.3032,31.4519,74.303493,29.94,True,True,True,0.895,landmark_gazetteer
-ADDR-036,"Plot 124, Rd/St 17, Shahdara, opp Shahdara Metro, Lahore","house 124, road, street 17, shahdara, opposite shahdara metro, lahore",31.6138,74.2935,31.613933,74.293154,35.95,True,True,True,0.895,landmark_gazetteer
-ADDR-037,Makan 244 Gali 17 Block M Gulberg Iii nazd Liberty Market,house 244 street 17 block m gulberg iii near liberty market,31.5117,74.3418,31.51144,74.341655,32.01,True,True,True,0.925,landmark_gazetteer
-ADDR-038,"H#382, St#15, Blk D, Gulberg Iii, nr Main Boulevard Gulberg, Lhr","house 382, street 15, block d, gulberg iii, near main boulevard gulberg, lahore",31.5125,74.3465,31.512841,74.346555,38.27,True,True,True,0.925,landmark_gazetteer
-ADDR-039,House 244 Street 5 Blk D Gulberg Iii qareeb Gaddafi Stadium,house 244 street 5 block d gulberg iii near gaddafi stadium,31.5137,74.3335,31.513164,74.33333,61.74,True,True,True,0.925,landmark_gazetteer
-ADDR-040,House 54 Street 10 Blk C Gulberg Iii qareeb Mm Alam Road,house 54 street 10 block c gulberg iii near mm alam road,31.513,74.349,31.513566,74.349046,63.09,True,True,True,0.925,landmark_gazetteer
-ADDR-041,H 144 St 4 Gulberg Iii samne Pace Gulberg lhr,house 144 street 4 gulberg iii opposite pace gulberg lahore,31.5162,74.3452,31.515821,74.344862,52.94,True,True,True,0.91,landmark_gazetteer
-ADDR-042,"Plot 64, Rd/St 19, Gulberg Ii, opp Hali Road, Lahore","house 64, road, street 19, gulberg ii, opposite hali road, lahore",31.519,74.3435,31.518737,74.343793,40.33,True,True,True,0.91,landmark_gazetteer
-ADDR-043,H 433 St 11 Cantt samne Packages Mall lhr,house 433 street 11 cantt opposite packages mall lahore,31.4713,74.3547,31.471423,74.354645,14.64,True,True,True,0.91,landmark_gazetteer
-ADDR-044,H 407 St 9 Cantt samne Cavalry Ground lhr,house 407 street 9 cantt opposite cavalry ground lahore,31.4988,74.3645,31.498943,74.364341,21.91,True,True,True,0.895,landmark_gazetteer
-ADDR-045,H 135 St 15 Cantt samne Fortress Stadium lhr,house 135 street 15 cantt opposite fortress stadium lahore,31.5315,74.3652,31.531555,74.365753,52.77,True,True,True,0.91,landmark_gazetteer
-ADDR-046,H 380 St 31 Cantt samne Mall Of Lahore lhr,house 380 street 31 cantt opposite mall of lahore lahore,31.5475,74.3672,31.547591,74.367657,44.47,True,True,True,0.91,landmark_gazetteer
-ADDR-047,House 10 Street 27 Blk F Johar Town qareeb Expo Centre,house 10 street 27 block f johar town near expo centre,31.466,74.261,31.466354,74.26115,41.85,True,True,True,0.925,landmark_gazetteer
-ADDR-048,Makan 331 Gali 26 Block F Johar Town nazd Emporium Mall,house 331 street 26 block f johar town near emporium mall,31.4673,74.2659,31.466908,74.265421,62.96,True,True,True,0.925,landmark_gazetteer
-ADDR-049,15/5 A Johar Town near Doctors Hospital,"15, 5 a johar town near doctors hospital",31.4796,74.2804,31.479543,74.280266,14.2,True,True,True,0.88,landmark_gazetteer
-ADDR-050,H 165 St 21 Johar Town samne Shaukat Khanum lhr,house 165 street 21 johar town opposite shaukat khanum lahore,31.4547,74.2695,31.45515,74.269187,58.18,True,True,True,0.91,landmark_gazetteer
-ADDR-051,H 449 St 27 Johar Town samne Ucp lhr,house 449 street 27 johar town opposite ucp lahore,31.4469,74.2682,31.446898,74.268143,5.41,True,True,True,0.91,landmark_gazetteer
-ADDR-052,Makan 420 Gali 1 Block C Johar Town nazd Allah Hoo Chowk,house 420 street 1 block c johar town near allah hoo chowk,31.4744,74.2943,31.474429,74.294525,21.58,True,True,True,0.925,landmark_gazetteer
-ADDR-053,House 436 Street 5 Blk D Model Town qareeb Model Town Park,house 436 street 5 block d model town near model town park,31.4836,74.3257,31.48333,74.325273,50.41,True,True,True,0.91,landmark_gazetteer
-ADDR-054,188/7 Y Model Town near Model Town Link Road,"188, 7 y model town near model town link road",31.4785,74.316,31.478793,74.315536,54.75,True,True,True,0.88,landmark_gazetteer
-ADDR-055,"H#371, St#5, Blk G, Garden Town, nr Barkat Market, Lhr","house 371, street 5, block g, garden town, near barkat market, lahore",31.5008,74.3204,31.500956,74.320231,23.61,True,True,True,0.925,landmark_gazetteer
-ADDR-056,"Plot 437, Rd/St 11, Garden Town, opp Kalma Chowk, Lahore","house 437, road, street 11, garden town, opposite kalma chowk, lahore",31.5037,74.3315,31.503872,74.331968,48.32,True,True,True,0.91,landmark_gazetteer
-ADDR-057,H 234 St 10 Dha Phase 5 samne Dha Phase 5 Penta Square lhr,house 234 street 10 dha phase 5 opposite dha phase 5 penta square lahore,31.4622,74.4105,31.462128,74.410585,11.36,True,True,True,0.91,landmark_gazetteer
-ADDR-058,"H#67, St#22, Blk Y, Dha Phase 5, nr Lumsu, Lhr","house 67, street 22, block y, dha phase 5, near lumsu, lahore",31.4706,74.4103,31.470629,74.41038,8.24,True,True,True,0.925,landmark_gazetteer
-ADDR-059,House 3 Street 33 Blk B Dha Phase 5 qareeb Lums,house 3 street 33 block b dha phase 5 near lums,31.4706,74.4103,31.470327,74.410199,31.83,True,True,True,0.925,landmark_gazetteer
-ADDR-060,195/16 J Dha Phase 3 near Y Block Market,"195, 16 j dha phase 3 near y block market",31.4747,74.3832,31.474801,74.383622,41.57,True,True,True,0.895,landmark_gazetteer
-ADDR-061,130/29 D Dha Phase 1 near H Block Market,"130, 29 d dha phase 1 near h block market",31.4795,74.391,31.478813,74.390943,76.58,True,True,True,0.895,landmark_gazetteer
-ADDR-062,H 344 St 21 Dha Phase 6 samne Raya Golf lhr,house 344 street 21 dha phase 6 opposite raya golf lahore,31.4602,74.4472,31.460908,74.447015,80.66,True,True,True,0.925,landmark_gazetteer
-ADDR-063,"Plot 54, Rd/St 13, Bahria Town, opp Bahria Grand Mosque, Lahore","house 54, road, street 13, bahria town, opposite bahria grand mosque, lahore",31.3672,74.1846,31.36717,74.183985,58.49,True,True,True,0.91,landmark_gazetteer
-ADDR-064,Makan 124 Gali 16 Block H Bahria Town nazd Eiffel Tower Bahria,house 124 street 16 block h bahria town near eiffel tower bahria,31.3562,74.1852,31.355788,74.184816,58.55,True,True,True,0.925,landmark_gazetteer
-ADDR-065,"H#378, St#28, Blk Z, Walled City, nr Badshahi Mosque, Lhr","house 378, street 28, block z, walled city, near badshahi mosque, lahore",31.588,74.3109,31.587625,74.310771,43.45,True,True,True,0.925,landmark_gazetteer
-ADDR-066,161/5 C Walled City near Delhi Gate,"161, 5 c walled city near delhi gate",31.5825,74.326,31.582184,74.325914,36.07,True,True,True,0.88,landmark_gazetteer
-ADDR-067,"H#411, St#32, Blk J, Walled City, nr Data Darbar, Lhr","house 411, street 32, block j, walled city, near data darbar, lahore",31.5767,74.3046,31.57658,74.304553,14.07,True,True,True,0.925,landmark_gazetteer
-ADDR-068,"H#205, St#4, Blk H, Anarkali, nr Anarkali Bazaar, Lhr","house 205, street 4, block h, anarkali, near anarkali bazaar, lahore",31.5685,74.3125,31.568415,74.312581,12.17,True,True,True,0.91,landmark_gazetteer
-ADDR-069,House 374 Street 2 Blk G Ichhra qareeb Ichhra Bazaar,house 374 street 2 block g ichhra near ichhra bazaar,31.5298,74.3195,31.530124,74.319554,36.39,True,True,True,0.91,landmark_gazetteer
-ADDR-070,House 372 Street 11 Blk Z Shadman qareeb Shadman Market,house 372 street 11 block z shadman near shadman market,31.5405,74.327,31.5405,74.326747,23.98,True,True,True,0.91,landmark_gazetteer
-ADDR-071,Makan 241 Gali 2 Block G Township nazd Township Market,house 241 street 2 block g township near township market,31.4518,74.3032,31.452701,74.303933,121.95,False,True,True,0.91,landmark_gazetteer
-ADDR-072,"Plot 289, Rd/St 20, Shahdara, opp Shahdara Metro, Lahore","house 289, road, street 20, shahdara, opposite shahdara metro, lahore",31.6138,74.2935,31.613556,74.293111,45.75,True,True,True,0.895,landmark_gazetteer
-ADDR-073,"H#42, St#29, Blk B, Gulberg Iii, nr Liberty Market, Lhr","house 42, street 29, block b, gulberg iii, near liberty market, lahore",31.5117,74.3418,31.511854,74.341189,60.4,True,True,True,0.925,landmark_gazetteer
-ADDR-074,H 376 St 29 Gulberg Iii samne Main Boulevard Gulberg lhr,house 376 street 29 gulberg iii opposite main boulevard gulberg lahore,31.5125,74.3465,31.512145,74.346335,42.46,True,True,True,0.91,landmark_gazetteer
-ADDR-075,House 261 Street 27 Blk J Gulberg Iii qareeb Gaddafi Stadium,house 261 street 27 block j gulberg iii near gaddafi stadium,31.5137,74.3335,31.513607,74.333464,10.89,True,True,True,0.925,landmark_gazetteer
-ADDR-076,House 371 Street 19 Blk D Gulberg Iii qareeb Mm Alam Road,house 371 street 19 block d gulberg iii near mm alam road,31.513,74.349,31.513471,74.348102,99.95,True,True,True,0.925,landmark_gazetteer
-ADDR-077,House 353 Street 14 Blk K Gulberg Iii qareeb Pace Gulberg,house 353 street 14 block k gulberg iii near pace gulberg,31.5162,74.3452,31.516295,74.34507,16.23,True,True,True,0.925,landmark_gazetteer
-ADDR-078,"Plot 195, Rd/St 17, Gulberg Ii, opp Hali Road, Lahore","house 195, road, street 17, gulberg ii, opposite hali road, lahore",31.519,74.3435,31.519553,74.342963,79.83,True,True,True,0.91,landmark_gazetteer
-ADDR-079,Makan 227 Gali 13 Block K Cantt nazd Packages Mall,house 227 street 13 block k cantt near packages mall,31.4713,74.3547,31.47128,74.354331,35.07,True,True,True,0.925,landmark_gazetteer
-ADDR-080,H 106 St 11 Cantt samne Cavalry Ground lhr,house 106 street 11 cantt opposite cavalry ground lahore,31.4988,74.3645,31.498986,74.365106,61.06,True,True,True,0.895,landmark_gazetteer
-ADDR-081,House 346 Street 12 Blk G Cantt qareeb Fortress Stadium,house 346 street 12 block g cantt near fortress stadium,31.5315,74.3652,31.532058,74.365354,63.74,True,True,True,0.925,landmark_gazetteer
-ADDR-082,House 91 Street 28 Blk H Cantt qareeb Mall Of Lahore,house 91 street 28 block h cantt near mall of lahore,31.5475,74.3672,31.547521,74.366956,23.24,True,True,True,0.925,landmark_gazetteer
-ADDR-083,Makan 80 Gali 25 Block A Johar Town nazd Expo Centre,house 80 street 25 block a johar town near expo centre,31.466,74.261,31.46625,74.260933,28.52,True,True,True,0.925,landmark_gazetteer
-ADDR-084,"H#428, St#21, Blk J, Johar Town, nr Emporium Mall, Lhr","house 428, street 21, block j, johar town, near emporium mall, lahore",31.4673,74.2659,31.467883,74.266156,69.22,True,True,True,0.925,landmark_gazetteer
-ADDR-085,"H#235, St#32, Blk K, Johar Town, nr Doctors Hospital, Lhr","house 235, street 32, block k, johar town, near doctors hospital, lahore",31.4796,74.2804,31.479225,74.280219,45.09,True,True,True,0.925,landmark_gazetteer
-ADDR-086,183/21 G Johar Town near Shaukat Khanum,"183, 21 g johar town near shaukat khanum",31.4547,74.2695,31.454476,74.269145,41.88,True,True,True,0.88,landmark_gazetteer
-ADDR-087,House 41 Street 9 Blk K Johar Town qareeb Ucp,house 41 street 9 block k johar town near ucp,31.4469,74.2682,31.446685,74.268309,26.05,True,True,True,0.925,landmark_gazetteer
-ADDR-088,House 59 Street 20 Blk A Johar Town qareeb Allah Hoo Chowk,house 59 street 20 block a johar town near allah hoo chowk,31.4744,74.2943,31.473667,74.294407,82.14,True,True,True,0.925,landmark_gazetteer
-ADDR-089,327/26 Z Model Town near Model Town Park,"327, 26 z model town near model town park",31.4836,74.3257,31.484117,74.324978,89.4,True,True,True,0.865,landmark_gazetteer
-ADDR-090,"H#63, St#32, Blk Y, Model Town, nr Model Town Link Road, Lhr","house 63, street 32, block y, model town, near model town link road, lahore",31.4785,74.316,31.477994,74.316517,74.63,True,True,True,0.91,landmark_gazetteer
-ADDR-091,"Plot 220, Rd/St 23, Garden Town, opp Barkat Market, Lahore","house 220, road, street 23, garden town, opposite barkat market, lahore",31.5008,74.3204,31.500617,74.320685,33.83,True,True,True,0.91,landmark_gazetteer
-ADDR-092,H 329 St 12 Garden Town samne Kalma Chowk lhr,house 329 street 12 garden town opposite kalma chowk lahore,31.5037,74.3315,31.503775,74.331595,12.27,True,True,True,0.91,landmark_gazetteer
-ADDR-093,Makan 358 Gali 13 Block H Dha Phase 5 nazd Dha Phase 5 Penta Square,house 358 street 13 block h dha phase 5 near dha phase 5 penta square,31.4622,74.4105,31.462151,74.410634,13.83,True,True,True,0.91,landmark_gazetteer
-ADDR-094,"Plot 39, Rd/St 32, Dha Phase 5, opp Lumsu, Lahore","house 39, road, street 32, dha phase 5, opposite lumsu, lahore",31.4706,74.4103,31.47056,74.410819,49.42,True,True,True,0.925,landmark_gazetteer
-ADDR-095,H 80 St 19 Dha Phase 5 samne Lums lhr,house 80 street 19 dha phase 5 opposite lums lahore,31.4706,74.4103,31.470665,74.410596,28.99,True,True,True,0.925,landmark_gazetteer
-ADDR-096,H 63 St 13 Dha Phase 3 samne Y Block Market lhr,house 63 street 13 dha phase 3 opposite y block market lahore,31.4747,74.3832,31.474974,74.383495,41.36,True,True,True,0.925,landmark_gazetteer
-ADDR-097,H 191 St 5 Dha Phase 1 samne H Block Market lhr,house 191 street 5 dha phase 1 opposite h block market lahore,31.4795,74.391,31.479434,74.390299,66.88,True,True,True,0.925,landmark_gazetteer
-ADDR-098,215/21 A Dha Phase 6 near Raya Golf,"215, 21 a dha phase 6 near raya golf",31.4602,74.4472,31.460235,74.447658,43.62,True,True,True,0.895,landmark_gazetteer
-ADDR-099,Makan 325 Gali 29 Block G Bahria Town nazd Bahria Grand Mosque,house 325 street 29 block g bahria town near bahria grand mosque,31.3672,74.1846,31.366688,74.184322,62.75,True,True,True,0.925,landmark_gazetteer
-ADDR-100,H 6 St 11 Bahria Town samne Eiffel Tower Bahria lhr,house 6 street 11 bahria town opposite eiffel tower bahria lahore,31.3562,74.1852,31.356288,74.184706,47.92,True,True,True,0.91,landmark_gazetteer
-ADDR-101,H 176 St 34 Walled City samne Badshahi Mosque lhr,house 176 street 34 walled city opposite badshahi mosque lahore,31.588,74.3109,31.587849,74.311061,22.68,True,True,True,0.91,landmark_gazetteer
-ADDR-102,H 20 St 4 Walled City samne Delhi Gate lhr,house 20 street 4 walled city opposite delhi gate lahore,31.5825,74.326,31.582288,74.326048,24.01,True,True,True,0.91,landmark_gazetteer
-ADDR-103,H 280 St 4 Walled City samne Data Darbar lhr,house 280 street 4 walled city opposite data darbar lahore,31.5767,74.3046,31.57687,74.304353,30.08,True,True,True,0.91,landmark_gazetteer
-ADDR-104,204/5 Y Anarkali near Anarkali Bazaar,"204, 5 y anarkali near anarkali bazaar",31.5685,74.3125,31.568763,74.312362,32.03,True,True,True,0.865,landmark_gazetteer
-ADDR-105,"H#130, St#23, Blk Y, Ichhra, nr Ichhra Bazaar, Lhr","house 130, street 23, block y, ichhra, near ichhra bazaar, lahore",31.5298,74.3195,31.529762,74.31979,27.81,True,True,True,0.91,landmark_gazetteer
-ADDR-106,369/21 Z Shadman near Shadman Market,"369, 21 z shadman near shadman market",31.5405,74.327,31.540026,74.326183,93.66,True,True,True,0.865,landmark_gazetteer
-ADDR-107,110/2 K Township near Township Market,"110, 2 k township near township market",31.4518,74.3032,31.451709,74.303269,12.05,True,True,True,0.865,landmark_gazetteer
-ADDR-108,H 380 St 24 Shahdara samne Shahdara Metro lhr,house 380 street 24 shahdara opposite shahdara metro lahore,31.6138,74.2935,31.613778,74.293974,44.95,True,True,True,0.895,landmark_gazetteer
-ADDR-109,H 247 St 22 Gulberg Iii samne Liberty Market lhr,house 247 street 22 gulberg iii opposite liberty market lahore,31.5117,74.3418,31.51151,74.341282,53.46,True,True,True,0.91,landmark_gazetteer
-ADDR-110,Makan 24 Gali 7 Block A Gulberg Iii nazd Main Boulevard Gulberg,house 24 street 7 block a gulberg iii near main boulevard gulberg,31.5125,74.3465,31.512757,74.347102,63.82,True,True,True,0.925,landmark_gazetteer
-ADDR-111,"H#337, St#21, Blk H, Gulberg Iii, nr Gaddafi Stadium, Lhr","house 337, street 21, block h, gulberg iii, near gaddafi stadium, lahore",31.5137,74.3335,31.513367,74.333666,40.23,True,True,True,0.925,landmark_gazetteer
-ADDR-112,99/31 G Gulberg Iii near Mm Alam Road,"99, 31 g gulberg iii near mm alam road",31.513,74.349,31.513297,74.348788,38.66,True,True,True,0.895,landmark_gazetteer
-ADDR-113,H 346 St 7 Gulberg Iii samne Pace Gulberg lhr,house 346 street 7 gulberg iii opposite pace gulberg lahore,31.5162,74.3452,31.515991,74.34535,27.24,True,True,True,0.91,landmark_gazetteer
-ADDR-114,House 115 Street 22 Blk Y Gulberg Ii qareeb Hali Road,house 115 street 22 block y gulberg ii near hali road,31.519,74.3435,31.519116,74.343962,45.65,True,True,True,0.925,landmark_gazetteer
-ADDR-115,House 244 Street 11 Blk G Cantt qareeb Packages Mall,house 244 street 11 block g cantt near packages mall,31.4713,74.3547,31.471642,74.354584,39.59,True,True,True,0.925,landmark_gazetteer
-ADDR-116,"H#199, St#32, Blk B, Cantt, nr Cavalry Ground, Lhr","house 199, street 32, block b, cantt, near cavalry ground, lahore",31.4988,74.3645,31.498758,74.364622,12.47,True,True,True,0.91,landmark_gazetteer
-ADDR-117,"H#411, St#17, Blk B, Cantt, nr Fortress Stadium, Lhr","house 411, street 17, block b, cantt, near fortress stadium, lahore",31.5315,74.3652,31.531522,74.365256,5.84,True,True,True,0.925,landmark_gazetteer
-ADDR-118,"Plot 42, Rd/St 11, Cantt, opp Mall Of Lahore, Lahore","house 42, road, street 11, cantt, opposite mall of lahore, lahore",31.5475,74.3672,31.547607,74.367191,11.93,True,True,True,0.91,landmark_gazetteer
-ADDR-119,"Plot 437, Rd/St 15, Johar Town, opp Expo Centre, Lahore","house 437, road, street 15, johar town, opposite expo centre, lahore",31.466,74.261,31.465491,74.260274,89.13,True,True,True,0.91,landmark_gazetteer
-ADDR-120,"H#271, St#11, Blk Z, Johar Town, nr Emporium Mall, Lhr","house 271, street 11, block z, johar town, near emporium mall, lahore",31.4673,74.2659,31.467206,74.266578,65.15,True,True,True,0.925,landmark_gazetteer
-ADDR-121,House 67 Street 8 Blk B Johar Town qareeb Doctors Hospital,house 67 street 8 block b johar town near doctors hospital,31.4796,74.2804,31.479711,74.280258,18.27,True,True,True,0.925,landmark_gazetteer
-ADDR-122,House 246 Street 23 Blk J Johar Town qareeb Shaukat Khanum,house 246 street 23 block j johar town near shaukat khanum,31.4547,74.2695,31.454898,74.269381,24.74,True,True,True,0.925,landmark_gazetteer
-ADDR-123,"Plot 154, Rd/St 19, Johar Town, opp Ucp, Lahore","house 154, road, street 19, johar town, opposite ucp, lahore",31.4469,74.2682,31.446902,74.269109,86.23,True,True,True,0.91,landmark_gazetteer
-ADDR-124,432/18 M Johar Town near Allah Hoo Chowk,"432, 18 m johar town near allah hoo chowk",31.4744,74.2943,31.474429,74.294503,19.52,True,True,True,0.88,landmark_gazetteer
-ADDR-125,House 382 Street 18 Blk K Model Town qareeb Model Town Park,house 382 street 18 block k model town near model town park,31.4836,74.3257,31.483351,74.325851,31.17,True,True,True,0.91,landmark_gazetteer
-ADDR-126,"Plot 234, Rd/St 29, Model Town, opp Model Town Link Road, Lahore","house 234, road, street 29, model town, opposite model town link road, lahore",31.4785,74.316,31.478696,74.316233,31.04,True,True,True,0.895,landmark_gazetteer
-ADDR-127,"H#390, St#29, Blk M, Garden Town, nr Barkat Market, Lhr","house 390, street 29, block m, garden town, near barkat market, lahore",31.5008,74.3204,31.500708,74.320559,18.22,True,True,True,0.925,landmark_gazetteer
-ADDR-128,Makan 219 Gali 6 Block K Garden Town nazd Kalma Chowk,house 219 street 6 block k garden town near kalma chowk,31.5037,74.3315,31.503114,74.331383,66.1,True,True,True,0.925,landmark_gazetteer
-ADDR-129,H 197 St 29 Dha Phase 5 samne Dha Phase 5 Penta Square lhr,house 197 street 29 dha phase 5 opposite dha phase 5 penta square lahore,31.4622,74.4105,31.462636,74.410813,56.85,True,True,True,0.91,landmark_gazetteer
-ADDR-130,"H#108, St#21, Blk K, Dha Phase 5, nr Lumsu, Lhr","house 108, street 21, block k, dha phase 5, near lumsu, lahore",31.4706,74.4103,31.469651,74.41011,107.05,False,True,True,0.925,landmark_gazetteer
-ADDR-131,35/34 G Dha Phase 5 near Lums,"35, 34 g dha phase 5 near lums",31.4706,74.4103,31.470421,74.410463,25.2,True,True,True,0.895,landmark_gazetteer
-ADDR-132,"Plot 65, Rd/St 24, Dha Phase 3, opp Y Block Market, Lahore","house 65, road, street 24, dha phase 3, opposite y block market, lahore",31.4747,74.3832,31.474732,74.38317,4.56,True,True,True,0.925,landmark_gazetteer
-ADDR-133,House 304 Street 8 Blk M Dha Phase 1 qareeb H Block Market,house 304 street 8 block m dha phase 1 near h block market,31.4795,74.391,31.479714,74.390759,32.99,True,True,True,0.925,landmark_gazetteer
-ADDR-134,H 188 St 29 Dha Phase 6 samne Raya Golf lhr,house 188 street 29 dha phase 6 opposite raya golf lahore,31.4602,74.4472,31.45989,74.446889,45.37,True,True,True,0.925,landmark_gazetteer
-ADDR-135,"H#360, St#34, Blk J, Bahria Town, nr Bahria Grand Mosque, Lhr","house 360, street 34, block j, bahria town, near bahria grand mosque, lahore",31.3672,74.1846,31.367649,74.184445,52.05,True,True,True,0.925,landmark_gazetteer
-ADDR-136,148/3 Y Bahria Town near Eiffel Tower Bahria,"148, 3 y bahria town near eiffel tower bahria",31.3562,74.1852,31.356283,74.185748,52.85,True,True,True,0.88,landmark_gazetteer
-ADDR-137,Makan 413 Gali 6 Block D Walled City nazd Badshahi Mosque,house 413 street 6 block d walled city near badshahi mosque,31.588,74.3109,31.587856,74.311058,21.92,True,True,True,0.925,landmark_gazetteer
-ADDR-138,Makan 284 Gali 8 Block C Walled City nazd Delhi Gate,house 284 street 8 block c walled city near delhi gate,31.5825,74.326,31.582328,74.326402,42.61,True,True,True,0.925,landmark_gazetteer
-ADDR-139,"H#325, St#17, Blk A, Walled City, nr Data Darbar, Lhr","house 325, street 17, block a, walled city, near data darbar, lahore",31.5767,74.3046,31.57616,74.304311,65.99,True,True,True,0.925,landmark_gazetteer
-ADDR-140,House 384 Street 22 Blk H Anarkali qareeb Anarkali Bazaar,house 384 street 22 block h anarkali near anarkali bazaar,31.5685,74.3125,31.568419,74.312444,10.45,True,True,True,0.91,landmark_gazetteer
-ADDR-141,"Plot 276, Rd/St 2, Ichhra, opp Ichhra Bazaar, Lahore","house 276, road, street 2, ichhra, opposite ichhra bazaar, lahore",31.5298,74.3195,31.530026,74.319732,33.39,True,True,True,0.895,landmark_gazetteer
-ADDR-142,"Plot 419, Rd/St 29, Shadman, opp Shadman Market, Lahore","house 419, road, street 29, shadman, opposite shadman market, lahore",31.5405,74.327,31.540595,74.327712,68.3,True,True,True,0.895,landmark_gazetteer
-ADDR-143,H 167 St 18 Township samne Township Market lhr,house 167 street 18 township opposite township market lahore,31.4518,74.3032,31.451559,74.302839,43.48,True,True,True,0.895,landmark_gazetteer
-ADDR-144,"Plot 173, Rd/St 12, Shahdara, opp Shahdara Metro, Lahore","house 173, road, street 12, shahdara, opposite shahdara metro, lahore",31.6138,74.2935,31.613636,74.293189,34.64,True,True,True,0.895,landmark_gazetteer
-ADDR-145,H 10 St 14 Gulberg Iii samne Liberty Market lhr,house 10 street 14 gulberg iii opposite liberty market lahore,31.5117,74.3418,31.511716,74.341532,25.47,True,True,True,0.91,landmark_gazetteer
-ADDR-146,Makan 4 Gali 12 Block D Gulberg Iii nazd Main Boulevard Gulberg,house 4 street 12 block d gulberg iii near main boulevard gulberg,31.5125,74.3465,31.512449,74.346271,22.44,True,True,True,0.925,landmark_gazetteer
-ADDR-147,Makan 311 Gali 16 Block G Gulberg Iii nazd Gaddafi Stadium,house 311 street 16 block g gulberg iii near gaddafi stadium,31.5137,74.3335,31.513237,74.333476,51.53,True,True,True,0.925,landmark_gazetteer
-ADDR-148,187/10 C Gulberg Iii near Mm Alam Road,"187, 10 c gulberg iii near mm alam road",31.513,74.349,31.513061,74.348491,48.73,True,True,True,0.895,landmark_gazetteer
-ADDR-149,"Plot 361, Rd/St 22, Gulberg Iii, opp Pace Gulberg, Lahore","house 361, road, street 22, gulberg iii, opposite pace gulberg, lahore",31.5162,74.3452,31.516119,74.345327,15.04,True,True,True,0.91,landmark_gazetteer
-ADDR-150,H 232 St 25 Gulberg Ii samne Hali Road lhr,house 232 street 25 gulberg ii opposite hali road lahore,31.519,74.3435,31.518906,74.343125,37.05,True,True,True,0.91,landmark_gazetteer
-ADDR-151,34/4 H Cantt near Packages Mall,"34, 4 h cantt near packages mall",31.4713,74.3547,31.470923,74.354407,50.29,True,True,True,0.88,landmark_gazetteer
-ADDR-152,H 432 St 23 Cantt samne Cavalry Ground lhr,house 432 street 23 cantt opposite cavalry ground lahore,31.4988,74.3645,31.498409,74.364587,44.25,True,True,True,0.895,landmark_gazetteer
-ADDR-153,369/25 Z Cantt near Fortress Stadium,"369, 25 z cantt near fortress stadium",31.5315,74.3652,31.531364,74.364622,56.83,True,True,True,0.88,landmark_gazetteer
-ADDR-154,134/2 H Cantt near Mall Of Lahore,"134, 2 h cantt near mall of lahore",31.5475,74.3672,31.547333,74.367484,32.7,True,True,True,0.88,landmark_gazetteer
-ADDR-155,H 387 St 16 Johar Town samne Expo Centre lhr,house 387 street 16 johar town opposite expo centre lahore,31.466,74.261,31.466165,74.260798,26.53,True,True,True,0.91,landmark_gazetteer
-ADDR-156,House 292 Street 3 Blk C Johar Town qareeb Emporium Mall,house 292 street 3 block c johar town near emporium mall,31.4673,74.2659,31.467096,74.266089,28.91,True,True,True,0.925,landmark_gazetteer
-ADDR-157,"H#200, St#28, Blk C, Johar Town, nr Doctors Hospital, Lhr","house 200, street 28, block c, johar town, near doctors hospital, lahore",31.4796,74.2804,31.479061,74.280588,62.53,True,True,True,0.925,landmark_gazetteer
-ADDR-158,166/4 Z Johar Town near Shaukat Khanum,"166, 4 z johar town near shaukat khanum",31.4547,74.2695,31.454244,74.269656,52.82,True,True,True,0.88,landmark_gazetteer
-ADDR-159,4/30 K Johar Town near Ucp,"4, 30 k johar town near ucp",31.4469,74.2682,31.447128,74.268285,26.6,True,True,True,0.88,landmark_gazetteer
-ADDR-160,House 408 Street 8 Blk B Johar Town qareeb Allah Hoo Chowk,house 408 street 8 block b johar town near allah hoo chowk,31.4744,74.2943,31.474259,74.294311,15.71,True,True,True,0.925,landmark_gazetteer
-ADDR-161,428/18 D Model Town near Model Town Park,"428, 18 d model town near model town park",31.4836,74.3257,31.483751,74.325513,24.42,True,True,True,0.865,landmark_gazetteer
-ADDR-162,315/31 J Model Town near Model Town Link Road,"315, 31 j model town near model town link road",31.4785,74.316,31.478167,74.315156,88.19,True,True,True,0.88,landmark_gazetteer
-ADDR-163,H 236 St 12 Garden Town samne Barkat Market lhr,house 236 street 12 garden town opposite barkat market lahore,31.5008,74.3204,31.50067,74.319722,65.89,True,True,True,0.91,landmark_gazetteer
-ADDR-164,Makan 202 Gali 14 Block B Garden Town nazd Kalma Chowk,house 202 street 14 block b garden town near kalma chowk,31.5037,74.3315,31.503639,74.33111,37.59,True,True,True,0.925,landmark_gazetteer
-ADDR-165,"Plot 306, Rd/St 3, Dha Phase 5, opp Dha Phase 5 Penta Square, Lahore","house 306, road, street 3, dha phase 5, opposite dha phase 5 penta square, lahore",31.4622,74.4105,31.461722,74.410745,58.01,True,True,True,0.91,landmark_gazetteer
-ADDR-166,Makan 240 Gali 34 Block J Dha Phase 5 nazd Lumsu,house 240 street 34 block j dha phase 5 near lumsu,31.4706,74.4103,31.470492,74.41025,12.91,True,True,True,0.925,landmark_gazetteer
-ADDR-167,H 54 St 20 Dha Phase 5 samne Lums lhr,house 54 street 20 dha phase 5 opposite lums lahore,31.4706,74.4103,31.470193,74.409694,73.15,True,True,True,0.925,landmark_gazetteer
-ADDR-168,H 28 St 14 Dha Phase 3 samne Y Block Market lhr,house 28 street 14 dha phase 3 opposite y block market lahore,31.4747,74.3832,31.475291,74.383139,65.97,True,True,True,0.925,landmark_gazetteer
-ADDR-169,"H#47, St#13, Blk A, Dha Phase 1, nr H Block Market, Lhr","house 47, street 13, block a, dha phase 1, near h block market, lahore",31.4795,74.391,31.479688,74.391112,23.45,True,True,True,0.925,landmark_gazetteer
-ADDR-170,House 136 Street 16 Blk Z Dha Phase 6 qareeb Raya Golf,house 136 street 16 block z dha phase 6 near raya golf,31.4602,74.4472,31.460588,74.447087,44.46,True,True,True,0.925,landmark_gazetteer
-ADDR-171,399/33 Z Bahria Town near Bahria Grand Mosque,"399, 33 z bahria town near bahria grand mosque",31.3672,74.1846,31.366911,74.18448,34.1,True,True,True,0.88,landmark_gazetteer
-ADDR-172,Makan 156 Gali 31 Block F Bahria Town nazd Eiffel Tower Bahria,house 156 street 31 block f bahria town near eiffel tower bahria,31.3562,74.1852,31.355683,74.185369,59.69,True,True,True,0.925,landmark_gazetteer
-ADDR-173,138/19 Z Walled City near Badshahi Mosque,"138, 19 z walled city near badshahi mosque",31.588,74.3109,31.588251,74.310995,29.32,True,True,True,0.88,landmark_gazetteer
-ADDR-174,Makan 12 Gali 11 Block Y Walled City nazd Delhi Gate,house 12 street 11 block y walled city near delhi gate,31.5825,74.326,31.582767,74.326122,31.86,True,True,True,0.925,landmark_gazetteer
-ADDR-175,Makan 156 Gali 30 Block A Walled City nazd Data Darbar,house 156 street 30 block a walled city near data darbar,31.5767,74.3046,31.576834,74.304736,19.7,True,True,True,0.925,landmark_gazetteer
-ADDR-176,"Plot 263, Rd/St 27, Anarkali, opp Anarkali Bazaar, Lahore","house 263, road, street 27, anarkali, opposite anarkali bazaar, lahore",31.5685,74.3125,31.5687,74.312938,47.08,True,True,True,0.895,landmark_gazetteer
-ADDR-177,265/23 D Ichhra near Ichhra Bazaar,"265, 23 d ichhra near ichhra bazaar",31.5298,74.3195,31.52964,74.319348,22.89,True,True,True,0.865,landmark_gazetteer
-ADDR-178,House 212 Street 7 Blk C Shadman qareeb Shadman Market,house 212 street 7 block c shadman near shadman market,31.5405,74.327,31.540979,74.326839,55.4,True,True,True,0.91,landmark_gazetteer
-ADDR-179,House 144 Street 33 Blk M Township qareeb Township Market,house 144 street 33 block m township near township market,31.4518,74.3032,31.451721,74.303533,32.79,True,True,True,0.91,landmark_gazetteer
-ADDR-180,"H#422, St#33, Blk K, Shahdara, nr Shahdara Metro, Lhr","house 422, street 33, block k, shahdara, near shahdara metro, lahore",31.6138,74.2935,31.61355,74.292688,81.76,True,True,True,0.91,landmark_gazetteer
-ADDR-181,"Plot 257, Rd/St 3, Gulberg Iii, opp Liberty Market, Lahore","house 257, road, street 3, gulberg iii, opposite liberty market, lahore",31.5117,74.3418,31.511636,74.34219,37.65,True,True,True,0.91,landmark_gazetteer
-ADDR-182,"H#22, St#2, Blk Y, Gulberg Iii, nr Main Boulevard Gulberg, Lhr","house 22, street 2, block y, gulberg iii, near main boulevard gulberg, lahore",31.5125,74.3465,31.512482,74.346867,34.85,True,True,True,0.925,landmark_gazetteer
-ADDR-183,Makan 404 Gali 24 Block G Gulberg Iii nazd Gaddafi Stadium,house 404 street 24 block g gulberg iii near gaddafi stadium,31.5137,74.3335,31.513879,74.333422,21.23,True,True,True,0.925,landmark_gazetteer
-ADDR-184,"H#104, St#15, Blk B, Gulberg Iii, nr Mm Alam Road, Lhr","house 104, street 15, block b, gulberg iii, near mm alam road, lahore",31.513,74.349,31.513225,74.348638,42.47,True,True,True,0.925,landmark_gazetteer
-ADDR-185,House 73 Street 1 Blk B Gulberg Iii qareeb Pace Gulberg,house 73 street 1 block b gulberg iii near pace gulberg,31.5162,74.3452,31.515811,74.344653,67.52,True,True,True,0.925,landmark_gazetteer
-ADDR-186,185/15 H Gulberg Ii near Hali Road,"185, 15 h gulberg ii near hali road",31.519,74.3435,31.518673,74.343466,36.5,True,True,True,0.895,landmark_gazetteer
-ADDR-187,Makan 103 Gali 11 Block J Cantt nazd Packages Mall,house 103 street 11 block j cantt near packages mall,31.4713,74.3547,31.470821,74.354377,61.44,True,True,True,0.925,landmark_gazetteer
-ADDR-188,Makan 150 Gali 8 Block K Cantt nazd Cavalry Ground,house 150 street 8 block k cantt near cavalry ground,31.4988,74.3645,31.499046,74.364101,46.68,True,True,True,0.91,landmark_gazetteer
-ADDR-189,223/16 Y Cantt near Fortress Stadium,"223, 16 y cantt near fortress stadium",31.5315,74.3652,31.531519,74.365392,18.32,True,True,True,0.88,landmark_gazetteer
-ADDR-190,H 144 St 5 Cantt samne Mall Of Lahore lhr,house 144 street 5 cantt opposite mall of lahore lahore,31.5475,74.3672,31.547551,74.367472,26.39,True,True,True,0.91,landmark_gazetteer
-ADDR-191,"H#367, St#2, Blk B, Johar Town, nr Expo Centre, Lhr","house 367, street 2, block b, johar town, near expo centre, lahore",31.466,74.261,31.465281,74.261351,86.6,True,True,True,0.925,landmark_gazetteer
-ADDR-192,House 40 Street 20 Blk C Johar Town qareeb Emporium Mall,house 40 street 20 block c johar town near emporium mall,31.4673,74.2659,31.466705,74.265935,66.24,True,True,True,0.925,landmark_gazetteer
-ADDR-193,House 127 Street 30 Blk H Johar Town qareeb Doctors Hospital,house 127 street 30 block h johar town near doctors hospital,31.4796,74.2804,31.479765,74.28027,22.1,True,True,True,0.925,landmark_gazetteer
-ADDR-194,Makan 447 Gali 30 Block D Johar Town nazd Shaukat Khanum,house 447 street 30 block d johar town near shaukat khanum,31.4547,74.2695,31.454604,74.269145,35.33,True,True,True,0.925,landmark_gazetteer
-ADDR-195,H 435 St 21 Johar Town samne Ucp lhr,house 435 street 21 johar town opposite ucp lahore,31.4469,74.2682,31.447264,74.267878,50.71,True,True,True,0.91,landmark_gazetteer
-ADDR-196,67/11 H Johar Town near Allah Hoo Chowk,"67, 11 h johar town near allah hoo chowk",31.4744,74.2943,31.474542,74.294737,44.35,True,True,True,0.88,landmark_gazetteer
-ADDR-197,Makan 232 Gali 15 Block J Model Town nazd Model Town Park,house 232 street 15 block j model town near model town park,31.4836,74.3257,31.483804,74.325819,25.34,True,True,True,0.91,landmark_gazetteer
-ADDR-198,"H#331, St#12, Blk F, Model Town, nr Model Town Link Road, Lhr","house 331, street 12, block f, model town, near model town link road, lahore",31.4785,74.316,31.478322,74.315552,46.87,True,True,True,0.91,landmark_gazetteer
-ADDR-199,380/25 D Garden Town near Barkat Market,"380, 25 d garden town near barkat market",31.5008,74.3204,31.501235,74.320489,49.1,True,True,True,0.88,landmark_gazetteer
-ADDR-200,"H#67, St#21, Blk C, Garden Town, nr Kalma Chowk, Lhr","house 67, street 21, block c, garden town, near kalma chowk, lahore",31.5037,74.3315,31.503765,74.331117,37.02,True,True,True,0.925,landmark_gazetteer
+ADDR-001,House 32 Street 23 qareeb Nadeem's Buffet lhr,house 32 street 23 near nadeem's buffet lahore,31.469258,74.304205,31.469445,74.304468,32.47,True,True,True,0.825,nominatim
+ADDR-002,"H#154, St#6, nr Block A Market Place, Lhr","house 154, street 6, near block a market place, lahore",31.4828,74.330328,31.482475,74.330364,36.3,True,True,True,0.84,nominatim
+ADDR-003,House 251 Street 23 qareeb Baba Bakers & Sweets lhr,house 251 street 23 near baba bakers & sweets lahore,31.521588,74.350982,31.521375,74.351228,33.24,True,True,True,0.825,nominatim
+ADDR-004,H 45 St 6 samne Government High School for Girls lhr,house 45 street 6 opposite government high school for girls lahore,31.507543,74.298518,31.507559,74.298834,30.01,True,True,True,0.825,nominatim
+ADDR-005,"Plot 191, St 13, opp Hafiz Juice Corner, Lahore","house 191, street 13, opposite hafiz juice corner, lahore",31.567873,74.310015,31.567965,74.309747,27.37,True,True,True,0.825,nominatim
+ADDR-006,"80/25 near Lahore Leads University, Lahore","80, 25 near lahore leads university, lahore",31.5204,74.3587,31.50307,74.328982,3413.2,False,False,False,0.25,city_fallback
+ADDR-007,"H#245, St#11, nr Aghas Marriage Lawn, Lhr","house 245, street 11, near aghas marriage lawn, lahore",31.585506,74.388443,31.585468,74.388323,12.13,True,True,True,0.825,nominatim
+ADDR-008,Makan 339 Gali 23 nazd Revive Beauty Salon & Institute Lahore,house 339 street 23 near revive beauty salon & institute lahore,31.462054,74.413735,31.385837,74.196066,22324.97,False,False,False,0.825,nominatim
+ADDR-009,"191/5 near Fazal children & Gynaecologist clinic, Lahore","191, 5 near fazal children & gynaecologist clinic, lahore",31.574553,74.425967,31.575089,74.425853,60.57,True,True,True,0.795,nominatim
+ADDR-010,Makan 239 Gali 12 nazd Atlas Bank Lahore,house 239 street 12 near atlas bank lahore,31.560662,74.332313,31.560459,74.332485,27.84,True,True,True,0.825,nominatim
+ADDR-011,"Plot 278, St 6, opp Rahman Atta Chaki, Lahore","house 278, street 6, opposite rahman atta chaki, lahore",31.524525,74.318274,31.524315,74.318043,32.01,True,True,True,0.825,nominatim
+ADDR-012,"46/17 near Al Rehman BBQ And Grill Chargha, Lahore","46, 17 near al rehman bbq and grill chargha, lahore",31.58551,74.311965,31.585696,74.312117,25.2,True,True,True,0.795,nominatim
+ADDR-013,"Plot 268, St 25, opp Government Rabia Basri College for Women, Lahore","house 268, street 25, opposite government rabia basri college for women, lahore",31.474636,74.356418,31.474634,74.356355,5.98,True,True,True,0.825,nominatim
+ADDR-014,"281/7 near Al Nasr Enterprises, Lahore","281, 7 near al nasr enterprises, lahore",31.571488,74.333254,31.571544,74.333444,19.05,True,True,True,0.795,nominatim
+ADDR-015,"281/1 near Shrine of Baba Chutanki Peer Sarkar, Lahore","281, 1 near shrine of baba chutanki peer sarkar, lahore",31.585894,74.329358,31.586052,74.32895,42.45,True,True,True,0.795,nominatim
+ADDR-016,"275/9 near Madeena, Lahore","275, 9 near madeena, lahore",31.562031,74.292828,31.561913,74.292649,21.44,True,True,True,0.795,nominatim
+ADDR-017,Makan 14 Gali 5 nazd Shan Autos Lahore,house 14 street 5 near shan autos lahore,31.569664,74.328477,31.569447,74.328748,35.23,True,True,True,0.825,nominatim
+ADDR-018,House 40 Street 25 qareeb Imam Bargha Zainat-al-Hussain lhr,house 40 street 25 near imam bargha zainat-al-hussain lahore,31.586856,74.304065,31.586773,74.304111,10.21,True,True,True,0.825,nominatim
+ADDR-019,"H#198, St#17, nr Shrine of Haji Qamar Deen, Lhr","house 198, street 17, near shrine of haji qamar deen, lahore",31.601482,74.294111,31.60168,74.294014,23.86,True,True,True,0.825,nominatim
+ADDR-020,"Plot 196, St 11, opp ECS head office, Lahore","house 196, street 11, opposite ecs head office, lahore",31.548318,74.31654,31.548532,74.316487,24.32,True,True,True,0.825,nominatim
+ADDR-021,"H#347, St#25, nr Sher Brothers Rent a Car, Lhr","house 347, street 25, near sher brothers rent a car, lahore",31.455048,74.245318,31.454818,74.245458,28.82,True,True,True,0.825,nominatim
+ADDR-022,Makan 82 Gali 27 nazd Mosque A block Lahore,house 82 street 27 near mosque a block lahore,31.432036,74.200123,31.432209,74.200003,22.35,True,True,True,0.84,nominatim
+ADDR-023,H 177 St 23 samne Pak Book lhr,house 177 street 23 opposite pak book lahore,31.552498,74.319386,31.55242,74.319514,14.91,True,True,True,0.825,nominatim
+ADDR-024,Makan 232 Gali 10 nazd Faiz Bagh GPO Lahore,house 232 street 10 near faiz bagh gpo lahore,31.584059,74.335463,31.583968,74.335356,14.32,True,True,True,0.825,nominatim
+ADDR-025,"270/21 near Combined Military Hospital, Lahore","270, 21 near combined military hospital, lahore",31.541618,74.372196,31.540548,74.372586,124.59,False,True,True,0.795,nominatim
+ADDR-026,"H#162, St#28, nr Shezan bakery, Lhr","house 162, street 28, near shezan bakery, lahore",31.501308,74.366279,31.524596,74.364747,2593.58,False,False,False,0.825,nominatim
+ADDR-027,Makan 59 Gali 12 nazd Meher bakery Lahore,house 59 street 12 near meher bakery lahore,31.617833,74.282982,31.617813,74.282509,44.84,True,True,True,0.825,nominatim
+ADDR-028,"H#106, St#28, nr Kashif Ali Ghouri Park, Lhr","house 106, street 28, near kashif ali ghouri park, lahore",31.498457,74.319095,31.498126,74.318816,45.33,True,True,True,0.825,nominatim
+ADDR-029,"Plot 128, St 27, opp Hotel Sanai, Lahore","house 128, street 27, opposite hotel sanai, lahore",31.566885,74.325695,31.56679,74.326059,36.07,True,True,True,0.825,nominatim
+ADDR-030,"245/8 near Nirala Sweets, Lahore","245, 8 near nirala sweets, lahore",31.52085,74.291058,31.521034,74.290796,32.18,True,True,True,0.795,nominatim
+ADDR-031,"H#258, St#8, nr Unique High School, Lhr","house 258, street 8, near unique high school, lahore",31.491714,74.309642,31.491629,74.309877,24.2,True,True,True,0.825,nominatim
+ADDR-032,Makan 34 Gali 21 nazd Qabail restaurant Lahore,house 34 street 21 near qabail restaurant lahore,31.512831,74.351748,31.475476,74.270939,8715.4,False,False,False,0.825,nominatim
+ADDR-033,"Plot 191, St 6, opp Sector B phase 6 dha, Lahore","house 191, street 6, opposite sector b phase 6 dha, lahore",31.470662,74.443086,31.47068,74.442937,14.27,True,True,True,0.855,nominatim
+ADDR-034,"Plot 299, St 20, opp Palace Hall, Lahore","house 299, street 20, opposite palace hall, lahore",31.552023,74.33836,31.552028,74.338808,42.45,True,True,True,0.825,nominatim
+ADDR-035,House 34 Street 19 qareeb Burger Corner lhr,house 34 street 19 near burger corner lahore,31.521341,74.351419,31.521386,74.351481,7.72,True,True,True,0.825,nominatim
+ADDR-036,"Plot 30, St 6, opp Suzuki Sethi Motors, Lahore","house 30, street 6, opposite suzuki sethi motors, lahore",31.497633,74.33475,31.497842,74.33485,25.1,True,True,True,0.825,nominatim
+ADDR-037,Makan 237 Gali 3 nazd Sohail Lahore,house 237 street 3 near sohail lahore,31.573559,74.320484,31.573399,74.320225,30.31,True,True,True,0.825,nominatim
+ADDR-038,House 206 Street 29 qareeb Hajji Baba Tikka Shop lhr,house 206 street 29 near hajji baba tikka shop lahore,31.386245,74.190359,31.385901,74.190537,41.82,True,True,True,0.825,nominatim
+ADDR-039,"H#103, St#1, nr Printer Services, Lhr","house 103, street 1, near printer services, lahore",31.386981,74.190198,31.386728,74.190286,29.35,True,True,True,0.825,nominatim
+ADDR-040,"H#335, St#2, nr Jamia Masjid Madni, Lhr","house 335, street 2, near jamia masjid madni, lahore",31.620074,74.247205,31.620573,74.248021,95.12,True,True,True,0.825,nominatim
+ADDR-041,"H#154, St#28, nr Dr.A.Q Khan Hospital, Lhr","house 154, street 28, near dr.a.q khan hospital, lahore",31.597813,74.310506,31.59728,74.310581,59.69,True,True,True,0.825,nominatim
+ADDR-042,Makan 200 Gali 28 nazd chili food point Lahore,house 200 street 28 near chili food point lahore,31.619892,74.282124,31.619788,74.281953,19.9,True,True,True,0.825,nominatim
+ADDR-043,"Plot 100, St 1, opp Ariba Gynae Clinic, Lahore","house 100, street 1, opposite ariba gynae clinic, lahore",31.551358,74.360966,31.551398,74.360922,6.1,True,True,True,0.825,nominatim
+ADDR-044,House 289 Street 9 qareeb Daraz Pickup FT Shoes lhr,house 289 street 9 near daraz pickup ft shoes lahore,31.374805,74.187216,31.374386,74.18708,48.35,True,True,True,0.825,nominatim
+ADDR-045,Makan 42 Gali 9 nazd Doce Bakers Lahore,house 42 street 9 near doce bakers lahore,31.519966,74.31487,31.520408,74.314906,49.27,True,True,True,0.825,nominatim
+ADDR-046,"H#231, St#10, nr Supreme Court, Lhr","house 231, street 10, near supreme court, lahore",31.56483,74.312866,31.564705,74.312534,34.39,True,True,True,0.825,nominatim
+ADDR-047,"H#83, St#2, nr E Block Mosque, Lhr","house 83, street 2, near e block mosque, lahore",31.486202,74.316744,31.486753,74.31646,66.93,True,True,True,0.84,nominatim
+ADDR-048,"194/14 near Ali Twon Station, Lahore","194, 14 near ali twon station, lahore",31.464877,74.243364,31.464652,74.243625,35.2,True,True,True,0.795,nominatim
+ADDR-049,House 222 Street 9 qareeb Govt Primary School Manhala Kalan lhr,house 222 street 9 near govt primary school manhala kalan lahore,31.532947,74.541423,31.532937,74.541239,17.47,True,True,True,0.825,nominatim
+ADDR-050,"H#180, St#6, nr Habib Bank, Lhr","house 180, street 6, near habib bank, lahore",31.571068,74.318744,31.546843,74.316053,2705.74,False,False,False,0.825,nominatim
+ADDR-051,"H#339, St#29, nr Sun News, Lhr","house 339, street 29, near sun news, lahore",31.511068,74.305614,31.511463,74.305659,44.13,True,True,True,0.825,nominatim
+ADDR-052,H 312 St 7 samne Junaid Jamshed lhr,house 312 street 7 opposite junaid jamshed lahore,31.513217,74.351422,31.513289,74.351788,35.61,True,True,True,0.825,nominatim
+ADDR-053,"Plot 8, St 23, opp Ashoka Kabab Wala, Lahore","house 8, street 23, opposite ashoka kabab wala, lahore",31.581321,74.30317,31.581598,74.30329,32.83,True,True,True,0.825,nominatim
+ADDR-054,"231/22 near Fiza Bridal, Lahore","231, 22 near fiza bridal, lahore",31.509841,74.346335,31.509887,74.345993,32.82,True,True,True,0.795,nominatim
+ADDR-055,"H#331, St#7, nr Superior College, Lhr","house 331, street 7, near superior college, lahore",31.611426,74.293848,31.611857,74.293797,48.17,True,True,True,0.825,nominatim
+ADDR-056,Makan 43 Gali 22 nazd Bismillah Cosmetics Lahore,house 43 street 22 near bismillah cosmetics lahore,31.578711,74.318461,31.579076,74.318152,50.04,True,True,True,0.825,nominatim
+ADDR-057,H 98 St 9 samne Shrine of Pir Raza Shah Qadri lhr,house 98 street 9 opposite shrine of pir raza shah qadri lahore,31.584382,74.309648,31.584283,74.309647,11.01,True,True,True,0.825,nominatim
+ADDR-058,"H#272, St#13, nr Imperial Cenima, Lhr","house 272, street 13, near imperial cenima, lahore",31.525306,74.452508,31.52539,74.452902,38.5,True,True,True,0.825,nominatim
+ADDR-059,"H#98, St#4, nr Pearl Banquet Convention Center, Lhr","house 98, street 4, near pearl banquet convention center, lahore",31.440697,74.285709,31.440185,74.285696,56.95,True,True,True,0.825,nominatim
+ADDR-060,"237/27 near Maria B, Lahore","237, 27 near maria b, lahore",31.522226,74.350931,31.521921,74.350685,41.16,True,True,True,0.795,nominatim
+ADDR-061,"H#302, St#24, nr EITOX, Lhr","house 302, street 24, near eitox, lahore",31.531556,74.454043,31.531224,74.454051,36.92,True,True,True,0.825,nominatim
+ADDR-062,"H#250, St#13, nr Al-Fatah, Lhr","house 250, street 13, near al-fatah, lahore",31.501281,74.367373,31.466516,74.381697,4097.38,False,False,False,0.825,nominatim
+ADDR-063,"H#340, St#9, nr Punjab Medical Center, Lhr","house 340, street 9, near punjab medical center, lahore",31.534408,74.34481,31.534543,74.345184,38.49,True,True,True,0.825,nominatim
+ADDR-064,Makan 171 Gali 16 nazd Jamia Masjid e Muhammadi Lahore,house 171 street 16 near jamia masjid e muhammadi lahore,31.494679,74.395703,31.494505,74.39564,20.25,True,True,True,0.825,nominatim
+ADDR-065,"H#209, St#17, nr Byco Petrol Pump, Lhr","house 209, street 17, near byco petrol pump, lahore",31.615946,74.258182,31.615675,74.258208,30.23,True,True,True,0.825,nominatim
+ADDR-066,"Plot 222, St 22, opp Shahkamal Mosque & Graveyard, Lahore","house 222, street 22, opposite shahkamal mosque & graveyard, lahore",31.571193,74.385802,31.571823,74.386327,85.91,True,True,True,0.825,nominatim
+ADDR-067,"64/28 near Main Market Mosque, Lahore","64, 28 near main market mosque, lahore",31.524022,74.34506,31.523656,74.344894,43.63,True,True,True,0.795,nominatim
+ADDR-068,"H#281, St#25, nr SME Bank, Lhr","house 281, street 25, near sme bank, lahore",31.477967,74.301138,31.478268,74.300934,38.66,True,True,True,0.825,nominatim
+ADDR-069,"Plot 88, St 24, opp Empire Marqee, Lahore","house 88, street 24, opposite empire marqee, lahore",31.459267,74.285519,31.459226,74.285221,28.63,True,True,True,0.825,nominatim
+ADDR-070,H 82 St 28 samne Hamdard Chowk lhr,house 82 street 28 opposite hamdard chowk lahore,31.5037,74.3315,31.447592,74.320284,6328.95,False,False,False,0.675,landmark_gazetteer
+ADDR-071,H 42 St 11 samne Jamia Masjid Darbar Wali lhr,house 42 street 11 opposite jamia masjid darbar wali lahore,31.429361,74.211462,31.429337,74.21097,46.76,True,True,True,0.825,nominatim
+ADDR-072,"Plot 149, St 8, opp Hafiz Tea Stall, Lahore","house 149, street 8, opposite hafiz tea stall, lahore",31.578153,74.302978,31.578685,74.302618,68.28,True,True,True,0.825,nominatim
+ADDR-073,H 348 St 22 samne UBL Bank lhr,house 348 street 22 opposite ubl bank lahore,31.550346,74.275293,31.551072,74.274965,86.5,True,True,True,0.825,nominatim
+ADDR-074,House 285 Street 14 qareeb Memories Fort Restaurant lhr,house 285 street 14 near memories fort restaurant lahore,31.522384,74.35669,31.522469,74.357174,46.84,True,True,True,0.825,nominatim
+ADDR-075,H 112 St 9 samne National Bank lhr,house 112 street 9 opposite national bank lahore,31.473192,74.376716,31.473386,74.376838,24.48,True,True,True,0.825,nominatim
+ADDR-076,Makan 51 Gali 5 nazd Qadsia Lahore,house 51 street 5 near qadsia lahore,31.556207,74.306249,31.556174,74.305864,36.66,True,True,True,0.825,nominatim
+ADDR-077,"189/1 near Green Studio Architects, Lahore","189, 1 near green studio architects, lahore",31.500274,74.430727,31.500332,74.430572,16.05,True,True,True,0.795,nominatim
+ADDR-078,House 20 Street 13 qareeb Pakistan Cables lhr,house 20 street 13 near pakistan cables lahore,31.56523,74.315197,31.3749,74.187289,24393.81,False,False,False,0.825,nominatim
+ADDR-079,H 290 St 10 samne Al fatah lhr,house 290 street 10 opposite al fatah lahore,31.501281,74.367373,31.524707,74.452436,8473.93,False,False,False,0.825,nominatim
+ADDR-080,"H#177, St#16, nr upap lahore, Lhr","house 177, street 16, near upap lahore, lahore",31.580218,74.420893,31.580194,74.421479,55.57,True,True,True,0.825,nominatim
+ADDR-081,H 225 St 17 samne Village Pizza lhr,house 225 street 17 opposite village pizza lahore,31.474991,74.302515,31.4748,74.302203,36.42,True,True,True,0.825,nominatim
+ADDR-082,H 146 St 3 samne National Bank - NBP lhr,house 146 street 3 opposite national bank - nbp lahore,31.576862,74.317569,31.576927,74.317703,14.61,True,True,True,0.825,nominatim
+ADDR-083,H 241 St 3 samne Nisa Sultan lhr,house 241 street 3 opposite nisa sultan lahore,31.513995,74.351116,31.514108,74.350805,32.05,True,True,True,0.825,nominatim
+ADDR-084,"295/10 near Dock 27, Lahore","295, 10 near dock 27, lahore",31.5187,74.350588,31.518766,74.350603,7.48,True,True,True,0.795,nominatim
+ADDR-085,"216/23 near China Town, Lahore","216, 23 near china town, lahore",31.506854,74.356574,31.506791,74.356617,8.11,True,True,True,0.795,nominatim
+ADDR-086,H 47 St 29 samne The Cakery Bakery lhr,house 47 street 29 opposite the cakery bakery lahore,31.504698,74.329097,31.504056,74.329031,71.66,True,True,True,0.825,nominatim
+ADDR-087,Makan 240 Gali 19 nazd ali hospital shalimar road Lahore,house 240 street 19 near ali hospital shalimar road lahore,31.572683,74.381157,31.57259,74.380665,47.74,True,True,True,0.825,nominatim
+ADDR-088,"Plot 93, St 5, opp The Burger Joint, Lahore","house 93, street 5, opposite the burger joint, lahore",31.484276,74.401692,31.484708,74.401262,63.01,True,True,True,0.825,nominatim
+ADDR-089,"177/11 near Centre Point Plaza, Lahore","177, 11 near centre point plaza, lahore",31.50713,74.336064,31.507115,74.33577,27.92,True,True,True,0.795,nominatim
+ADDR-090,Makan 115 Gali 7 nazd Maisonette Hotel Liberty Lahore,house 115 street 7 near maisonette hotel liberty lahore,31.509158,74.345915,31.509483,74.346078,39.3,True,True,True,0.825,nominatim
+ADDR-091,"299/14 near Abu Bakr Masjid, Lahore","299, 14 near abu bakr masjid, lahore",31.513319,74.275218,31.513429,74.275707,47.94,True,True,True,0.795,nominatim
+ADDR-092,House 115 Street 15 qareeb Sheera Kot lhr,house 115 street 15 near sheera kot lahore,31.538096,74.263411,31.538303,74.263328,24.32,True,True,True,0.825,nominatim
+ADDR-093,"H#268, St#19, nr Malik Hassan House, Lhr","house 268, street 19, near malik hassan house, lahore",31.471248,74.416092,31.471495,74.415762,41.64,True,True,True,0.825,nominatim
+ADDR-094,"101/18 near Nila Gumbad Market, Lahore","101, 18 near nila gumbad market, lahore",31.569397,74.312045,31.569349,74.312373,31.53,True,True,True,0.795,nominatim
+ADDR-095,House 223 Street 3 qareeb Billa Khan BBQ lhr,house 223 street 3 near billa khan bbq lahore,31.546972,74.275246,31.547155,74.274805,46.48,True,True,True,0.825,nominatim
+ADDR-096,"H#254, St#21, nr Ali CNG Station, Lhr","house 254, street 21, near ali cng station, lahore",31.614715,74.290478,31.614422,74.290333,35.36,True,True,True,0.825,nominatim
+ADDR-097,"Plot 142, St 18, opp Flat 169, Lahore","house 142, street 18, opposite flat 169, lahore",31.476594,74.309455,31.476419,74.309171,33.23,True,True,True,0.825,nominatim
+ADDR-098,Makan 274 Gali 3 nazd EURO Store Lahore,house 274 street 3 near euro store lahore,31.520264,74.439726,31.51996,74.439538,38.21,True,True,True,0.825,nominatim
+ADDR-099,Makan 182 Gali 18 nazd Asghar Hospital Lahore,house 182 street 18 near asghar hospital lahore,31.538262,74.305876,31.53855,74.306046,35.85,True,True,True,0.825,nominatim
+ADDR-100,"Plot 60, St 14, opp Rakhshanda Heights, Lahore","house 60, street 14, opposite rakhshanda heights, lahore",31.5109,74.272851,31.510976,74.272871,8.66,True,True,True,0.825,nominatim
+ADDR-101,House 322 Street 24 qareeb AnH Mart lhr,house 322 street 24 near anh mart lahore,31.378655,74.17536,31.378139,74.175195,59.48,True,True,True,0.825,nominatim
+ADDR-102,"H#172, St#25, nr Sarwat Anwer Medical Complex, Lhr","house 172, street 25, near sarwat anwer medical complex, lahore",31.494574,74.312236,31.494179,74.31265,58.91,True,True,True,0.825,nominatim
+ADDR-103,"171/20 near Jalal Sons - Valencia Town, Lahore","171, 20 near jalal sons - valencia town, lahore",31.408689,74.259368,31.408546,74.259596,26.85,True,True,True,0.81,nominatim
+ADDR-104,"Plot 147, St 22, opp Suffuse, Lahore","house 147, street 22, opposite suffuse, lahore",31.518963,74.351507,31.518632,74.345862,536.35,False,False,False,0.825,nominatim
+ADDR-105,"222/8 near Mozang Police Station, Lahore","222, 8 near mozang police station, lahore",31.556495,74.316459,31.556459,74.316416,5.71,True,True,True,0.795,nominatim
+ADDR-106,"H#128, St#28, nr Woodnstyle, Lhr","house 128, street 28, near woodnstyle, lahore",31.597187,74.300825,31.597437,74.300529,39.48,True,True,True,0.825,nominatim
+ADDR-107,"H#258, St#12, nr Optical Market, Lhr","house 258, street 12, near optical market, lahore",31.577019,74.313242,31.576833,74.313012,30.04,True,True,True,0.825,nominatim
+ADDR-108,"255/11 near Lhr Grammer, Lahore","255, 11 near lahore grammer, lahore",31.5204,74.3587,31.481134,74.390949,5330.26,False,False,False,0.25,city_fallback
+ADDR-109,"H#228, St#29, nr Damas Jewelry, Lhr","house 228, street 29, near damas jewelry, lahore",31.511161,74.350467,31.511372,74.350622,27.68,True,True,True,0.825,nominatim
+ADDR-110,H 251 St 8 samne Shrine of Tariq Abbas Durrani lhr,house 251 street 8 opposite shrine of tariq abbas durrani lahore,31.545861,74.360762,31.545809,74.360201,53.48,True,True,True,0.825,nominatim
+ADDR-111,"H#167, St#18, nr Allied Bank LTD, Lhr","house 167, street 18, near allied bank ltd, lahore",31.446996,74.296509,31.447023,74.296876,34.94,True,True,True,0.825,nominatim
+ADDR-112,"240/21 near Mobile Shop Eagle Mall, Lahore","240, 21 near mobile shop eagle mall, lahore",31.387121,74.190245,31.386808,74.189796,55.03,True,True,True,0.795,nominatim
+ADDR-113,"H#111, St#13, nr Shoaib p/s, Lhr","house 111, street 13, near shoaib p, s, lahore",31.490876,74.310619,31.570478,74.325498,8962.97,False,False,False,0.825,nominatim
+ADDR-114,"H#106, St#16, nr Auriga, Lhr","house 106, street 16, near auriga, lahore",31.524442,74.347639,31.523865,74.347654,64.18,True,True,True,0.825,nominatim
+ADDR-115,"239/9 near IES Office, Lahore","239, 9 near ies office, lahore",31.461931,74.245689,31.462074,74.24583,20.78,True,True,True,0.795,nominatim
+ADDR-116,"H#293, St#19, nr Lady & Childeren Park, Lhr","house 293, street 19, near lady & childeren park, lahore",31.377898,74.190357,31.464667,74.101713,12799.99,False,False,False,0.825,nominatim
+ADDR-117,"Plot 86, St 7, opp Faraz Manan, Lahore","house 86, street 7, opposite faraz manan, lahore",31.510064,74.350738,31.510113,74.350968,22.47,True,True,True,0.825,nominatim
+ADDR-118,H 50 St 1 samne PT Office lhr,house 50 street 1 opposite pt office lahore,31.484694,74.302186,31.484824,74.302111,16.11,True,True,True,0.825,nominatim
+ADDR-119,"H#2, St#1, nr O M C Hospital, Lhr","house 2, street 1, near o m c hospital, lahore",31.4796,74.2804,31.536093,74.338546,8357.38,False,False,False,0.661,landmark_gazetteer
+ADDR-120,Makan 19 Gali 28 nazd Cafe Costa Lahore,house 19 street 28 near cafe costa lahore,31.507153,74.350746,31.50657,74.350556,67.28,True,True,True,0.825,nominatim
+ADDR-121,H 234 St 24 samne Lahore Speciality Hospital lhr,house 234 street 24 opposite lahore speciality hospital lahore,31.377841,74.18918,31.494167,74.312158,17419.51,False,False,False,0.81,nominatim
+ADDR-122,H 324 St 24 samne Lakkan Shrine lhr,house 324 street 24 opposite lakkan shrine lahore,31.607719,74.513525,31.607702,74.513904,35.94,True,True,True,0.825,nominatim
+ADDR-123,"H#192, St#19, nr Babloo's Tandoor, Lhr","house 192, street 19, near babloo's tandoor, lahore",31.386243,74.190446,31.386095,74.190032,42.61,True,True,True,0.825,nominatim
+ADDR-124,Makan 298 Gali 2 nazd Wright Burger Lahore,house 298 street 2 near wright burger lahore,31.464614,74.389472,31.464524,74.389697,23.57,True,True,True,0.825,nominatim
+ADDR-125,"183/29 near Punjab Optics, Lahore","183, 29 near punjab optics, lahore",31.37674,74.185601,31.376838,74.18531,29.7,True,True,True,0.795,nominatim
+ADDR-126,"H#214, St#1, nr HBL Branch, Lhr","house 214, street 1, near hbl branch, lahore",31.48434,74.299511,31.484307,74.298998,48.78,True,True,True,0.825,nominatim
+ADDR-127,"Plot 144, St 6, opp Muhajireen, Lahore","house 144, street 6, opposite muhajireen, lahore",31.552499,74.365752,31.552365,74.365452,32.1,True,True,True,0.825,nominatim
+ADDR-128,"Plot 33, St 18, opp Clinix Pharmacy (Defence Branch), Lahore","house 33, street 18, opposite clinix pharmacy (defence branch), lahore",31.483664,74.407512,31.483733,74.407502,7.73,True,True,True,0.825,nominatim
+ADDR-129,"Plot 305, St 17, opp Halva Channa Puri Restaurant, Lahore","house 305, street 17, opposite halva channa puri restaurant, lahore",31.54766,74.315878,31.54799,74.315782,37.81,True,True,True,0.825,nominatim
+ADDR-130,House 51 Street 13 qareeb Secretariat Punjab Social Security Hospital lhr,house 51 street 13 near secretariat punjab social security hospital lahore,31.624663,74.288638,31.62493,74.288545,30.97,True,True,True,0.825,nominatim
+ADDR-131,"H#155, St#28, nr Students Resource, Lhr","house 155, street 28, near students resource, lahore",31.493916,74.418441,31.493884,74.418539,9.95,True,True,True,0.825,nominatim
+ADDR-132,"Plot 52, St 27, opp Family Ties, Lahore","house 52, street 27, opposite family ties, lahore",31.49147,74.416511,31.49199,74.416531,57.85,True,True,True,0.825,nominatim
+ADDR-133,"H#331, St#9, nr Tokyo Honda Center, Lhr","house 331, street 9, near tokyo honda center, lahore",31.543825,74.422041,31.543614,74.422134,25.06,True,True,True,0.825,nominatim
+ADDR-134,House 107 Street 12 qareeb Ghousia lhr,house 107 street 12 near ghousia lahore,31.594842,74.348973,31.594921,74.34874,23.75,True,True,True,0.825,nominatim
+ADDR-135,H 294 St 7 samne Main Library lhr,house 294 street 7 opposite main library lahore,31.57394,74.308125,31.499094,74.305795,8325.42,False,False,False,0.825,nominatim
+ADDR-136,"Plot 206, St 9, opp Post office, EME, Lahore","house 206, street 9, opposite post office, eme, lahore",31.569706,74.304467,31.42865,74.210584,18034.38,False,False,False,0.825,nominatim
+ADDR-137,"Plot 34, St 17, opp Lateefiah, Lahore","house 34, street 17, opposite lateefiah, lahore",31.572922,74.292548,31.57282,74.292469,13.59,True,True,True,0.825,nominatim
+ADDR-138,House 198 Street 18 qareeb Lahore Sarangi School lhr,house 198 street 18 near lahore sarangi school lahore,31.377848,74.190627,31.577484,74.313326,25063.22,False,False,False,0.81,nominatim
+ADDR-139,Makan 120 Gali 16 nazd First Pharmacy Lahore,house 120 street 16 near first pharmacy lahore,31.370069,74.185791,31.370071,74.186518,69.02,True,True,True,0.825,nominatim
+ADDR-140,House 151 Street 28 qareeb Hasneen lhr,house 151 street 28 near hasneen lahore,31.57985,74.328561,31.580209,74.328587,39.99,True,True,True,0.825,nominatim
+ADDR-141,H 45 St 27 samne Alnoor Clinical Laboratory lhr,house 45 street 27 opposite alnoor clinical laboratory lahore,31.534592,74.328401,31.534549,74.328183,21.21,True,True,True,0.825,nominatim
+ADDR-142,Makan 176 Gali 8 nazd The Lakhanvi Lahore,house 176 street 8 near the lakhanvi lahore,31.558989,74.327393,31.558776,74.32758,29.58,True,True,True,0.825,nominatim
+ADDR-143,"304/25 near bismilah ks. atif area start, Lahore","304, 25 near bismilah ks. atif area start, lahore",31.583347,74.346301,31.583275,74.346429,14.53,True,True,True,0.795,nominatim
+ADDR-144,Makan 20 Gali 15 nazd Khalida Lahore,house 20 street 15 near khalida lahore,31.575463,74.286983,31.575697,74.28647,55.13,True,True,True,0.825,nominatim
+ADDR-145,"Plot 316, St 1, opp CMH Lahore, Lahore","house 316, street 1, opposite cmh lahore, lahore",31.539165,74.371175,31.538791,74.371557,55.14,True,True,True,0.825,nominatim
+ADDR-146,"H#289, St#21, nr gourmet Baker & Sweet, Lhr","house 289, street 21, near gourmet baker & sweet, lahore",31.586902,74.405432,31.586722,74.405011,44.62,True,True,True,0.825,nominatim
+ADDR-147,House 178 Street 11 qareeb WILL Motorcycle dealership lhr,house 178 street 11 near will motorcycle dealership lahore,31.490314,74.37829,31.490919,74.378412,68.26,True,True,True,0.825,nominatim
+ADDR-148,Makan 335 Gali 13 nazd Jamia Masjid Tulspura Lahore,house 335 street 13 near jamia masjid tulspura lahore,31.582111,74.459931,31.582227,74.459494,43.36,True,True,True,0.825,nominatim
+ADDR-149,H 263 St 12 samne Pak Hospital lhr,house 263 street 12 opposite pak hospital lahore,31.531993,74.324599,31.531971,74.324821,21.18,True,True,True,0.825,nominatim
+ADDR-150,House 224 Street 22 qareeb qingqi to Wagah lhr,house 224 street 22 near qingqi to wagah lahore,31.596988,74.499484,31.597155,74.499291,26.06,True,True,True,0.825,nominatim
+ADDR-151,H 146 St 25 samne Ittihad Colony Graveyard lhr,house 146 street 25 opposite ittihad colony graveyard lahore,31.525295,74.288818,31.525053,74.28857,35.73,True,True,True,0.825,nominatim
+ADDR-152,H 346 St 24 samne Mian G Pan Shop lhr,house 346 street 24 opposite mian g pan shop lahore,31.535458,74.304885,31.53541,74.305278,37.63,True,True,True,0.825,nominatim
+ADDR-153,Makan 295 Gali 12 nazd Masjid Eden Villas Lahore,house 295 street 12 near masjid eden villas lahore,31.470164,74.321599,31.470197,74.321672,7.84,True,True,True,0.825,nominatim
+ADDR-154,"Plot 28, St 14, opp Rahim store, Lahore","house 28, street 14, opposite rahim store, lahore",31.521694,74.29053,31.521604,74.290267,26.86,True,True,True,0.825,nominatim
+ADDR-155,H 86 St 27 samne Sadabahar Pearl Marquee lhr,house 86 street 27 opposite sadabahar pearl marquee lahore,31.462837,74.364789,31.462445,74.364967,46.74,True,True,True,0.825,nominatim
+ADDR-156,"Plot 16, St 6, opp Al-Fateh Electric Store, Lahore","house 16, street 6, opposite al-fateh electric store, lahore",31.524475,74.318605,31.524762,74.317935,71.07,True,True,True,0.825,nominatim
+ADDR-157,Makan 5 Gali 3 nazd Imtiaz Super Market - DHA Lahore,house 5 street 3 near imtiaz super market - dha lahore,31.475626,74.401269,31.47542,74.401338,23.82,True,True,True,0.84,nominatim
+ADDR-158,House 86 Street 17 qareeb Al Mairah Dental and Cosmetics Clinic lhr,house 86 street 17 near al mairah dental and cosmetics clinic lahore,31.499526,74.366683,31.499463,74.366639,8.15,True,True,True,0.825,nominatim
+ADDR-159,"215/2 near Khan Plastic House, Lahore","215, 2 near khan plastic house, lahore",31.525281,74.301204,31.525458,74.30139,26.42,True,True,True,0.795,nominatim
+ADDR-160,H 128 St 28 samne Mahan Air lhr,house 128 street 28 opposite mahan air lahore,31.561935,74.337023,31.562074,74.337106,17.34,True,True,True,0.825,nominatim
+ADDR-161,"Plot 241, St 25, opp World Real Estate, Lahore","house 241, street 25, opposite world real estate, lahore",31.444967,74.227789,31.44489,74.227578,21.77,True,True,True,0.825,nominatim
+ADDR-162,H 177 St 4 samne Faran Hospital lhr,house 177 street 4 opposite faran hospital lahore,31.566729,74.290924,31.566418,74.290675,41.86,True,True,True,0.825,nominatim
+ADDR-163,H 8 St 12 samne Al-Furqan Traders - Sewing Machines lhr,house 8 street 12 opposite al-furqan traders - sewing machines lahore,31.572521,74.332818,31.572534,74.332604,20.32,True,True,True,0.825,nominatim
+ADDR-164,"Plot 321, St 1, opp Toyota Shaheen Motors, Lahore","house 321, street 1, opposite toyota shaheen motors, lahore",31.544381,74.320181,31.544566,74.320136,21.01,True,True,True,0.825,nominatim
+ADDR-165,"213/27 near Corvit Lahore, Lahore","213, 27 near corvit lahore, lahore",31.515009,74.346934,31.514122,74.34587,141.07,False,True,True,0.795,nominatim
+ADDR-166,"H#157, St#17, nr Restaurant Lahore City, Lhr","house 157, street 17, near restaurant lahore city, lahore",31.451567,74.26834,31.566727,74.326109,13927.15,False,False,False,0.825,nominatim
+ADDR-167,"184/19 near Old Tollinton Market, Lahore","184, 19 near old tollinton market, lahore",31.567791,74.309454,31.568125,74.309804,49.79,True,True,True,0.795,nominatim
+ADDR-168,"343/29 near Government College University-GCU, Lahore","343, 29 near government college university-gcu, lahore",31.571506,74.308697,31.571596,74.308023,64.63,True,True,True,0.795,nominatim
+ADDR-169,House 100 Street 28 qareeb Punjab Religious Book Society lhr,house 100 street 28 near punjab religious book society lahore,31.56893,74.310318,31.568662,74.310518,35.31,True,True,True,0.825,nominatim
+ADDR-170,"273/15 near Hafeez Eye Centre, Lahore","273, 15 near hafeez eye centre, lahore",31.472893,74.25348,31.472599,74.253246,39.51,True,True,True,0.795,nominatim
+ADDR-171,"Plot 336, St 19, opp Ice Palace, Lahore","house 336, street 19, opposite ice palace, lahore",31.484571,74.4086,31.484266,74.40867,34.56,True,True,True,0.825,nominatim
+ADDR-172,"339/24 near Soneri Bank, Lahore","339, 24 near soneri bank, lahore",31.544121,74.421102,31.369621,74.18629,29539.21,False,False,False,0.795,nominatim
+ADDR-173,H 178 St 23 samne Police station lhr,house 178 street 23 opposite police station lahore,31.473671,74.354584,31.473874,74.354651,23.45,True,True,True,0.825,nominatim
+ADDR-174,H 171 St 10 samne Sultani Rice Traders lhr,house 171 street 10 opposite sultani rice traders lahore,31.500367,74.258274,31.500496,74.258113,20.95,True,True,True,0.825,nominatim
+ADDR-175,Makan 227 Gali 3 nazd Generation Flagship Strore Lahore,house 227 street 3 near generation flagship strore lahore,31.521059,74.349131,31.5209,74.349283,22.81,True,True,True,0.825,nominatim
+ADDR-176,"194/13 near Imrania, Lahore","194, 13 near imrania, lahore",31.529196,74.34274,31.529308,74.342268,46.44,True,True,True,0.795,nominatim
+ADDR-177,"Plot 333, St 2, opp Ayubia Market, Lahore","house 333, street 2, opposite ayubia market, lahore",31.51176,74.313663,31.511819,74.313264,38.39,True,True,True,0.825,nominatim
+ADDR-178,"39/20 near RANA Pharmacy, Lahore","39, 20 near rana pharmacy, lahore",31.484724,74.391773,31.541756,74.332697,8460.41,False,False,False,0.795,nominatim
+ADDR-179,"Plot 138, St 24, opp barqi police, Lahore","house 138, street 24, opposite barqi police, lahore",31.514945,74.461952,31.514791,74.462358,42.12,True,True,True,0.825,nominatim
+ADDR-180,H 18 St 7 samne Bank AlHabib lhr,house 18 street 7 opposite bank alhabib lahore,31.372692,74.18524,31.3727,74.185315,7.18,True,True,True,0.825,nominatim
+ADDR-181,House 92 Street 20 qareeb The Brasserie Lahore lhr,house 92 street 20 near the brasserie lahore lahore,31.518726,74.345876,31.518559,74.345664,27.36,True,True,True,0.825,nominatim
+ADDR-182,"11/18 near Gourmet Marquee, Lahore","11, 18 near gourmet marquee, lahore",31.512744,74.353705,31.512484,74.353029,70.3,True,True,True,0.795,nominatim
+ADDR-183,"183/11 near IN Canal Resturant, Lahore","183, 11 near in canal resturant, lahore",31.519048,74.326694,31.518946,74.326151,52.71,True,True,True,0.795,nominatim
+ADDR-184,"Plot 298, St 14, opp Fine Pizza, Lahore","house 298, street 14, opposite fine pizza, lahore",31.465451,74.315234,31.46538,74.315181,9.36,True,True,True,0.825,nominatim
+ADDR-185,"303/6 near Chidren Hospital Mosque, Lahore","303, 6 near chidren hospital mosque, lahore",31.478605,74.342916,31.478736,74.342498,42.23,True,True,True,0.795,nominatim
+ADDR-186,"30/13 near Eastern College, Lahore","30, 13 near eastern college, lahore",31.486036,74.305509,31.486549,74.305558,57.23,True,True,True,0.795,nominatim
+ADDR-187,House 271 Street 12 qareeb The Educators Al Rauf Campus lhr,house 271 street 12 near the educators al rauf campus lahore,31.531331,74.303295,31.531485,74.30281,49.05,True,True,True,0.825,nominatim
+ADDR-188,"Plot 48, St 2, opp Urban Kitchen, Lahore","house 48, street 2, opposite urban kitchen, lahore",31.520915,74.352032,31.520817,74.35255,50.29,True,True,True,0.825,nominatim
+ADDR-189,"H#121, St#4, nr Makki Shaadi Hall, Lhr","house 121, street 4, near makki shaadi hall, lahore",31.5822,74.306244,31.581924,74.306409,34.44,True,True,True,0.825,nominatim
+ADDR-190,"H#128, St#17, nr Eastern Carpet & Curios, Lhr","house 128, street 17, near eastern carpet & curios, lahore",31.572693,74.333731,31.572476,74.333781,24.59,True,True,True,0.825,nominatim
+ADDR-191,"Plot 308, St 10, opp The Right School, Lahore","house 308, street 10, opposite the right school, lahore",31.503577,74.332237,31.503154,74.332232,47.04,True,True,True,0.825,nominatim
+ADDR-192,House 147 Street 15 qareeb Misri Shah Police Station lhr,house 147 street 15 near misri shah police station lahore,31.584215,74.34232,31.584129,74.342297,9.81,True,True,True,0.825,nominatim
+ADDR-193,House 135 Street 7 qareeb skans abu bakar lhr,house 135 street 7 near skans abu bakar lahore,31.512297,74.323732,31.512418,74.323585,19.37,True,True,True,0.825,nominatim
+ADDR-194,"114/29 near Noor Clinic, Lahore","114, 29 near noor clinic, lahore",31.496456,74.42598,31.442272,74.297154,13622.68,False,False,False,0.795,nominatim
+ADDR-195,H 9 St 9 samne Colony lhr,house 9 street 9 opposite colony lahore,31.517685,74.360318,31.517894,74.360416,25.03,True,True,True,0.825,nominatim
+ADDR-196,H 85 St 11 samne Real Cottages Mosque lhr,house 85 street 11 opposite real cottages mosque lahore,31.488188,74.408744,31.488284,74.408862,15.46,True,True,True,0.825,nominatim
+ADDR-197,House 88 Street 23 qareeb Sports Club lhr,house 88 street 23 near sports club lahore,31.434329,74.213854,31.434533,74.214029,28.11,True,True,True,0.825,nominatim
+ADDR-198,H 274 St 28 samne DHA security Office Z Block ph3 lhr,house 274 street 28 opposite dha security office z block ph3 lahore,31.47,74.405,31.476577,74.381634,2333.51,False,False,False,0.61,area_centroid
+ADDR-199,Makan 165 Gali 6 nazd Sky Gym Lahore,house 165 street 6 near sky gym lahore,31.481267,74.274718,31.481642,74.27459,43.43,True,True,True,0.825,nominatim
+ADDR-200,H 197 St 10 samne Iqbal Book Centrt lhr,house 197 street 10 opposite iqbal book centrt lahore,31.518543,74.318722,31.518621,74.318653,10.86,True,True,True,0.825,nominatim

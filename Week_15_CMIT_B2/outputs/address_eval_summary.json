@@ -1,10 +1,17 @@
 {
+  "benchmark_type": "unseen_osm_pois_non_circular",
   "n_addresses": 200,
-  "pct_within_100m": 99.0,
-  "pct_within_250m": 100.0,
-  "pct_within_500m": 100.0,
-  "mean_error_m": 41.52,
-  "median_error_m": 38.47,
-  "p90_error_m": 66.94,
-  "mean_confidence": 0.91
+  "pct_within_100m": 87.5,
+  "pct_within_250m": 88.5,
+  "pct_within_500m": 88.5,
+  "mean_error_m": 1310.68,
+  "median_error_m": 36.0,
+  "p90_error_m": 2604.8,
+  "mean_confidence": 0.812,
+  "source_breakdown": {
+    "nominatim": 195,
+    "city_fallback": 2,
+    "landmark_gazetteer": 2,
+    "area_centroid": 1
+  }
 }

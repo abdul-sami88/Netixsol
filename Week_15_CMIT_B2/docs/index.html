@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RaftarExpress Lahore — Geospatial EDA Maps</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; color: #1f2937; line-height: 1.6; }
+    h1 { color: #0f172a; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; background: #f9fafb; }
+    .card a { display: inline-block; margin-top: 10px; padding: 8px 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    .card a:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <h1>RaftarExpress Lahore — Day 1 Geospatial Foundation &amp; EDA</h1>
+  <p>Interactive H3 spatial maps generated from 60 days of synthetic Lahore orders (~1.72M orders, 800 riders, 7 hubs) and OpenStreetMap geometry.</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Order Demand Heatmap (H3 Res-8)</h3>
+      <p>60-day order density across 728 active H3 Resolution 8 hexagons (~0.74 km&sup2; each) with dispatch hub locations.</p>
+      <a href="map_order_heatmap.html">Open Order Heatmap</a>
+    </div>
+    <div class="card">
+      <h3>Late &amp; COD Refusal Hotspots</h3>
+      <p>Late delivery rate (&gt; 45 min SLA) choropleth overlaid with top-25 COD refusal hotspot hexagons.</p>
+      <a href="map_late_and_refusal_hotspots.html">Open Hotspot Map</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -160,8 +160,15 @@ class LahoreGeocoder:
         lm_match = self.match_landmark(parsed.landmark, parsed.normalized_text)
         area_coords = AREA_CENTROIDS.get(parsed.area) if parsed.area else None
 
-        nom_query_parts = [p for p in [parsed.street, parsed.block, parsed.area, "Lahore", "Pakistan"] if p]
-        nom_hit = self.query_nominatim(", ".join(nom_query_parts)) if len(nom_query_parts) >= 3 else None
+        # Query Nominatim using landmark first if not in local gazetteer, then street/block/area
+        nom_hit = None
+        if parsed.landmark and not lm_match:
+            lm_q = ", ".join([p for p in [parsed.landmark, parsed.area, "Lahore", "Pakistan"] if p])
+            nom_hit = self.query_nominatim(lm_q)
+        if not nom_hit:
+            nom_query_parts = [p for p in [parsed.street, parsed.block, parsed.area, "Lahore", "Pakistan"] if p]
+            if len(nom_query_parts) >= 3:
+                nom_hit = self.query_nominatim(", ".join(nom_query_parts))
 
         # Coordinate fusion & confidence scoring
         lat, lon = 31.5204, 74.3587

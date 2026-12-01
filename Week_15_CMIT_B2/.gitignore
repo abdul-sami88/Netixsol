@@ -13,5 +13,3 @@ data/osrm/
 *.duckdb
 *.graphml
 .pytest_cache/
-outputs/*.html
-!outputs/.gitkeep
