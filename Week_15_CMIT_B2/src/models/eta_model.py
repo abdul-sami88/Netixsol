@@ -20,6 +20,7 @@ from sklearn.pipeline import make_pipeline
 import xgboost as xgb
 
 from src.config import OUTPUTS_DIR, ROOT_DIR
+from src.models.inference_utils import format_customer_eta_range, update_live_eta
 
 MODELS_DIR = ROOT_DIR / "models"
 MODELS_DIR.mkdir(parents=True, exist_ok=True)

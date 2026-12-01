@@ -15,8 +15,11 @@ from src.config import DATA_DIR, HUBS, OUTPUTS_DIR, OSRM_URL, ROOT_DIR
 from src.address.geocoder import LahoreGeocoder
 from src.indexing.h3_utils import explain_h3_resolution
 from src.geo_math import haversine_m
-from src.models.eta_model import format_customer_eta_range, update_live_eta
-from src.models.cod_risk import assign_cod_risk_action
+from src.models.inference_utils import (
+    assign_cod_risk_action,
+    format_customer_eta_range,
+    update_live_eta,
+)
 
 app = FastAPI(
     title="RaftarExpress Lahore — AI Last-Mile Logistics Platform",

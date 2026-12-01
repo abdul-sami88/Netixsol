@@ -13,6 +13,7 @@ import shap
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from src.config import OUTPUTS_DIR, ROOT_DIR
+from src.models.inference_utils import assign_cod_risk_action
 
 MODELS_DIR = ROOT_DIR / "models"
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
