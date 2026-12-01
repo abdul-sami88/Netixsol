@@ -25,8 +25,13 @@ Geospatial foundation, road-network routing, H3 indexing, Lahore address intelli
   - Analytical charts (`chart_delivery_time_by_area.png`, `chart_rider_utilisation.png`, `chart_supply_vs_demand_peaks.png`)
   - Actionable insights (`outputs/eda_insights.md`) and full EDA notebook (`notebooks/geospatial_eda.ipynb`)
 
-## Live Maps (GitHub Pages)
-Enable **Settings → Pages → Deploy from branch (`master` / `/docs`)** to publish the interactive maps at `https://<your-username>.github.io/<your-repo>/`.
+## Live App (FastAPI + Render Free Tier)
+Run locally:
+```bash
+uvicorn src.api.app:app --reload --port 8000
+```
+Deploy on **Render** (free tier) using the included [render.yaml](render.yaml) (`requirements-render.txt`, `uvicorn src.api.app:app --host 0.0.0.0 --port $PORT`).
+Endpoints: `/` (dashboard), `/maps/order-heatmap`, `/maps/hotspots`, `/docs`, `/api/summary`, `/api/address/geocode?q=...`, `/api/route`.
 
 ## Quickstart
 
