@@ -33,28 +33,51 @@ def solve_ortools_vrp(
     filter_unconfirmed_cod: bool = False,
     express_penalty_per_min: int = 1200,
     sticky_assignment: Optional[Dict[int, int]] = None,
+    switch_penalty_m: int = 1800,
+    starts: Optional[List[int]] = None,
+    ends: Optional[List[int]] = None,
 ) -> Tuple[List[List[int]], dict]:
-    """Solve Lahore CVRP+VRPTW+PDP with OR-Tools and return (routes, metrics)."""
+    """Solve Lahore CVRP+VRPTW+PDP(+MDVRP) with OR-Tools and return (routes, metrics)."""
     active_nodes = [
         n for n in range(1, len(inst.coords))
         if (not filter_unconfirmed_cod or inst.cod_confirmed[n])
     ]
-    # Map sub-index 0 = depot, 1..M = active_nodes
-    sub_to_orig = [0] + active_nodes
+    n_depots = 1 if starts is None else len(set(starts))
+    # Depot nodes are 0..n_depots-1; customer nodes are sub_to_orig[n_depots..]
+    depot_orig = list(range(n_depots))
+    sub_to_orig = depot_orig + [n for n in active_nodes if n >= n_depots]
     orig_to_sub = {orig: sub for sub, orig in enumerate(sub_to_orig)}
     n_sub = len(sub_to_orig)
 
-    manager = pywrapcp.RoutingIndexManager(n_sub, inst.num_vehicles, 0)
+    if starts is not None and ends is not None:
+        manager = pywrapcp.RoutingIndexManager(n_sub, inst.num_vehicles, starts, ends)
+    else:
+        manager = pywrapcp.RoutingIndexManager(n_sub, inst.num_vehicles, 0)
     routing = pywrapcp.RoutingModel(manager)
 
-    # 1. Distance callback & dimension
+    # 1. Distance callback & dimension (with optional soft rider-switch penalty for rolling stability)
     def distance_cb(from_index: int, to_index: int) -> int:
         u = sub_to_orig[manager.IndexToNode(from_index)]
         v = sub_to_orig[manager.IndexToNode(to_index)]
         return int(inst.distance_m[u, v])
 
     dist_cb_idx = routing.RegisterTransitCallback(distance_cb)
-    routing.SetArcCostEvaluatorOfAllVehicles(dist_cb_idx)
+    if sticky_assignment:
+        for k in range(inst.num_vehicles):
+            def _make_veh_cb(veh_k: int):
+                def _cb(from_index: int, to_index: int) -> int:
+                    u = sub_to_orig[manager.IndexToNode(from_index)]
+                    v = sub_to_orig[manager.IndexToNode(to_index)]
+                    cost = int(inst.distance_m[u, v])
+                    if v in sticky_assignment and sticky_assignment[v] != veh_k:
+                        cost += int(switch_penalty_m)
+                    return cost
+                return _cb
+            v_cb = routing.RegisterTransitCallback(_make_veh_cb(k))
+            routing.SetArcCostEvaluatorOfVehicle(v_cb, k)
+    else:
+        routing.SetArcCostEvaluatorOfAllVehicles(dist_cb_idx)
+
     routing.AddDimension(dist_cb_idx, 0, 250_000, True, "Distance")
     dist_dim = routing.GetDimensionOrDie("Distance")
     if fairness_span_coeff > 0:
@@ -85,14 +108,12 @@ def solve_ortools_vrp(
     routing.AddDimension(time_cb_idx, 60, horizon, False, "Time")
     time_dim = routing.GetDimensionOrDie("Time")
 
-    for sub_idx in range(1, n_sub):
+    for sub_idx in range(n_depots, n_sub):
         orig = sub_to_orig[sub_idx]
         idx = manager.NodeToIndex(sub_idx)
         time_dim.CumulVar(idx).SetRange(int(inst.tw_start_min[orig]), horizon)
         penalty = express_penalty_per_min if inst.is_express[orig] else 120
         time_dim.SetCumulVarSoftUpperBound(idx, int(inst.tw_end_min[orig]), penalty)
-        if sticky_assignment and orig in sticky_assignment:
-            routing.VehicleVar(idx).SetValue(int(sticky_assignment[orig]))
 
     for v in range(inst.num_vehicles):
         start_idx = routing.Start(v)
@@ -135,7 +156,7 @@ def solve_ortools_vrp(
         idx = routing.Start(v)
         while not routing.IsEnd(idx):
             node_sub = manager.IndexToNode(idx)
-            if node_sub != 0:
+            if node_sub >= n_depots:
                 r.append(sub_to_orig[node_sub])
             idx = sol.Value(routing.NextVar(idx))
         routes.append(r)

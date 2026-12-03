@@ -1,0 +1,452 @@
+{
+  "ORD-0000001": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Delivered",
+    "eta_p50_min": 16.9,
+    "eta_p90_min": 21.6,
+    "is_cod": true,
+    "order_value_pkr": 391.0
+  },
+  "ORD-0000002": {
+    "hub_id": "HUB-04",
+    "zone": "Model Town",
+    "status": "Delivered",
+    "eta_p50_min": 11.1,
+    "eta_p90_min": 14.2,
+    "is_cod": true,
+    "order_value_pkr": 1315.0
+  },
+  "ORD-0000003": {
+    "hub_id": "HUB-03",
+    "zone": "Township",
+    "status": "Delivered",
+    "eta_p50_min": 11.1,
+    "eta_p90_min": 14.2,
+    "is_cod": true,
+    "order_value_pkr": 1199.0
+  },
+  "ORD-0000004": {
+    "hub_id": "HUB-05",
+    "zone": "Walled City",
+    "status": "Delivered",
+    "eta_p50_min": 14.2,
+    "eta_p90_min": 18.2,
+    "is_cod": false,
+    "order_value_pkr": 1264.0
+  },
+  "ORD-0000005": {
+    "hub_id": "HUB-07",
+    "zone": "Cantt",
+    "status": "Delivered",
+    "eta_p50_min": 10.1,
+    "eta_p90_min": 13.0,
+    "is_cod": true,
+    "order_value_pkr": 3243.0
+  },
+  "ORD-0000006": {
+    "hub_id": "HUB-01",
+    "zone": "Gulberg III",
+    "status": "Delivered",
+    "eta_p50_min": 21.7,
+    "eta_p90_min": 27.7,
+    "is_cod": true,
+    "order_value_pkr": 2068.0
+  },
+  "ORD-0000007": {
+    "hub_id": "HUB-06",
+    "zone": "Bahria Town",
+    "status": "Delivered",
+    "eta_p50_min": 8.3,
+    "eta_p90_min": 10.6,
+    "is_cod": true,
+    "order_value_pkr": 1777.0
+  },
+  "ORD-0000008": {
+    "hub_id": "HUB-01",
+    "zone": "Gulberg III",
+    "status": "Out for Delivery",
+    "eta_p50_min": 27.3,
+    "eta_p90_min": 34.9,
+    "is_cod": true,
+    "order_value_pkr": 1054.0
+  },
+  "ORD-0000009": {
+    "hub_id": "HUB-01",
+    "zone": "Gulberg III",
+    "status": "Delivered",
+    "eta_p50_min": 17.6,
+    "eta_p90_min": 22.6,
+    "is_cod": true,
+    "order_value_pkr": 738.0
+  },
+  "ORD-0000010": {
+    "hub_id": "HUB-04",
+    "zone": "Township",
+    "status": "Out for Delivery",
+    "eta_p50_min": 35.1,
+    "eta_p90_min": 44.9,
+    "is_cod": true,
+    "order_value_pkr": 4033.0
+  },
+  "ORD-0000011": {
+    "hub_id": "HUB-06",
+    "zone": "Bahria Town",
+    "status": "Out for Delivery",
+    "eta_p50_min": 29.0,
+    "eta_p90_min": 37.1,
+    "is_cod": false,
+    "order_value_pkr": 1914.0
+  },
+  "ORD-0000012": {
+    "hub_id": "HUB-01",
+    "zone": "Gulberg III",
+    "status": "Delivered",
+    "eta_p50_min": 26.3,
+    "eta_p90_min": 33.7,
+    "is_cod": true,
+    "order_value_pkr": 2536.0
+  },
+  "ORD-0000013": {
+    "hub_id": "HUB-04",
+    "zone": "Model Town",
+    "status": "Delivered",
+    "eta_p50_min": 12.3,
+    "eta_p90_min": 15.7,
+    "is_cod": false,
+    "order_value_pkr": 1744.0
+  },
+  "ORD-0000014": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 6",
+    "status": "Delivered",
+    "eta_p50_min": 17.1,
+    "eta_p90_min": 21.8,
+    "is_cod": false,
+    "order_value_pkr": 957.0
+  },
+  "ORD-0000015": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 5",
+    "status": "Delivered",
+    "eta_p50_min": 27.5,
+    "eta_p90_min": 35.2,
+    "is_cod": true,
+    "order_value_pkr": 1647.0
+  },
+  "ORD-0000016": {
+    "hub_id": "HUB-01",
+    "zone": "Ichhra",
+    "status": "Delivered",
+    "eta_p50_min": 21.8,
+    "eta_p90_min": 27.9,
+    "is_cod": true,
+    "order_value_pkr": 1019.0
+  },
+  "ORD-0000017": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 5",
+    "status": "Delivered",
+    "eta_p50_min": 10.5,
+    "eta_p90_min": 13.5,
+    "is_cod": true,
+    "order_value_pkr": 886.0
+  },
+  "ORD-0000018": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 5",
+    "status": "Delivered",
+    "eta_p50_min": 21.6,
+    "eta_p90_min": 27.7,
+    "is_cod": false,
+    "order_value_pkr": 3609.0
+  },
+  "ORD-0000019": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 5",
+    "status": "Delivered",
+    "eta_p50_min": 19.7,
+    "eta_p90_min": 25.2,
+    "is_cod": true,
+    "order_value_pkr": 371.0
+  },
+  "ORD-0000020": {
+    "hub_id": "HUB-05",
+    "zone": "Walled City",
+    "status": "Delivered",
+    "eta_p50_min": 14.7,
+    "eta_p90_min": 18.8,
+    "is_cod": true,
+    "order_value_pkr": 2744.0
+  },
+  "ORD-0000021": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 5",
+    "status": "Delivered",
+    "eta_p50_min": 10.6,
+    "eta_p90_min": 13.6,
+    "is_cod": false,
+    "order_value_pkr": 1102.0
+  },
+  "ORD-0000022": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Delivered",
+    "eta_p50_min": 21.3,
+    "eta_p90_min": 27.3,
+    "is_cod": true,
+    "order_value_pkr": 693.0
+  },
+  "ORD-0000023": {
+    "hub_id": "HUB-03",
+    "zone": "Township",
+    "status": "Delivered",
+    "eta_p50_min": 22.6,
+    "eta_p90_min": 28.9,
+    "is_cod": true,
+    "order_value_pkr": 1060.0
+  },
+  "ORD-0000024": {
+    "hub_id": "HUB-06",
+    "zone": "Bahria Town",
+    "status": "Delivered",
+    "eta_p50_min": 17.9,
+    "eta_p90_min": 23.0,
+    "is_cod": false,
+    "order_value_pkr": 3004.0
+  },
+  "ORD-0000025": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 5",
+    "status": "Delivered",
+    "eta_p50_min": 13.6,
+    "eta_p90_min": 17.4,
+    "is_cod": true,
+    "order_value_pkr": 2500.0
+  },
+  "ORD-0000026": {
+    "hub_id": "HUB-04",
+    "zone": "Garden Town",
+    "status": "Delivered",
+    "eta_p50_min": 14.1,
+    "eta_p90_min": 18.0,
+    "is_cod": true,
+    "order_value_pkr": 2419.0
+  },
+  "ORD-0000027": {
+    "hub_id": "HUB-04",
+    "zone": "Model Town",
+    "status": "Delivered",
+    "eta_p50_min": 22.8,
+    "eta_p90_min": 29.2,
+    "is_cod": true,
+    "order_value_pkr": 939.0
+  },
+  "ORD-0000028": {
+    "hub_id": "HUB-01",
+    "zone": "Ichhra",
+    "status": "Out for Delivery",
+    "eta_p50_min": 20.5,
+    "eta_p90_min": 26.3,
+    "is_cod": true,
+    "order_value_pkr": 655.0
+  },
+  "ORD-0000029": {
+    "hub_id": "HUB-01",
+    "zone": "Gulberg III",
+    "status": "Delivered",
+    "eta_p50_min": 7.1,
+    "eta_p90_min": 9.1,
+    "is_cod": true,
+    "order_value_pkr": 4763.0
+  },
+  "ORD-0000030": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 5",
+    "status": "Delivered",
+    "eta_p50_min": 8.9,
+    "eta_p90_min": 11.4,
+    "is_cod": true,
+    "order_value_pkr": 1411.0
+  },
+  "ORD-0000031": {
+    "hub_id": "HUB-01",
+    "zone": "Gulberg III",
+    "status": "Delivered",
+    "eta_p50_min": 20.1,
+    "eta_p90_min": 25.7,
+    "is_cod": true,
+    "order_value_pkr": 1930.0
+  },
+  "ORD-0000032": {
+    "hub_id": "HUB-04",
+    "zone": "Model Town",
+    "status": "Delivered",
+    "eta_p50_min": 16.5,
+    "eta_p90_min": 21.1,
+    "is_cod": false,
+    "order_value_pkr": 2698.0
+  },
+  "ORD-0000033": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Delivered",
+    "eta_p50_min": 5.7,
+    "eta_p90_min": 7.3,
+    "is_cod": true,
+    "order_value_pkr": 668.0
+  },
+  "ORD-0000034": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Delivered",
+    "eta_p50_min": 9.2,
+    "eta_p90_min": 11.8,
+    "is_cod": true,
+    "order_value_pkr": 1000.0
+  },
+  "ORD-0000035": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Delivered",
+    "eta_p50_min": 24.6,
+    "eta_p90_min": 31.5,
+    "is_cod": true,
+    "order_value_pkr": 484.0
+  },
+  "ORD-0000036": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Delivered",
+    "eta_p50_min": 21.3,
+    "eta_p90_min": 27.3,
+    "is_cod": false,
+    "order_value_pkr": 1737.0
+  },
+  "ORD-0000037": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Out for Delivery",
+    "eta_p50_min": 26.9,
+    "eta_p90_min": 34.5,
+    "is_cod": true,
+    "order_value_pkr": 901.0
+  },
+  "ORD-0000038": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 5",
+    "status": "Delivered",
+    "eta_p50_min": 14.4,
+    "eta_p90_min": 18.4,
+    "is_cod": true,
+    "order_value_pkr": 1974.0
+  },
+  "ORD-0000039": {
+    "hub_id": "HUB-06",
+    "zone": "Bahria Town",
+    "status": "Delivered",
+    "eta_p50_min": 21.5,
+    "eta_p90_min": 27.6,
+    "is_cod": true,
+    "order_value_pkr": 1243.0
+  },
+  "ORD-0000040": {
+    "hub_id": "HUB-04",
+    "zone": "Garden Town",
+    "status": "Delivered",
+    "eta_p50_min": 19.6,
+    "eta_p90_min": 25.2,
+    "is_cod": false,
+    "order_value_pkr": 860.0
+  },
+  "ORD-0000041": {
+    "hub_id": "HUB-05",
+    "zone": "Shahdara",
+    "status": "Out for Delivery",
+    "eta_p50_min": 26.8,
+    "eta_p90_min": 34.3,
+    "is_cod": true,
+    "order_value_pkr": 213.0
+  },
+  "ORD-0000042": {
+    "hub_id": "HUB-01",
+    "zone": "Gulberg III",
+    "status": "Delivered",
+    "eta_p50_min": 15.3,
+    "eta_p90_min": 19.5,
+    "is_cod": true,
+    "order_value_pkr": 1043.0
+  },
+  "ORD-0000043": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Delivered",
+    "eta_p50_min": 26.6,
+    "eta_p90_min": 34.1,
+    "is_cod": true,
+    "order_value_pkr": 2346.0
+  },
+  "ORD-0000044": {
+    "hub_id": "HUB-02",
+    "zone": "DHA Phase 6",
+    "status": "Delivered",
+    "eta_p50_min": 13.2,
+    "eta_p90_min": 16.9,
+    "is_cod": true,
+    "order_value_pkr": 3728.0
+  },
+  "ORD-0000045": {
+    "hub_id": "HUB-06",
+    "zone": "Bahria Town",
+    "status": "Delivered",
+    "eta_p50_min": 8.8,
+    "eta_p90_min": 11.2,
+    "is_cod": true,
+    "order_value_pkr": 2630.0
+  },
+  "ORD-0000046": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Delivered",
+    "eta_p50_min": 21.0,
+    "eta_p90_min": 26.9,
+    "is_cod": true,
+    "order_value_pkr": 595.0
+  },
+  "ORD-0000047": {
+    "hub_id": "HUB-01",
+    "zone": "Garden Town",
+    "status": "Delivered",
+    "eta_p50_min": 16.8,
+    "eta_p90_min": 21.5,
+    "is_cod": true,
+    "order_value_pkr": 1657.0
+  },
+  "ORD-0000048": {
+    "hub_id": "HUB-03",
+    "zone": "Township",
+    "status": "Out for Delivery",
+    "eta_p50_min": 36.4,
+    "eta_p90_min": 46.6,
+    "is_cod": true,
+    "order_value_pkr": 1511.0
+  },
+  "ORD-0000049": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Out for Delivery",
+    "eta_p50_min": 37.0,
+    "eta_p90_min": 47.4,
+    "is_cod": true,
+    "order_value_pkr": 4777.0
+  },
+  "ORD-0000050": {
+    "hub_id": "HUB-03",
+    "zone": "Johar Town",
+    "status": "Out for Delivery",
+    "eta_p50_min": 30.7,
+    "eta_p90_min": 39.3,
+    "is_cod": true,
+    "order_value_pkr": 1165.0
+  }
+}

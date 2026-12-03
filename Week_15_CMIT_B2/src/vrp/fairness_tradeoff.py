@@ -21,21 +21,22 @@ RIDER_COLORS = ["#2563eb", "#16a34a", "#dc2626", "#9333ea", "#ea580c", "#0891b2"
 def run_fairness_tradeoff_sweep(inst: VRPInstance) -> List[dict]:
     """Sweep fairness span coefficient under express priority, prayer/meal break & COD gate."""
     configs = [
-        {"label": "Pure Cost (lambda=0)", "span": 0, "break": False, "cod_gate": False},
-        {"label": "Break + COD Gate (lambda=0)", "span": 0, "break": True, "cod_gate": True},
-        {"label": "Balanced (lambda=100)", "span": 100, "break": True, "cod_gate": True},
-        {"label": "Fair (lambda=300)", "span": 300, "break": True, "cod_gate": True},
-        {"label": "Strict Fairness (lambda=800)", "span": 800, "break": True, "cod_gate": True},
+        {"label": "Pure Cost (lambda=0)", "span": 0, "break": False, "cod_gate": False, "exp_pen": 50},
+        {"label": "Express + Break + COD Gate", "span": 0, "break": True, "cod_gate": True, "exp_pen": 2500},
+        {"label": "Balanced (lambda=150)", "span": 150, "break": True, "cod_gate": True, "exp_pen": 2500},
+        {"label": "Fair (lambda=400)", "span": 400, "break": True, "cod_gate": True, "exp_pen": 2500},
+        {"label": "Strict Fairness (lambda=1000)", "span": 1000, "break": True, "cod_gate": True, "exp_pen": 2500},
     ]
 
     rows = []
     for cfg in configs:
         _, m = solve_ortools_vrp(
             inst,
-            time_limit_s=6,
+            time_limit_s=8,
             fairness_span_coeff=cfg["span"],
             include_break=cfg["break"],
             filter_unconfirmed_cod=cfg["cod_gate"],
+            express_penalty_per_min=cfg["exp_pen"],
         )
         rows.append({
             "scenario": cfg["label"],

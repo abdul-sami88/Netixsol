@@ -1,0 +1,138 @@
+{
+  "digital_twin_validation": {
+    "historical_postgis": {
+      "hist_on_time_pct": 91.35,
+      "hist_km_per_order": 2.87,
+      "hist_mean_delivery_min": 28.38,
+      "hist_cod_failure_pct": 5.81
+    },
+    "digital_twin_sim": {
+      "sim_on_time_pct": 99.31,
+      "sim_km_per_order": 3.883,
+      "sim_mean_delivery_min": 24.75,
+      "sim_cod_failure_pct": 5.66
+    }
+  },
+  "policy_comparison_10_days": {
+    "greedy": {
+      "on_time_pct": 97.48,
+      "mean_delivery_min": 26.75,
+      "km_per_order": 3.856,
+      "utilisation_pct": 82.65,
+      "cost_per_order_pkr": 99.54
+    },
+    "hungarian": {
+      "on_time_pct": 97.64,
+      "mean_delivery_min": 26.73,
+      "km_per_order": 3.9,
+      "utilisation_pct": 83.47,
+      "cost_per_order_pkr": 100.15
+    },
+    "ortools": {
+      "on_time_pct": 94.02,
+      "mean_delivery_min": 28.0,
+      "km_per_order": 3.95,
+      "utilisation_pct": 68.07,
+      "cost_per_order_pkr": 100.86
+    }
+  },
+  "rl_repositioning": {
+    "timesteps": 20000,
+    "state_dim": 18,
+    "action_space": "Discrete(8): 7 target hubs + Hold",
+    "policies": {
+      "static_baseline": {
+        "mean_episode_reward": 448.89,
+        "mean_late_backlog": 794.4,
+        "mean_deadhead_km": 0.0,
+        "mean_orders_served": 965.3
+      },
+      "queue_heuristic": {
+        "mean_episode_reward": 698.89,
+        "mean_late_backlog": 434.2,
+        "mean_deadhead_km": 141.7,
+        "mean_orders_served": 1006.6
+      },
+      "ppo_rl": {
+        "mean_episode_reward": 584.78,
+        "mean_late_backlog": 592.8,
+        "mean_deadhead_km": 62.6,
+        "mean_orders_served": 981.4
+      }
+    },
+    "honest_assessment": {
+      "where_rl_helped": "Anticipates evening/Ramadan/Sale surges in Gulberg, DHA & Johar Town before queues explode, cutting late backlog vs Static Hubs.",
+      "where_rl_did_not_help": "On normal off-peak hours, a simple threshold Queue Heuristic achieves comparable backlog with lower deadhead km and zero training instability."
+    }
+  },
+  "agent_demos": [
+    {
+      "tool_used": "get_order_status_and_eta",
+      "tool_output": {
+        "found": true,
+        "order_id": "ORD-0000001",
+        "hub_id": "HUB-03",
+        "zone": "Johar Town",
+        "status": "Delivered",
+        "eta_p50_min": 16.9,
+        "eta_p90_min": 21.6,
+        "eta_range": "10\u201325 min",
+        "is_cod": true,
+        "order_value_pkr": 391.0,
+        "cod_confirmed": false,
+        "rescheduled_slot": null
+      },
+      "reply": "Order ORD-0000001 (Johar Town) ka status 'Delivered' hai. Estimated delivery window 10\u201325 min hai."
+    },
+    {
+      "tool_used": "confirm_cod",
+      "tool_output": {
+        "found": true,
+        "order_id": "ORD-0000002",
+        "cod_confirmed": true,
+        "amount_pkr": 1315.0
+      },
+      "reply": "Shukriya! Order ORD-0000002 ke liye PKR 1315 COD confirm ho gaya hai."
+    },
+    {
+      "tool_used": "reschedule_delivery",
+      "tool_output": {
+        "found": true,
+        "order_id": "ORD-0000001",
+        "rescheduled_slot": "kal evening",
+        "status": "Rescheduled"
+      },
+      "reply": "Order ORD-0000001 ko 'kal evening' slot par reschedule kar diya gaya hai."
+    },
+    {
+      "tool_used": "get_order_status_and_eta",
+      "tool_output": {
+        "found": false,
+        "order_id": "ORD-9999999",
+        "error": "Order ID not found in RaftarExpress database."
+      },
+      "reply": "Maaf kijiye, Order ORD-9999999 hamare system mein nahi mila. Please exact Order ID dubara check karein."
+    }
+  ],
+  "copilot_demo": {
+    "hub_matched": "HUB-02",
+    "data": {
+      "source": "postgresql_postgis",
+      "overall": {
+        "total_orders": 1718813,
+        "mean_delivery_min": 28.38,
+        "late_pct": 8.65,
+        "cod_refusal_pct": 5.81
+      },
+      "hub_stats": {
+        "hub_id": "HUB-02",
+        "orders": 309712,
+        "mean_delivery_min": 27.37,
+        "late_pct": 6.06,
+        "cod_refusal_pct": 3.8,
+        "mean_road_km": 3.07
+      }
+    },
+    "answer": "HUB-02 mein 309,712 orders par mean delivery time 27.37 min aur late rate 6.06% hai (Lahore average 8.65%). Mean road distance 3.07 km aur COD refusal 3.8% hai. Sale/peak hours mein rider utilisation >140% hone aur congestion se delays barhte hain \u2014 OR-Tools batching (62.92% fewer km) aur RL pre-positioning se backlog kam hota hai."
+  }
+}

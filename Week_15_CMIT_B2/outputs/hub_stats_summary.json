@@ -1,0 +1,58 @@
+{
+  "HUB-01": {
+    "hub_id": "HUB-01",
+    "orders": 354751,
+    "mean_delivery_min": 30.0,
+    "late_pct": 12.31,
+    "cod_refusal_pct": 6.17,
+    "mean_road_km": 3.02
+  },
+  "HUB-02": {
+    "hub_id": "HUB-02",
+    "orders": 309712,
+    "mean_delivery_min": 27.37,
+    "late_pct": 6.06,
+    "cod_refusal_pct": 3.8,
+    "mean_road_km": 3.07
+  },
+  "HUB-03": {
+    "hub_id": "HUB-03",
+    "orders": 282435,
+    "mean_delivery_min": 27.91,
+    "late_pct": 7.6,
+    "cod_refusal_pct": 6.29,
+    "mean_road_km": 2.77
+  },
+  "HUB-04": {
+    "hub_id": "HUB-04",
+    "orders": 263372,
+    "mean_delivery_min": 27.06,
+    "late_pct": 6.22,
+    "cod_refusal_pct": 5.29,
+    "mean_road_km": 2.63
+  },
+  "HUB-05": {
+    "hub_id": "HUB-05",
+    "orders": 228170,
+    "mean_delivery_min": 33.81,
+    "late_pct": 17.56,
+    "cod_refusal_pct": 9.76,
+    "mean_road_km": 3.59
+  },
+  "HUB-06": {
+    "hub_id": "HUB-06",
+    "orders": 120437,
+    "mean_delivery_min": 23.89,
+    "late_pct": 2.25,
+    "cod_refusal_pct": 4.24,
+    "mean_road_km": 2.17
+  },
+  "HUB-07": {
+    "hub_id": "HUB-07",
+    "orders": 159936,
+    "mean_delivery_min": 25.34,
+    "late_pct": 3.51,
+    "cod_refusal_pct": 4.46,
+    "mean_road_km": 2.22
+  }
+}

@@ -5,18 +5,19 @@
     "n_orders": 90,
     "num_vehicles": 6,
     "vehicle_capacity_kg": 25,
-    "n_express_orders": 18,
-    "n_pdp_pairs": 4
+    "n_express_orders": 19,
+    "n_pdp_pairs": 4,
+    "n_unconfirmed_cod": 1
   },
-  "km_reduction_vs_rider_pct": 66.37,
+  "km_reduction_vs_rider_pct": 62.92,
   "baseline_comparison": [
     {
       "method": "Rider-Chosen",
       "total_km": 345.99,
       "total_time_min": 1124,
       "stops_served": 90,
-      "on_time_pct": 100.0,
-      "express_on_time_pct": 100.0,
+      "on_time_pct": 97.78,
+      "express_on_time_pct": 89.47,
       "workload_std_stops": 0.0,
       "km_gini": 0.0476,
       "rider_kms": [
@@ -89,29 +90,57 @@
       ]
     },
     {
-      "method": "OR-Tools (GLS)",
-      "total_km": 116.35,
-      "total_time_min": 653,
+      "method": "OR-Tools (Pure)",
+      "total_km": 114.55,
+      "total_time_min": 654,
       "stops_served": 90,
       "on_time_pct": 100.0,
       "express_on_time_pct": 100.0,
-      "workload_std_stops": 6.95,
-      "km_gini": 0.2646,
+      "workload_std_stops": 7.12,
+      "km_gini": 0.3132,
       "rider_kms": [
-        22.17,
         0.0,
-        22.04,
-        34.03,
-        17.93,
-        20.18
+        23.39,
+        25.7,
+        33.71,
+        11.03,
+        20.72
+      ],
+      "rider_stops": [
+        0,
+        16,
+        17,
+        22,
+        15,
+        20
+      ],
+      "status": "OPTIMAL_OR_FEASIBLE",
+      "strategy": "PATH_CHEAPEST_ARC+GUIDED_LOCAL_SEARCH"
+    },
+    {
+      "method": "OR-Tools (Balanced)",
+      "total_km": 128.29,
+      "total_time_min": 683,
+      "stops_served": 90,
+      "on_time_pct": 100.0,
+      "express_on_time_pct": 100.0,
+      "workload_std_stops": 0.82,
+      "km_gini": 0.0133,
+      "rider_kms": [
+        21.65,
+        21.9,
+        21.73,
+        21.79,
+        20.71,
+        20.51
       ],
       "rider_stops": [
         15,
-        0,
-        18,
-        19,
-        17,
-        21
+        14,
+        16,
+        15,
+        14,
+        16
       ],
       "status": "OPTIMAL_OR_FEASIBLE",
       "strategy": "PATH_CHEAPEST_ARC+GUIDED_LOCAL_SEARCH"
@@ -120,59 +149,149 @@
   "strategy_comparison": [
     {
       "strategy": "PATH_CHEAPEST_ARC + GLS",
-      "total_km": 116.35,
+      "total_km": 114.55,
       "on_time_pct": 100.0
     },
     {
       "strategy": "LOCAL_CHEAPEST_INSERTION + GLS",
-      "total_km": 116.13,
+      "total_km": 119.31,
       "on_time_pct": 100.0
     },
     {
       "strategy": "PARALLEL_INSERTION + TABU",
-      "total_km": 111.32,
+      "total_km": 117.17,
       "on_time_pct": 100.0
     }
   ],
-  "rolling_horizon": {
-    "directional_sector_counts": {
-      "sector_0": 12,
-      "sector_1": 12,
-      "sector_2": 20,
-      "sector_3": 46
+  "directional_batching": {
+    "sector_details": {
+      "sector_0": {
+        "orders": 12,
+        "riders": 1,
+        "km": 21.41
+      },
+      "sector_1": {
+        "orders": 12,
+        "riders": 1,
+        "km": 14.57
+      },
+      "sector_2": {
+        "orders": 20,
+        "riders": 1,
+        "km": 24.11
+      },
+      "sector_3": {
+        "orders": 46,
+        "riders": 3,
+        "km": 56.03
+      }
     },
-    "cancellations_handled": 6,
-    "failed_deliveries_rescheduled": 4,
+    "directional_batched_total_km": 116.12,
+    "global_unbatched_ortools_km": 116.09
+  },
+  "rolling_horizon": {
+    "cancellations_handled": 3,
+    "failed_deliveries_rescheduled": 3,
     "waves": [
       {
         "wave": 1,
         "t_min": 0,
-        "unlocked_orders": 62,
+        "unlocked_orders": 49,
         "locked_orders": 0,
-        "total_km_unlocked": 83.72,
+        "pdp_pairs_active": 4,
+        "total_km_unlocked": 75.11,
         "on_time_pct": 100.0,
         "route_stability_pct": 100.0
       },
       {
         "wave": 2,
-        "t_min": 15,
-        "unlocked_orders": 65,
-        "locked_orders": 8,
-        "total_km_unlocked": 93.31,
+        "t_min": 5,
+        "unlocked_orders": 51,
+        "locked_orders": 3,
+        "pdp_pairs_active": 3,
+        "total_km_unlocked": 81.18,
         "on_time_pct": 100.0,
         "route_stability_pct": 100.0
       },
       {
         "wave": 3,
-        "t_min": 30,
-        "unlocked_orders": 68,
-        "locked_orders": 16,
-        "total_km_unlocked": 96.49,
+        "t_min": 10,
+        "unlocked_orders": 52,
+        "locked_orders": 6,
+        "pdp_pairs_active": 2,
+        "total_km_unlocked": 79.73,
         "on_time_pct": 100.0,
-        "route_stability_pct": 100.0
+        "route_stability_pct": 97.87
+      },
+      {
+        "wave": 4,
+        "t_min": 15,
+        "unlocked_orders": 54,
+        "locked_orders": 9,
+        "pdp_pairs_active": 2,
+        "total_km_unlocked": 81.79,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 97.96
+      },
+      {
+        "wave": 5,
+        "t_min": 20,
+        "unlocked_orders": 55,
+        "locked_orders": 12,
+        "pdp_pairs_active": 2,
+        "total_km_unlocked": 91.29,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 90.0
+      },
+      {
+        "wave": 6,
+        "t_min": 25,
+        "unlocked_orders": 57,
+        "locked_orders": 15,
+        "pdp_pairs_active": 2,
+        "total_km_unlocked": 88.73,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 90.38
+      },
+      {
+        "wave": 7,
+        "t_min": 30,
+        "unlocked_orders": 57,
+        "locked_orders": 19,
+        "pdp_pairs_active": 2,
+        "total_km_unlocked": 94.62,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 92.31
+      },
+      {
+        "wave": 8,
+        "t_min": 35,
+        "unlocked_orders": 65,
+        "locked_orders": 22,
+        "pdp_pairs_active": 2,
+        "total_km_unlocked": 99.06,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 92.59
       }
     ],
-    "mean_route_stability_pct": 100.0
+    "mean_route_stability_pct": 94.44
+  },
+  "multidepot_and_scaling": {
+    "multidepot_7_hubs": {
+      "hubs": 7,
+      "riders": 14,
+      "orders": 70,
+      "total_km": 306.69,
+      "on_time_pct": 100.0,
+      "solve_time_s": 5.0
+    },
+    "scaling_to_800_riders": {
+      "decomposition": "7 hubs x ~19 directional/H3 clusters = 133 sub-problems (6 riders, ~90 orders each)",
+      "single_wave_solve_s": 3.0,
+      "parallel_8_workers_total_s": 49.9,
+      "projected_daily_orders": 25000,
+      "projected_total_riders": 800
+    }
   },
   "fairness_tradeoff": [
     {
@@ -180,60 +299,60 @@
       "fairness_lambda": 0,
       "prayer_meal_break": false,
       "cod_confirmation_gate": false,
-      "total_km": 116.35,
-      "on_time_pct": 100.0,
-      "express_on_time_pct": 100.0,
-      "workload_std_stops": 6.95,
-      "fairness_index": 0.7354,
-      "stops_served": 90
-    },
-    {
-      "scenario": "Break + COD Gate (lambda=0)",
-      "fairness_lambda": 0,
-      "prayer_meal_break": true,
-      "cod_confirmation_gate": true,
-      "total_km": 122.56,
+      "total_km": 116.03,
       "on_time_pct": 100.0,
       "express_on_time_pct": 100.0,
       "workload_std_stops": 6.93,
-      "fairness_index": 0.676,
+      "fairness_index": 0.7283,
       "stops_served": 90
     },
     {
-      "scenario": "Balanced (lambda=100)",
-      "fairness_lambda": 100,
+      "scenario": "Express + Break + COD Gate",
+      "fairness_lambda": 0,
       "prayer_meal_break": true,
       "cod_confirmation_gate": true,
-      "total_km": 132.89,
+      "total_km": 120.89,
       "on_time_pct": 100.0,
       "express_on_time_pct": 100.0,
-      "workload_std_stops": 2.38,
-      "fairness_index": 0.9479,
-      "stops_served": 90
+      "workload_std_stops": 7.1,
+      "fairness_index": 0.6638,
+      "stops_served": 89
     },
     {
-      "scenario": "Fair (lambda=300)",
-      "fairness_lambda": 300,
+      "scenario": "Balanced (lambda=150)",
+      "fairness_lambda": 150,
       "prayer_meal_break": true,
       "cod_confirmation_gate": true,
-      "total_km": 132.92,
+      "total_km": 136.3,
       "on_time_pct": 100.0,
       "express_on_time_pct": 100.0,
-      "workload_std_stops": 2.16,
-      "fairness_index": 0.9359,
-      "stops_served": 90
+      "workload_std_stops": 3.18,
+      "fairness_index": 0.9123,
+      "stops_served": 89
     },
     {
-      "scenario": "Strict Fairness (lambda=800)",
-      "fairness_lambda": 800,
+      "scenario": "Fair (lambda=400)",
+      "fairness_lambda": 400,
       "prayer_meal_break": true,
       "cod_confirmation_gate": true,
-      "total_km": 139.35,
+      "total_km": 132.73,
       "on_time_pct": 100.0,
       "express_on_time_pct": 100.0,
-      "workload_std_stops": 2.08,
-      "fairness_index": 0.9363,
-      "stops_served": 90
+      "workload_std_stops": 1.86,
+      "fairness_index": 0.908,
+      "stops_served": 89
+    },
+    {
+      "scenario": "Strict Fairness (lambda=1000)",
+      "fairness_lambda": 1000,
+      "prayer_meal_break": true,
+      "cod_confirmation_gate": true,
+      "total_km": 141.75,
+      "on_time_pct": 100.0,
+      "express_on_time_pct": 100.0,
+      "workload_std_stops": 1.86,
+      "fairness_index": 0.9622,
+      "stops_served": 89
     }
   ],
   "route_map": "C:\\Users\\MEE\\Anti-Gravity_projects\\AI_Logistic_platform\\outputs\\map_day3_vrp_routes.html"

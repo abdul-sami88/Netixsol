@@ -1,6 +1,6 @@
 # RaftarExpress Lahore — Day 3 Route Optimization (OR-Tools VRP) Report
 
-**Instance:** 90 Lahore orders from `HUB-01` (Gulberg Central Hub), 6 bike riders (25 kg limit), real OSM road distance & travel-time matrix, express `"before 1 pm"` windows, 4 pickup-delivery pairs, and 30-min prayer/meal break.
+**Instance:** 90 Lahore orders from `HUB-01` (Gulberg Central Hub), 6 bike riders (25 kg limit), real OSM road distance & travel-time matrix, tight time windows, 4 pickup-delivery pairs, and real Day 2 COD risk gate (1 unconfirmed high-risk orders).
 
 See mathematical formulation in [vrp_formulation.md](../src/vrp/vrp_formulation.md).
 
@@ -8,45 +8,54 @@ See mathematical formulation in [vrp_formulation.md](../src/vrp/vrp_formulation.
 
 ## 1. Baselines vs. OR-Tools VRP (**Target: ≥ 15% fewer km**)
 
-| Method | Total km | Total Time (min) | On-Time % | Express (<1pm) On-Time % | Workload Std (stops) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Rider-Chosen | 345.99 | 1124 | 100.0% | 100.0% | 0.0 |
-| Nearest Neighbour | 188.39 | 807 | 100.0% | 100.0% | 0.0 |
-| 2-Opt | 186.05 | 802 | 100.0% | 100.0% | 0.0 |
-| OR-Tools (GLS) | 116.35 | 653 | 100.0% | 100.0% | 6.95 |
+| Method | Total km | Total Time (min) | On-Time % | Express On-Time % | Workload Std (stops) | KM Gini |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Rider-Chosen | 345.99 | 1124 | 97.78% | 89.47% | 0.0 | 0.0476 |
+| Nearest Neighbour | 188.39 | 807 | 100.0% | 100.0% | 0.0 | 0.0761 |
+| 2-Opt | 186.05 | 802 | 100.0% | 100.0% | 0.0 | 0.086 |
+| OR-Tools (Pure) | 114.55 | 654 | 100.0% | 100.0% | 7.12 | 0.3132 |
+| OR-Tools (Balanced) | 128.29 | 683 | 100.0% | 100.0% | 0.82 | 0.0133 |
 
-- **KM Reduction (OR-Tools vs. Rider-Chosen Baseline):** **66.37% fewer km** (Target ≥ 15% achieved).
+- **KM Reduction (OR-Tools Balanced vs. Rider-Chosen):** **62.92% fewer km** (Target ≥ 15% achieved, even with workload balanced!).
 
 ![Baseline vs OR-Tools](day3_baseline_vs_ortools.png)
 
 ---
 
-## 2. OR-Tools Search Strategy Comparison
+## 2. Multi-Depot (All 7 Lahore Hubs) & 800-Rider Scaling
+
+- **7-Hub MDVRP (70 orders, 14 riders):** **306.69 km**, **100.0%** on-time, solved in **5.0s**.
+- **800-Rider Scaling:** `7 hubs x ~19 directional/H3 clusters = 133 sub-problems (6 riders, ~90 orders each)` → **~49.9s** total wall-clock on 8 workers for 25,000 daily orders.
+
+---
+
+## 3. OR-Tools Search Strategy Comparison
 
 | First-Solution + Metaheuristic | Total km | On-Time % |
 | :--- | :---: | :---: |
-| PATH_CHEAPEST_ARC + GLS | 116.35 | 100.0% |
-| LOCAL_CHEAPEST_INSERTION + GLS | 116.13 | 100.0% |
-| PARALLEL_INSERTION + TABU | 111.32 | 100.0% |
+| PATH_CHEAPEST_ARC + GLS | 114.55 | 100.0% |
+| LOCAL_CHEAPEST_INSERTION + GLS | 119.31 | 100.0% |
+| PARALLEL_INSERTION + TABU | 117.17 | 100.0% |
 
 ---
 
-## 3. Directional Batching & Rolling-Horizon Re-Optimization
+## 4. Directional Batching & 5-Min Rolling-Horizon Re-Optimization
 
-- **Directional Sector Counts:** `{'sector_0': 12, 'sector_1': 12, 'sector_2': 20, 'sector_3': 46}`
-- **Mid-Horizon Events Handled:** 6 cancellations removed, 4 failed deliveries rescheduled.
-- **Mean Route Stability (locked active prefixes):** **100.0%** of unlocked stops kept their assigned rider across 15-min re-optimization waves.
+- **Directional Batching vs. Global Unbatched:** Sector-batched OR-Tools = **116.12 km** vs. Global Unbatched = **116.09 km**.
+- **Rolling Horizon (8 waves, every 5 min, soft switch penalty = 1.8 km, active PDP pairs):**
+  - Handled **3** cancellations and **3** failed deliveries.
+  - **Measured Natural Route Stability:** **94.44%** across 5-min waves.
 
 ---
 
-## 4. Fairness, Express Priority, Breaks & High-Risk COD Trade-Off
+## 5. Fairness, Express Priority, Breaks & High-Risk COD Trade-Off
 
-| Scenario | Total km | On-Time % | Express On-Time % | Workload Std | Fairness (1 - Gini) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Pure Cost (lambda=0) | 116.35 | 100.0% | 100.0% | 6.95 | 0.7354 |
-| Break + COD Gate (lambda=0) | 122.56 | 100.0% | 100.0% | 6.93 | 0.676 |
-| Balanced (lambda=100) | 132.89 | 100.0% | 100.0% | 2.38 | 0.9479 |
-| Fair (lambda=300) | 132.92 | 100.0% | 100.0% | 2.16 | 0.9359 |
-| Strict Fairness (lambda=800) | 139.35 | 100.0% | 100.0% | 2.08 | 0.9363 |
+| Scenario | Total km | On-Time % | Express On-Time % | Workload Std | Fairness (1 - Gini) | Stops Served |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Pure Cost (lambda=0) | 116.03 | 100.0% | 100.0% | 6.93 | 0.7283 | 90 |
+| Express + Break + COD Gate | 120.89 | 100.0% | 100.0% | 7.1 | 0.6638 | 89 |
+| Balanced (lambda=150) | 136.3 | 100.0% | 100.0% | 3.18 | 0.9123 | 89 |
+| Fair (lambda=400) | 132.73 | 100.0% | 100.0% | 1.86 | 0.908 | 89 |
+| Strict Fairness (lambda=1000) | 141.75 | 100.0% | 100.0% | 1.86 | 0.9622 | 89 |
 
 ![Fairness Trade-Off](day3_fairness_tradeoff.png)

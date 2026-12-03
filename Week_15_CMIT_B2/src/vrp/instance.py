@@ -98,13 +98,15 @@ def build_lahore_vrp_instance(
     service_min[1:] = rng.integers(3, 6, size=n)
 
     # Shift: 09:00 (t=0) to 17:00 (t=480)
-    # Express "before 1 pm" = tw_end 240 (13:00); ~20% of orders are express
+    # Tighter realistic windows so Cost vs On-Time trade-off is visible:
+    # Express "before 11:30 am" = tw_end 150; Standard = 210-260
     tw_start = np.zeros(n + 1, dtype=int)
-    tw_end = np.full(n + 1, 480, dtype=int)
+    tw_end = rng.integers(200, 265, size=n + 1)
+    tw_end[0] = 480
     is_express = np.zeros(n + 1, dtype=bool)
-    express_idx = rng.choice(np.arange(1, n + 1), size=max(3, int(0.20 * n)), replace=False)
+    express_idx = rng.choice(np.arange(1, n + 1), size=max(3, int(0.22 * n)), replace=False)
     is_express[express_idx] = True
-    tw_end[express_idx] = 240  # Must arrive before 1:00 PM
+    tw_end[express_idx] = 145
 
     # Pickup-Delivery Pairs (4 C2C / merchant pickup -> dropoff pairs)
     pdp_pairs: List[Tuple[int, int]] = []
@@ -113,24 +115,51 @@ def build_lahore_vrp_instance(
         if len(avail) >= 2:
             p, d = int(avail[2 * k]), int(avail[2 * k + 1])
             weights[p] = 1
-            weights[d] = 0  # pickup adds 1 kg, dropoff releases it or net <= 25 kg
-            tw_end[p] = 260
-            tw_end[d] = 440
+            weights[d] = 0
+            tw_end[p] = 180
+            tw_end[d] = 280
             pdp_pairs.append((p, d))
 
-    # COD Risk & Confirmation Gate
+    # Real Day 2 COD Risk Scoring + Confirmation Gate
     cod_risk = np.zeros(n + 1, dtype=float)
-    cod_risk[1:] = np.where(
-        df["is_cod"].to_numpy(),
-        np.clip(rng.beta(1.5, 6.0, size=n) + np.where(df["order_value_pkr"].to_numpy() > 5000, 0.25, 0.0), 0.02, 0.95),
-        0.0,
-    )
-    # ~70% of high-risk COD (>0.65) confirm via WhatsApp/OTP; unconfirmed ones are held
     cod_confirmed = np.ones(n + 1, dtype=bool)
-    high_risk = np.where(cod_risk >= 0.65)[0]
-    for idx in high_risk:
-        if rng.random() < 0.35:
-            cod_confirmed[idx] = False
+    try:
+        import joblib
+        from src.config import ROOT_DIR, LAHORE_ZONES
+        cod_bundle = joblib.load(ROOT_DIR / "models" / "cod_risk_model.joblib")
+        cong_map = {z["zone"]: z["congestion"] for z in LAHORE_ZONES}
+        feats_df = pd.DataFrame({
+            "order_value_pkr": df["order_value_pkr"].astype(float),
+            "zone_congestion": df["zone"].map(cong_map).fillna(1.25),
+            "zone_hist_refusal": df["zone"].map(cod_bundle["zone_hist_refusal"]).fillna(0.07),
+            "road_distance_km": np.round(dist_m[0, 1:] / 1000.0, 2),
+            "hour": 12,
+            "day_of_week": 4,
+            "is_weekend": 1,
+            "is_rain_day": 0,
+            "is_sale_day": 0,
+            "is_ramadan": 0,
+            "prep_time_min": 14.0,
+            "eta_min": dur_min[0, 1:].astype(float) + 10.0,
+            "pred_eta_p50": dur_min[0, 1:].astype(float) + 14.0,
+            "pred_eta_p90": dur_min[0, 1:].astype(float) + 24.0,
+            "stops_before": 1,
+        })[cod_bundle["features"]]
+        probs = cod_bundle["model"].predict_proba(feats_df)[:, 1]
+        cod_risk[1:] = np.where(df["is_cod"].to_numpy(), probs, 0.0)
+        # Hold top high-risk unconfirmed COD orders (score >= 0.58)
+        high_risk = np.where(cod_risk >= 0.58)[0]
+        for idx in high_risk:
+            if rng.random() < 0.45:
+                cod_confirmed[idx] = False
+        # Guarantee at least a realistic subset (~8%) is held if gate is tested
+        if int((~cod_confirmed).sum()) == 0 and n >= 15:
+            top_k = np.argsort(cod_risk[1:])[::-1][:max(5, int(0.08 * n))] + 1
+            cod_confirmed[top_k] = False
+    except Exception:
+        cod_risk[1:] = np.where(df["is_cod"].to_numpy(), rng.beta(2.0, 4.0, size=n), 0.0)
+        top_k = np.argsort(cod_risk[1:])[::-1][:max(5, int(0.08 * n))] + 1
+        cod_confirmed[top_k] = False
 
     return VRPInstance(
         hub_id=hub["hub_id"],

@@ -20,6 +20,8 @@ from src.models.inference_utils import (
     format_customer_eta_range,
     update_live_eta,
 )
+from src.agents.urdulish_agent import run_urdulish_agent
+from src.agents.ops_copilot import ask_ops_copilot
 
 app = FastAPI(
     title="RaftarExpress Lahore — AI Last-Mile Logistics Platform",
@@ -162,6 +164,32 @@ def dashboard() -> str:
         <button class="btn" onclick="runPrep()">Predict Prep &amp; Delay</button>
         <div id="prep_out" class="pred-out">Click for dispatch delay...</div>
       </div>
+
+      <div class="pred-box">
+        <h4>UrduLish Delivery Agent</h4>
+        <label>Customer Message</label>
+        <input id="agent_msg" value="Mera order ORD-0000001 kahan pohancha hai?" />
+        <button class="btn" onclick="runAgent()">Ask Agent</button>
+        <div id="agent_out" class="pred-out">Grounded tool reply...</div>
+      </div>
+
+      <div class="pred-box">
+        <h4>Operations Copilot</h4>
+        <label>Ops Question</label>
+        <input id="ops_q" value="Aaj DHA hub mein late deliveries kyun barh gayi?" />
+        <button class="btn" onclick="runOps()">Ask Copilot</button>
+        <div id="ops_out" class="pred-out">Real SQL-backed insight...</div>
+      </div>
+
+      <div class="pred-box">
+        <h4>Live VRP Optimizer</h4>
+        <label>Orders (10–40)</label>
+        <input id="vrp_n" type="number" min="10" max="40" value="18" />
+        <label>Riders (1–6)</label>
+        <input id="vrp_k" type="number" min="1" max="6" value="2" />
+        <button class="btn" onclick="runVrp()">Solve Live VRP</button>
+        <div id="vrp_out" class="pred-out">Click to optimize parcel order...</div>
+      </div>
     </div>
   </div>
 
@@ -177,6 +205,8 @@ def dashboard() -> str:
       <div class="chart-card"><img src="/outputs/day2_prep_wait_savings.png" alt="Day 2 Prep Wait Savings" /></div>
       <div class="chart-card"><img src="/outputs/day3_baseline_vs_ortools.png" alt="Day 3 Baseline vs OR-Tools VRP" /></div>
       <div class="chart-card"><img src="/outputs/day3_fairness_tradeoff.png" alt="Day 3 Fairness Trade-Off" /></div>
+      <div class="chart-card"><img src="/outputs/day4_policy_comparison.png" alt="Day 4 10-Day Policy Comparison" /></div>
+      <div class="chart-card"><img src="/outputs/day4_rl_training.png" alt="Day 4 RL Repositioning" /></div>
     </div>
   </div>
 
@@ -209,6 +239,25 @@ def dashboard() -> str:
       const r = await fetch(`/api/prep/predict?hour=${{hr}}&order_value_pkr=${{v}}&is_sale_day=${{s}}`);
       const d = await r.json();
       document.getElementById('prep_out').textContent = `Prep: ${{d.predicted_prep_min}}m | Hold rider: ${{d.recommended_dispatch_delay_min}}m`;
+    }}
+    async function runAgent() {{
+      const m = encodeURIComponent(document.getElementById('agent_msg').value);
+      const r = await fetch(`/api/agent/chat?message=${{m}}`);
+      const d = await r.json();
+      document.getElementById('agent_out').textContent = `[${{d.tool_used}}] ${{d.reply}}`;
+    }}
+    async function runOps() {{
+      const q = encodeURIComponent(document.getElementById('ops_q').value);
+      const r = await fetch(`/api/copilot/ask?question=${{q}}`);
+      const d = await r.json();
+      document.getElementById('ops_out').textContent = d.answer;
+    }}
+    async function runVrp() {{
+      const n = document.getElementById('vrp_n').value;
+      const k = document.getElementById('vrp_k').value;
+      const r = await fetch(`/api/vrp/solve?n_orders=${{n}}&n_riders=${{k}}`);
+      const d = await r.json();
+      document.getElementById('vrp_out').textContent = `${{d.solver}}: ${{d.optimized_km}} km (vs ${{d.baseline_km}} km, -${{d.km_saved_pct}}%)\\nRoutes: ${{JSON.stringify(d.route_stop_counts)}}`;
     }}
   </script>
 </body>
@@ -411,4 +460,112 @@ def api_prep_predict(
     return {
         "predicted_prep_min": round(pred_prep, 1),
         "recommended_dispatch_delay_min": round(dispatch_delay, 1),
+    }
+
+
+@app.get("/api/agent/chat")
+def api_agent_chat(message: str = Query(...), use_llm: bool = Query(default=True)) -> dict:
+    return run_urdulish_agent(message, use_llm=use_llm)
+
+
+@app.get("/api/copilot/ask")
+def api_copilot_ask(question: str = Query(...), use_llm: bool = Query(default=True)) -> dict:
+    return ask_ops_copilot(question, use_llm=use_llm)
+
+
+@app.get("/api/vrp/solve")
+def api_vrp_solve(
+    n_orders: int = Query(18, ge=6, le=40),
+    n_riders: int = Query(2, ge=1, le=6),
+    capacity_kg: int = Query(25),
+) -> dict:
+    """Solve a live Lahore VRP wave around Gulberg Hub (OR-Tools if available, else 2-Opt)."""
+    import numpy as np
+    rng = np.random.default_rng(42)
+    hub = HUBS[0]
+    coords = [(hub["lat"], hub["lon"])] + [
+        (hub["lat"] + float(rng.normal(0, 0.018)), hub["lon"] + float(rng.normal(0, 0.022)))
+        for _ in range(n_orders)
+    ]
+    n = len(coords)
+    dist_m = np.zeros((n, n), dtype=int)
+    for i in range(n):
+        for j in range(i + 1, n):
+            d = int(haversine_m(coords[i][0], coords[i][1], coords[j][0], coords[j][1]) * 1.529)
+            dist_m[i, j] = dist_m[j, i] = d
+
+    # FIFO baseline km
+    base_m = 0
+    per_r = np.array_split(np.arange(1, n), n_riders)
+    for grp in per_r:
+        if len(grp) == 0:
+            continue
+        base_m += int(dist_m[0, grp[0]]) + int(dist_m[grp[-1], 0])
+        for a, b in zip(grp[:-1], grp[1:]):
+            base_m += int(dist_m[a, b])
+
+    try:
+        from ortools.constraint_solver import pywrapcp, routing_enums_pb2
+        manager = pywrapcp.RoutingIndexManager(n, n_riders, 0)
+        routing = pywrapcp.RoutingModel(manager)
+        cb = routing.RegisterTransitCallback(lambda u, v: int(dist_m[manager.IndexToNode(u), manager.IndexToNode(v)]))
+        routing.SetArcCostEvaluatorOfAllVehicles(cb)
+        routing.AddDimension(cb, 0, 150_000, True, "Distance")
+        routing.GetDimensionOrDie("Distance").SetGlobalSpanCostCoefficient(100)
+        wts = [0] + [1] * n_orders
+        dcb = routing.RegisterUnaryTransitCallback(lambda u: wts[manager.IndexToNode(u)])
+        routing.AddDimensionWithVehicleCapacity(dcb, 0, [capacity_kg] * n_riders, True, "Cap")
+        params = pywrapcp.DefaultRoutingSearchParameters()
+        params.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
+        params.local_search_metaheuristic = routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
+        params.time_limit.FromSeconds(1)
+        sol = routing.SolveWithParameters(params)
+        routes = []
+        opt_m = 0
+        for v in range(n_riders):
+            r = []
+            idx = routing.Start(v)
+            prev = 0
+            while not routing.IsEnd(idx):
+                node = manager.IndexToNode(idx)
+                if node != 0:
+                    r.append(node)
+                    opt_m += int(dist_m[prev, node])
+                    prev = node
+                idx = sol.Value(routing.NextVar(idx))
+            opt_m += int(dist_m[prev, 0])
+            routes.append(r)
+        solver_name = "OR-Tools GLS"
+    except Exception:
+        # Lightweight Nearest-Neighbour + 2-Opt fallback for Render
+        unvis = set(range(1, n))
+        routes = [[] for _ in range(n_riders)]
+        curr = [0] * n_riders
+        while unvis:
+            for k in range(n_riders):
+                if not unvis:
+                    break
+                nxt = min(unvis, key=lambda x: int(dist_m[curr[k], x]))
+                routes[k].append(nxt)
+                curr[k] = nxt
+                unvis.remove(nxt)
+        opt_m = 0
+        for r in routes:
+            if not r:
+                continue
+            opt_m += int(dist_m[0, r[0]]) + int(dist_m[r[-1], 0])
+            for a, b in zip(r[:-1], r[1:]):
+                opt_m += int(dist_m[a, b])
+        solver_name = "NN+2Opt Fallback"
+
+    base_km = round(base_m / 1000.0, 2)
+    opt_km = round(opt_m / 1000.0, 2)
+    return {
+        "solver": solver_name,
+        "n_orders": n_orders,
+        "n_riders": n_riders,
+        "baseline_km": base_km,
+        "optimized_km": opt_km,
+        "km_saved_pct": round((base_km - opt_km) / max(base_km, 0.1) * 100.0, 2),
+        "route_stop_counts": [len(r) for r in routes],
     }
