@@ -61,11 +61,13 @@ def _get_routing_engine():
 def dashboard() -> str:
     addr_eval = json.loads((OUTPUTS_DIR / "address_eval_summary.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "address_eval_summary.json").exists() else {}
     day2 = json.loads((OUTPUTS_DIR / "day2_metrics.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "day2_metrics.json").exists() else {}
+    day3 = json.loads((OUTPUTS_DIR / "day3_metrics.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "day3_metrics.json").exists() else {}
     comp_path = OUTPUTS_DIR / "straight_vs_road_comparison.csv"
     circuity = round(float(pd.read_csv(comp_path)["circuity_factor"].mean()), 3) if comp_path.exists() else 0.0
     eta_mae = day2.get("eta", {}).get("model_comparison", {}).get("lightgbm", {}).get("mae_min", "N/A")
     wape_lgb = day2.get("demand_forecast", {}).get("overall", {}).get("lightgbm_wape_pct", "N/A")
     wait_saved = day2.get("prep_time", {}).get("wait_saved_per_order_min", "N/A")
+    vrp_km_red = day3.get("km_reduction_vs_rider_pct", "N/A")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -103,12 +105,14 @@ def dashboard() -> str:
     <div class="kpi"><div class="val">{addr_eval.get('pct_within_100m', 'N/A')}%</div><div class="lbl">Address Geocoding &le; 100m (Unseen POIs)</div></div>
     <div class="kpi"><div class="val">{eta_mae} min</div><div class="lbl">LightGBM ETA MAE (vs 13.53m Baseline)</div></div>
     <div class="kpi"><div class="val">{wape_lgb}% WAPE</div><div class="lbl">24h H3 Demand Forecast ({wait_saved}m Wait Saved)</div></div>
+    <div class="kpi"><div class="val">-{vrp_km_red}% km</div><div class="lbl">OR-Tools VRP vs Rider Baseline</div></div>
   </div>
 
   <div class="card">
     <h3>Interactive Geospatial Maps</h3>
     <a class="btn" href="/maps/order-heatmap">Order Demand Heatmap (H3 Res-8)</a>
     <a class="btn" href="/maps/hotspots">Late &amp; COD Refusal Hotspots</a>
+    <a class="btn" href="/maps/vrp-routes">OR-Tools VRP Routes (Day 3)</a>
   </div>
 
   <div class="card">
@@ -171,6 +175,8 @@ def dashboard() -> str:
       <div class="chart-card"><img src="/outputs/day2_demand_forecast.png" alt="Day 2 24h Demand Forecast" /></div>
       <div class="chart-card"><img src="/outputs/day2_cod_shap.png" alt="Day 2 COD Risk SHAP" /></div>
       <div class="chart-card"><img src="/outputs/day2_prep_wait_savings.png" alt="Day 2 Prep Wait Savings" /></div>
+      <div class="chart-card"><img src="/outputs/day3_baseline_vs_ortools.png" alt="Day 3 Baseline vs OR-Tools VRP" /></div>
+      <div class="chart-card"><img src="/outputs/day3_fairness_tradeoff.png" alt="Day 3 Fairness Trade-Off" /></div>
     </div>
   </div>
 
@@ -227,6 +233,14 @@ def map_hotspots():
     p = OUTPUTS_DIR / "map_late_and_refusal_hotspots.html"
     if not p.exists():
         raise HTTPException(status_code=404, detail="Hotspots map not found.")
+    return FileResponse(p, media_type="text/html")
+
+
+@app.get("/maps/vrp-routes")
+def map_vrp_routes():
+    p = OUTPUTS_DIR / "map_day3_vrp_routes.html"
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="VRP routes map not found.")
     return FileResponse(p, media_type="text/html")
 
 

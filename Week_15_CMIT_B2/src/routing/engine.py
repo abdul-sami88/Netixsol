@@ -18,8 +18,8 @@ class RoutingEngine:
 
     def __init__(self, osrm_url: str = OSRM_URL, graph: Optional[nx.MultiDiGraph] = None):
         self.osrm_url = osrm_url.rstrip("/")
-        self.osrm_available = self._check_osrm()
         self.graph = graph
+        self.osrm_available = self._check_osrm()
         self._node_ids: Optional[np.ndarray] = None
         self._kdtree: Optional[cKDTree] = None
 
@@ -29,6 +29,8 @@ class RoutingEngine:
             self._build_spatial_index()
 
     def _check_osrm(self) -> bool:
+        if self.graph is not None:
+            return False
         try:
             r = requests.get(
                 f"{self.osrm_url}/route/v1/driving/74.3587,31.5204;74.3436,31.5102?overview=false",
