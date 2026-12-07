@@ -89,148 +89,204 @@ def dashboard() -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RaftarExpress Lahore — AI Logistics Platform</title>
+  <title>RaftarExpress Lahore — AI Logistics Control Tower</title>
   <style>
-    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1080px; margin: 32px auto; padding: 0 20px; color: #1e293b; background: #f8fafc; }}
-    h1 {{ color: #0f172a; margin-bottom: 4px; }}
-    .sub {{ color: #475569; margin-bottom: 24px; }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }}
-    .kpi {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }}
-    .kpi .val {{ font-size: 1.6rem; font-weight: 700; color: #2563eb; }}
-    .kpi .lbl {{ font-size: 0.85rem; color: #64748b; }}
-    .card {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 18px; }}
-    .btn {{ display: inline-block; margin: 6px 8px 0 0; padding: 9px 15px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }}
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; display: flex; min-height: 100vh; }}
+    .sidebar {{ width: 240px; background: #0f172a; color: #e2e8f0; padding: 22px 16px; display: flex; flex-direction: column; gap: 6px; position: fixed; top: 0; bottom: 0; left: 0; }}
+    .brand {{ font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 4px; }}
+    .brand-sub {{ font-size: 0.75rem; color: #94a3b8; margin-bottom: 18px; }}
+    .nav-label {{ font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin: 12px 8px 4px; }}
+    .nav-btn, .nav-link {{ display: block; width: 100%; text-align: left; padding: 9px 12px; border-radius: 7px; border: none; background: transparent; color: #cbd5e1; font-size: 0.88rem; font-weight: 500; cursor: pointer; text-decoration: none; }}
+    .nav-btn:hover, .nav-link:hover, .nav-btn.active {{ background: #1e293b; color: #fff; }}
+    .nav-btn.active {{ border-left: 3px solid #3b82f6; background: #1e293b; }}
+    .main {{ margin-left: 240px; flex: 1; padding: 24px 28px; max-width: 1280px; }}
+    .topbar {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }}
+    .topbar h1 {{ margin: 0; font-size: 1.45rem; }}
+    .pill {{ background: #dcfce7; color: #166534; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }}
+    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 20px; }}
+    .kpi {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }}
+    .kpi .val {{ font-size: 1.55rem; font-weight: 800; color: #2563eb; }}
+    .kpi .lbl {{ font-size: 0.8rem; color: #64748b; margin-top: 4px; }}
+    .section {{ display: none; }}
+    .section.active {{ display: block; }}
+    .card {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }}
+    .card h3 {{ margin: 0 0 12px; font-size: 1.05rem; }}
+    .btn {{ display: inline-block; margin: 8px 8px 0 0; padding: 8px 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.85rem; border: none; cursor: pointer; }}
     .btn:hover {{ background: #1d4ed8; }}
-    .pred-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 12px; }}
-    .pred-box {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }}
-    .pred-box h4 {{ margin: 0 0 8px 0; color: #0f172a; }}
-    .pred-box label {{ display: block; font-size: 0.8rem; color: #475569; margin-top: 6px; }}
-    .pred-box input, .pred-box select {{ width: 100%; box-sizing: border-box; padding: 6px 8px; margin-top: 2px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.85rem; }}
-    .pred-out {{ margin-top: 10px; padding: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.8rem; font-family: monospace; white-space: pre-wrap; min-height: 44px; color: #0f172a; }}
-    .chart-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin-top: 12px; }}
-    .chart-card {{ border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #fff; }}
-    .chart-card img {{ width: 100%; height: 320px; object-fit: contain; display: block; }}
+    .pred-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }}
+    .pred-box {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }}
+    .pred-box h4 {{ margin: 0 0 8px; font-size: 0.95rem; color: #0f172a; }}
+    .pred-box label {{ display: block; font-size: 0.78rem; color: #475569; margin-top: 6px; }}
+    .pred-box input, .pred-box select {{ width: 100%; padding: 7px 9px; margin-top: 3px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; background: #fff; }}
+    .pred-out {{ margin-top: 10px; padding: 9px; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.78rem; font-family: ui-monospace, monospace; white-space: pre-wrap; min-height: 46px; color: #0f172a; }}
+    .chart-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 16px; }}
+    .chart-card {{ border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; background: #fff; }}
+    .chart-card img {{ width: 100%; height: 300px; object-fit: contain; display: block; }}
+    @media (max-width: 820px) {{ .sidebar {{ display: none; }} .main {{ margin-left: 0; }} }}
   </style>
 </head>
 <body>
-  <h1>RaftarExpress Lahore — AI Last-Mile Logistics Platform</h1>
-  <p class="sub">Day 1 &amp; Day 2: Geospatial Foundation, Routing, H3 Indexing, Address Intelligence, ETA, Demand &amp; COD Risk</p>
+  <aside class="sidebar">
+    <div class="brand">RaftarExpress AI</div>
+    <div class="brand-sub">Lahore Last-Mile Platform</div>
+    <div class="nav-label">Control Tower</div>
+    <button class="nav-btn active" onclick="showTab('overview', this)">Overview &amp; KPIs</button>
+    <button class="nav-btn" onclick="showTab('ai', this)">Live AI &amp; VRP Tools</button>
+    <button class="nav-btn" onclick="showTab('charts', this)">Analytics &amp; Charts</button>
+    <button class="nav-btn" onclick="showTab('maps', this)">Geospatial Maps</button>
+    <div class="nav-label">Role Apps</div>
+    <a class="nav-link" href="/ops">Operations Live Map</a>
+    <a class="nav-link" href="/rider">Rider App View</a>
+    <a class="nav-link" href="/track">Customer Tracking</a>
+  </aside>
 
-  <div class="grid">
-    <div class="kpi"><div class="val">{circuity}&times;</div><div class="lbl">Mean Road Circuity (200 OSM Pairs)</div></div>
-    <div class="kpi"><div class="val">{addr_eval.get('pct_within_100m', 'N/A')}%</div><div class="lbl">Address Geocoding &le; 100m (Unseen POIs)</div></div>
-    <div class="kpi"><div class="val">{eta_mae} min</div><div class="lbl">LightGBM ETA MAE (vs 13.53m Baseline)</div></div>
-    <div class="kpi"><div class="val">{wape_lgb}% WAPE</div><div class="lbl">24h H3 Demand Forecast ({wait_saved}m Wait Saved)</div></div>
-    <div class="kpi"><div class="val">-{vrp_km_red}% km</div><div class="lbl">OR-Tools VRP vs Rider Baseline</div></div>
-    <div class="kpi"><div class="val">PKR {mo_savings_m}M</div><div class="lbl">Estimated Monthly Savings (25k/day)</div></div>
-  </div>
-
-  <div class="card">
-    <h3>Dashboards, Apps &amp; Interactive Maps</h3>
-    <a class="btn" href="/ops">Operations Live Map</a>
-    <a class="btn" href="/rider">Rider App View</a>
-    <a class="btn" href="/track">Customer Tracking Page</a>
-    <a class="btn" href="/maps/order-heatmap">Order Demand Heatmap</a>
-    <a class="btn" href="/maps/hotspots">Late &amp; COD Refusal Hotspots</a>
-    <a class="btn" href="/maps/vrp-routes">OR-Tools VRP Routes</a>
-  </div>
-
-  <div class="card">
-    <h3>Live AI Predictions</h3>
-    <div class="pred-grid">
-      <div class="pred-box">
-        <h4>Address Intelligence</h4>
-        <label>Raw Lahore Address</label>
-        <input id="addr_q" value="H#42, St#7, JT nr Expo Centre, Lhr" />
-        <button class="btn" onclick="runGeocode()">Geocode Address</button>
-        <div id="addr_out" class="pred-out">Click to parse &amp; geocode...</div>
-      </div>
-
-      <div class="pred-box">
-        <h4>ETA &amp; Confidence Range</h4>
-        <label>Road Distance (km)</label>
-        <input id="eta_dist" type="number" step="0.5" value="6.5" />
-        <label>Hour (0–23)</label>
-        <input id="eta_hr" type="number" min="0" max="23" value="20" />
-        <label>Stops Before</label>
-        <input id="eta_stops" type="number" min="0" max="5" value="1" />
-        <button class="btn" onclick="runEta()">Predict ETA</button>
-        <div id="eta_out" class="pred-out">Click for P50/P90 range...</div>
-      </div>
-
-      <div class="pred-box">
-        <h4>COD Refusal Risk</h4>
-        <label>Lahore Zone</label>
-        <select id="cod_zone">
-          <option>Ichhra</option><option>Walled City</option><option>Shahdara</option>
-          <option>Gulberg III</option><option>Johar Town</option><option>DHA Phase 5</option>
-        </select>
-        <label>Order Value (PKR)</label>
-        <input id="cod_val" type="number" step="100" value="4500" />
-        <button class="btn" onclick="runCod()">Assess COD Risk</button>
-        <div id="cod_out" class="pred-out">Click for risk tier &amp; action...</div>
-      </div>
-
-      <div class="pred-box">
-        <h4>Prep-Time &amp; Dispatch</h4>
-        <label>Hour (0–23)</label>
-        <input id="prep_hr" type="number" min="0" max="23" value="20" />
-        <label>Order Value (PKR)</label>
-        <input id="prep_val" type="number" step="100" value="2500" />
-        <label>Sale Day (0 or 1)</label>
-        <input id="prep_sale" type="number" min="0" max="1" value="0" />
-        <button class="btn" onclick="runPrep()">Predict Prep &amp; Delay</button>
-        <div id="prep_out" class="pred-out">Click for dispatch delay...</div>
-      </div>
-
-      <div class="pred-box">
-        <h4>UrduLish Delivery Agent</h4>
-        <label>Customer Message</label>
-        <input id="agent_msg" value="Mera order ORD-0000001 kahan pohancha hai?" />
-        <button class="btn" onclick="runAgent()">Ask Agent</button>
-        <div id="agent_out" class="pred-out">Grounded tool reply...</div>
-      </div>
-
-      <div class="pred-box">
-        <h4>Operations Copilot</h4>
-        <label>Ops Question</label>
-        <input id="ops_q" value="Aaj DHA hub mein late deliveries kyun barh gayi?" />
-        <button class="btn" onclick="runOps()">Ask Copilot</button>
-        <div id="ops_out" class="pred-out">Real SQL-backed insight...</div>
-      </div>
-
-      <div class="pred-box">
-        <h4>Live VRP Optimizer</h4>
-        <label>Orders (10–40)</label>
-        <input id="vrp_n" type="number" min="10" max="40" value="18" />
-        <label>Riders (1–6)</label>
-        <input id="vrp_k" type="number" min="1" max="6" value="2" />
-        <button class="btn" onclick="runVrp()">Solve Live VRP</button>
-        <div id="vrp_out" class="pred-out">Click to optimize parcel order...</div>
-      </div>
+  <main class="main">
+    <div class="topbar">
+      <h1>Lahore Last-Mile Logistics Dashboard</h1>
+      <span class="pill">25,000 Orders/Day &bull; 800 Riders &bull; 7 Hubs</span>
     </div>
-  </div>
 
-  <div class="card">
-    <h3>Geospatial EDA &amp; Day 2 Model Evaluation Charts</h3>
-    <div class="chart-grid">
-      <div class="chart-card"><img src="/outputs/chart_delivery_time_by_area.png" alt="Delivery Time by Area" /></div>
-      <div class="chart-card"><img src="/outputs/chart_rider_utilisation.png" alt="Rider Utilisation" /></div>
-      <div class="chart-card"><img src="/outputs/chart_supply_vs_demand_peaks.png" alt="Supply vs Demand Peaks" /></div>
-      <div class="chart-card"><img src="/outputs/day2_eta_comparison.png" alt="Day 2 ETA Model Comparison" /></div>
-      <div class="chart-card"><img src="/outputs/day2_demand_forecast.png" alt="Day 2 24h Demand Forecast" /></div>
-      <div class="chart-card"><img src="/outputs/day2_cod_shap.png" alt="Day 2 COD Risk SHAP" /></div>
-      <div class="chart-card"><img src="/outputs/day2_prep_wait_savings.png" alt="Day 2 Prep Wait Savings" /></div>
-      <div class="chart-card"><img src="/outputs/day3_baseline_vs_ortools.png" alt="Day 3 Baseline vs OR-Tools VRP" /></div>
-      <div class="chart-card"><img src="/outputs/day3_fairness_tradeoff.png" alt="Day 3 Fairness Trade-Off" /></div>
-      <div class="chart-card"><img src="/outputs/day4_policy_comparison.png" alt="Day 4 10-Day Policy Comparison" /></div>
-      <div class="chart-card"><img src="/outputs/day4_rl_training.png" alt="Day 4 RL Repositioning" /></div>
-      <div class="chart-card"><img src="/outputs/day5_load_test.png" alt="Day 5 800-Rider Load Test" /></div>
-      <div class="chart-card"><img src="/outputs/day5_impact_savings.png" alt="Day 5 Monthly PKR Savings" /></div>
+    <div class="grid">
+      <div class="kpi"><div class="val">{circuity}&times;</div><div class="lbl">Road Circuity (333k OSM Nodes)</div></div>
+      <div class="kpi"><div class="val">{addr_eval.get('pct_within_100m', 'N/A')}%</div><div class="lbl">Geocoding &le; 100m (Unseen POIs)</div></div>
+      <div class="kpi"><div class="val">{eta_mae} min</div><div class="lbl">LightGBM ETA MAE</div></div>
+      <div class="kpi"><div class="val">-{vrp_km_red}% km</div><div class="lbl">OR-Tools VRP vs Baseline</div></div>
+      <div class="kpi"><div class="val">PKR {mo_savings_m}M</div><div class="lbl">Est. Monthly Savings</div></div>
     </div>
-  </div>
+
+    <section id="tab-overview" class="section active">
+      <div class="card">
+        <h3>Quick Launch — Role Dashboards &amp; Maps</h3>
+        <a class="btn" href="/ops">Operations Control Tower</a>
+        <a class="btn" href="/rider">Rider App View</a>
+        <a class="btn" href="/track">Customer Tracking</a>
+        <a class="btn" href="/maps/order-heatmap">H3 Order Heatmap</a>
+        <a class="btn" href="/maps/vrp-routes">OR-Tools VRP Routes</a>
+      </div>
+      <div class="card">
+        <h3>Key Business Impact &amp; Savings Summary</h3>
+        <div class="chart-grid">
+          <div class="chart-card"><img src="/outputs/day5_impact_savings.png" alt="Monthly PKR Savings" /></div>
+          <div class="chart-card"><img src="/outputs/day3_baseline_vs_ortools.png" alt="OR-Tools VRP Savings" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-ai" class="section">
+      <div class="card">
+        <h3>Live AI Models, Agents &amp; VRP Optimizer</h3>
+        <div class="pred-grid">
+          <div class="pred-box">
+            <h4>Address Intelligence</h4>
+            <label>Raw Lahore Address</label>
+            <input id="addr_q" value="H#42, St#7, JT nr Expo Centre, Lhr" />
+            <button class="btn" onclick="runGeocode()">Geocode Address</button>
+            <div id="addr_out" class="pred-out">Click to parse &amp; geocode...</div>
+          </div>
+
+          <div class="pred-box">
+            <h4>ETA &amp; Confidence Range</h4>
+            <label>Road Distance (km)</label>
+            <input id="eta_dist" type="number" step="0.5" value="6.5" />
+            <label>Hour (0–23)</label>
+            <input id="eta_hr" type="number" min="0" max="23" value="20" />
+            <label>Stops Before</label>
+            <input id="eta_stops" type="number" min="0" max="5" value="1" />
+            <button class="btn" onclick="runEta()">Predict ETA</button>
+            <div id="eta_out" class="pred-out">Click for P50/P90 range...</div>
+          </div>
+
+          <div class="pred-box">
+            <h4>COD Refusal Risk</h4>
+            <label>Lahore Zone</label>
+            <select id="cod_zone">
+              <option>Ichhra</option><option>Walled City</option><option>Shahdara</option>
+              <option>Gulberg III</option><option>Johar Town</option><option>DHA Phase 5</option>
+            </select>
+            <label>Order Value (PKR)</label>
+            <input id="cod_val" type="number" step="100" value="4500" />
+            <button class="btn" onclick="runCod()">Assess COD Risk</button>
+            <div id="cod_out" class="pred-out">Click for risk tier &amp; action...</div>
+          </div>
+
+          <div class="pred-box">
+            <h4>Prep-Time &amp; Dispatch</h4>
+            <label>Hour (0–23)</label>
+            <input id="prep_hr" type="number" min="0" max="23" value="20" />
+            <label>Order Value (PKR)</label>
+            <input id="prep_val" type="number" step="100" value="2500" />
+            <label>Sale Day (0 or 1)</label>
+            <input id="prep_sale" type="number" min="0" max="1" value="0" />
+            <button class="btn" onclick="runPrep()">Predict Prep &amp; Delay</button>
+            <div id="prep_out" class="pred-out">Click for dispatch delay...</div>
+          </div>
+
+          <div class="pred-box">
+            <h4>UrduLish Delivery Agent</h4>
+            <label>Customer Message</label>
+            <input id="agent_msg" value="Mera order ORD-0000002 kahan pohancha hai?" />
+            <button class="btn" onclick="runAgent()">Ask Agent</button>
+            <div id="agent_out" class="pred-out">Grounded tool reply...</div>
+          </div>
+
+          <div class="pred-box">
+            <h4>Operations Copilot</h4>
+            <label>Ops Question</label>
+            <input id="ops_q" value="Aaj DHA hub mein late deliveries kyun barh gayi?" />
+            <button class="btn" onclick="runOps()">Ask Copilot</button>
+            <div id="ops_out" class="pred-out">Real SQL-backed insight...</div>
+          </div>
+
+          <div class="pred-box">
+            <h4>Live VRP Optimizer</h4>
+            <label>Orders (10–40)</label>
+            <input id="vrp_n" type="number" min="10" max="40" value="18" />
+            <label>Riders (1–6)</label>
+            <input id="vrp_k" type="number" min="1" max="6" value="2" />
+            <button class="btn" onclick="runVrp()">Solve Live VRP</button>
+            <div id="vrp_out" class="pred-out">Click to optimize parcel order...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-charts" class="section">
+      <div class="card">
+        <h3>Day 1–5 Model &amp; Simulation Analytics</h3>
+        <div class="chart-grid">
+          <div class="chart-card"><img src="/outputs/chart_delivery_time_by_area.png" alt="Delivery Time by Area" /></div>
+          <div class="chart-card"><img src="/outputs/chart_rider_utilisation.png" alt="Rider Utilisation" /></div>
+          <div class="chart-card"><img src="/outputs/chart_supply_vs_demand_peaks.png" alt="Supply vs Demand Peaks" /></div>
+          <div class="chart-card"><img src="/outputs/day2_eta_comparison.png" alt="Day 2 ETA Model Comparison" /></div>
+          <div class="chart-card"><img src="/outputs/day2_demand_forecast.png" alt="Day 2 24h Demand Forecast" /></div>
+          <div class="chart-card"><img src="/outputs/day2_cod_shap.png" alt="Day 2 COD Risk SHAP" /></div>
+          <div class="chart-card"><img src="/outputs/day2_prep_wait_savings.png" alt="Day 2 Prep Wait Savings" /></div>
+          <div class="chart-card"><img src="/outputs/day3_fairness_tradeoff.png" alt="Day 3 Fairness Trade-Off" /></div>
+          <div class="chart-card"><img src="/outputs/day4_policy_comparison.png" alt="Day 4 10-Day Policy Comparison" /></div>
+          <div class="chart-card"><img src="/outputs/day4_rl_training.png" alt="Day 4 RL Repositioning" /></div>
+          <div class="chart-card"><img src="/outputs/day5_load_test.png" alt="Day 5 800-Rider Load Test" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-maps" class="section">
+      <div class="card">
+        <h3>Interactive Geospatial Maps</h3>
+        <a class="btn" href="/maps/order-heatmap">Order Demand Heatmap (H3 Res-8)</a>
+        <a class="btn" href="/maps/hotspots">Late &amp; COD Refusal Hotspots</a>
+        <a class="btn" href="/maps/vrp-routes">OR-Tools VRP Routes (Day 3)</a>
+      </div>
+    </section>
+  </main>
 
   <script>
+    function showTab(id, btn) {{
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }}
     async function runGeocode() {{
       const q = encodeURIComponent(document.getElementById('addr_q').value);
       const r = await fetch(`/api/address/geocode?q=${{q}}`);
