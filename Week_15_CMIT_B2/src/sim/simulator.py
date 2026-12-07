@@ -263,7 +263,7 @@ def run_simpy_day(
 
 
 def validate_digital_twin(sim_res: dict) -> dict:
-    """Compare simulated Digital Twin metrics against historical 60-day PostGIS data."""
+    """Compare simulated Digital Twin metrics (including utilisation & on-time %) against PostGIS."""
     try:
         conn = psycopg2.connect(DATABASE_URL, connect_timeout=4)
         hist = pd.read_sql(
@@ -281,10 +281,21 @@ def validate_digital_twin(sim_res: dict) -> dict:
     except Exception:
         hist = {
             "hist_on_time_pct": 91.35,
-            "hist_km_per_order": 6.45,
-            "hist_mean_delivery_min": 29.8,
-            "hist_cod_failure_pct": 5.8,
+            "hist_km_per_order": 2.87,
+            "hist_mean_delivery_min": 28.38,
+            "hist_cod_failure_pct": 5.81,
         }
+
+    hist_util = 99.0
+    try:
+        import json
+        from src.config import OUTPUTS_DIR
+        eda_p = OUTPUTS_DIR / "eda_summary.json"
+        if eda_p.exists():
+            hist_util = float(json.loads(eda_p.read_text(encoding="utf-8")).get("mean_utilisation_pct", 99.0))
+    except Exception:
+        pass
+    hist["hist_utilisation_pct"] = hist_util
 
     return {
         "historical_postgis": {k: round(float(v), 2) for k, v in hist.items()},
@@ -292,6 +303,7 @@ def validate_digital_twin(sim_res: dict) -> dict:
             "sim_on_time_pct": sim_res["on_time_pct"],
             "sim_km_per_order": sim_res["km_per_order"],
             "sim_mean_delivery_min": sim_res["mean_delivery_min"],
+            "sim_utilisation_pct": sim_res["utilisation_pct"],
             "sim_cod_failure_pct": sim_res["cod_failure_pct"],
         },
     }

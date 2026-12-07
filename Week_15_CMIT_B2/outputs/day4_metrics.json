@@ -4,12 +4,14 @@
       "hist_on_time_pct": 91.35,
       "hist_km_per_order": 2.87,
       "hist_mean_delivery_min": 28.38,
-      "hist_cod_failure_pct": 5.81
+      "hist_cod_failure_pct": 5.81,
+      "hist_utilisation_pct": 99.0
     },
     "digital_twin_sim": {
       "sim_on_time_pct": 99.31,
       "sim_km_per_order": 3.883,
       "sim_mean_delivery_min": 24.75,
+      "sim_utilisation_pct": 84.79,
       "sim_cod_failure_pct": 5.66
     }
   },
@@ -82,7 +84,21 @@
         "cod_confirmed": false,
         "rescheduled_slot": null
       },
-      "reply": "Order ORD-0000001 (Johar Town) ka status 'Delivered' hai. Estimated delivery window 10\u201325 min hai."
+      "reply": "Order ORD-0000001 (Johar Town) deliver ho chuka hai (Delivered)."
+    },
+    {
+      "tool_used": "explain_delay",
+      "tool_output": {
+        "found": true,
+        "order_id": "ORD-0000002",
+        "zone": "Model Town",
+        "status": "Delivered",
+        "eta_range": "5\u201315 min",
+        "delay_reasons": [
+          "normal peak-hour dispatch queue in Model Town"
+        ]
+      },
+      "reply": "Order ORD-0000002 (Model Town) mein delay ki waja: normal peak-hour dispatch queue in Model Town. Current status: Delivered."
     },
     {
       "tool_used": "confirm_cod",
@@ -118,21 +134,24 @@
     "hub_matched": "HUB-02",
     "data": {
       "source": "postgresql_postgis",
+      "sim_day": 60,
       "overall": {
-        "total_orders": 1718813,
-        "mean_delivery_min": 28.38,
-        "late_pct": 8.65,
-        "cod_refusal_pct": 5.81
+        "total_orders": 28029,
+        "mean_delivery_min": 27.03,
+        "late_pct": 6.34,
+        "cod_refusal_pct": 5.53,
+        "is_rain_day": false,
+        "is_sale_day": false
       },
       "hub_stats": {
         "hub_id": "HUB-02",
-        "orders": 309712,
-        "mean_delivery_min": 27.37,
-        "late_pct": 6.06,
-        "cod_refusal_pct": 3.8,
-        "mean_road_km": 3.07
+        "orders": 4888,
+        "mean_delivery_min": 26.17,
+        "late_pct": 4.15,
+        "cod_refusal_pct": 3.93,
+        "mean_road_km": 3.11
       }
     },
-    "answer": "HUB-02 mein 309,712 orders par mean delivery time 27.37 min aur late rate 6.06% hai (Lahore average 8.65%). Mean road distance 3.07 km aur COD refusal 3.8% hai. Sale/peak hours mein rider utilisation >140% hone aur congestion se delays barhte hain \u2014 OR-Tools batching (62.92% fewer km) aur RL pre-positioning se backlog kam hota hai."
+    "answer": "Day 60 mein HUB-02 (4,888 orders) ka mean delivery time 26.17 min aur late rate 4.15% hai \u2014 jo Lahore average (6.34%) se KAM hai (increase nahi hua). Mean road distance 3.11 km aur COD refusal 3.93% hai."
   }
 }

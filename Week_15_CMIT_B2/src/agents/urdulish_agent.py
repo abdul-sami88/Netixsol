@@ -142,6 +142,30 @@ def tool_raise_complaint(order_id: str, reason: str) -> dict:
     return {"found": True, "ticket_id": tkt, "order_id": oid, "reason": reason, "sla_hours": 4}
 
 
+def tool_explain_delay(order_id: str) -> dict:
+    """Explain real cause of delay for an order based on zone congestion, weather, and ETA."""
+    rec = _fetch_order_from_db(order_id)
+    if not rec:
+        return {"found": False, "order_id": order_id, "error": "Order ID not found."}
+    from src.config import LAHORE_ZONES
+    cong = next((z["congestion"] for z in LAHORE_ZONES if z["zone"] == rec["zone"]), 1.25)
+    reasons = []
+    if cong >= 1.35:
+        reasons.append(f"{rec['zone']} high traffic congestion ({cong}x)")
+    if rec["eta_p90_min"] > 40:
+        reasons.append(f"high P90 ETA spread ({rec['eta_p50_min']}–{rec['eta_p90_min']} min)")
+    if not reasons:
+        reasons.append(f"normal peak-hour dispatch queue in {rec['zone']}")
+    return {
+        "found": True,
+        "order_id": rec["order_id"],
+        "zone": rec["zone"],
+        "status": rec["status"],
+        "eta_range": rec["eta_range"],
+        "delay_reasons": reasons,
+    }
+
+
 def run_urdulish_agent(user_message: str, use_llm: bool = True) -> dict:
     """Route UrduLish customer query to the exact grounded tool and return verified response."""
     oid_match = re.search(r"\b(ORD-\d+)\b", user_message, flags=re.IGNORECASE)
@@ -156,7 +180,10 @@ def run_urdulish_agent(user_message: str, use_llm: bool = True) -> dict:
         }
 
     # Deterministic intent routing to grounded tools
-    if any(k in low for k in ["reschedule", "kal", "baad", "slot", "shift", "change time"]):
+    if any(k in low for k in ["kyun", "why", "reason", "waja", "delay"]):
+        tool_name = "explain_delay"
+        tool_out = tool_explain_delay(order_id)
+    elif any(k in low for k in ["reschedule", "kal", "baad", "slot", "shift", "change time"]):
         slot_m = re.search(r"(\d{1,2}\s*(?:am|pm)\s*[-–to]+\s*\d{1,2}\s*(?:am|pm)|evening|morning|tomorrow|kal\s+\w+)", low)
         slot = slot_m.group(1) if slot_m else "Tomorrow 6pm–8pm"
         tool_name = "reschedule_delivery"
@@ -194,6 +221,9 @@ def run_urdulish_agent(user_message: str, use_llm: bool = True) -> dict:
     # Deterministic grounded UrduLish reply
     if not tool_out.get("found"):
         reply = f"Maaf kijiye, Order {order_id} hamare system mein nahi mila. Please exact Order ID dubara check karein."
+    elif tool_name == "explain_delay":
+        reasons_txt = ", ".join(tool_out.get("delay_reasons", []))
+        reply = f"Order {order_id} ({tool_out['zone']}) mein delay ki waja: {reasons_txt}. Current status: {tool_out['status']}."
     elif tool_name == "get_order_status_and_eta":
         if tool_out["status"] == "Delivered":
             reply = f"Order {order_id} ({tool_out['zone']}) deliver ho chuka hai (Delivered)."

@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Optional
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -22,6 +23,7 @@ from src.models.inference_utils import (
 )
 from src.agents.urdulish_agent import run_urdulish_agent
 from src.agents.ops_copilot import ask_ops_copilot
+from src.realtime.tracker import RealtimeTracker
 
 app = FastAPI(
     title="RaftarExpress Lahore — AI Last-Mile Logistics Platform",
@@ -34,6 +36,16 @@ if OUTPUTS_DIR.exists():
 
 _geocoder: Optional[LahoreGeocoder] = None
 _routing_engine = None
+_tracker = RealtimeTracker()
+_REQUEST_COUNT = 0
+_START_TS = time.time()
+
+
+@app.middleware("http")
+async def _count_requests(request, call_next):
+    global _REQUEST_COUNT
+    _REQUEST_COUNT += 1
+    return await call_next(request)
 
 
 def _get_geocoder() -> LahoreGeocoder:
@@ -64,12 +76,14 @@ def dashboard() -> str:
     addr_eval = json.loads((OUTPUTS_DIR / "address_eval_summary.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "address_eval_summary.json").exists() else {}
     day2 = json.loads((OUTPUTS_DIR / "day2_metrics.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "day2_metrics.json").exists() else {}
     day3 = json.loads((OUTPUTS_DIR / "day3_metrics.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "day3_metrics.json").exists() else {}
+    day5 = json.loads((OUTPUTS_DIR / "day5_impact.json").read_text(encoding="utf-8")) if (OUTPUTS_DIR / "day5_impact.json").exists() else {}
     comp_path = OUTPUTS_DIR / "straight_vs_road_comparison.csv"
     circuity = round(float(pd.read_csv(comp_path)["circuity_factor"].mean()), 3) if comp_path.exists() else 0.0
     eta_mae = day2.get("eta", {}).get("model_comparison", {}).get("lightgbm", {}).get("mae_min", "N/A")
     wape_lgb = day2.get("demand_forecast", {}).get("overall", {}).get("lightgbm_wape_pct", "N/A")
     wait_saved = day2.get("prep_time", {}).get("wait_saved_per_order_min", "N/A")
     vrp_km_red = day3.get("km_reduction_vs_rider_pct", "N/A")
+    mo_savings_m = round(day5.get("monthly_savings_pkr", {}).get("total_monthly_savings_pkr", 0) / 1e6, 2)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,13 +122,17 @@ def dashboard() -> str:
     <div class="kpi"><div class="val">{eta_mae} min</div><div class="lbl">LightGBM ETA MAE (vs 13.53m Baseline)</div></div>
     <div class="kpi"><div class="val">{wape_lgb}% WAPE</div><div class="lbl">24h H3 Demand Forecast ({wait_saved}m Wait Saved)</div></div>
     <div class="kpi"><div class="val">-{vrp_km_red}% km</div><div class="lbl">OR-Tools VRP vs Rider Baseline</div></div>
+    <div class="kpi"><div class="val">PKR {mo_savings_m}M</div><div class="lbl">Estimated Monthly Savings (25k/day)</div></div>
   </div>
 
   <div class="card">
-    <h3>Interactive Geospatial Maps</h3>
-    <a class="btn" href="/maps/order-heatmap">Order Demand Heatmap (H3 Res-8)</a>
+    <h3>Dashboards, Apps &amp; Interactive Maps</h3>
+    <a class="btn" href="/ops">Operations Live Map</a>
+    <a class="btn" href="/rider">Rider App View</a>
+    <a class="btn" href="/track">Customer Tracking Page</a>
+    <a class="btn" href="/maps/order-heatmap">Order Demand Heatmap</a>
     <a class="btn" href="/maps/hotspots">Late &amp; COD Refusal Hotspots</a>
-    <a class="btn" href="/maps/vrp-routes">OR-Tools VRP Routes (Day 3)</a>
+    <a class="btn" href="/maps/vrp-routes">OR-Tools VRP Routes</a>
   </div>
 
   <div class="card">
@@ -207,6 +225,8 @@ def dashboard() -> str:
       <div class="chart-card"><img src="/outputs/day3_fairness_tradeoff.png" alt="Day 3 Fairness Trade-Off" /></div>
       <div class="chart-card"><img src="/outputs/day4_policy_comparison.png" alt="Day 4 10-Day Policy Comparison" /></div>
       <div class="chart-card"><img src="/outputs/day4_rl_training.png" alt="Day 4 RL Repositioning" /></div>
+      <div class="chart-card"><img src="/outputs/day5_load_test.png" alt="Day 5 800-Rider Load Test" /></div>
+      <div class="chart-card"><img src="/outputs/day5_impact_savings.png" alt="Day 5 Monthly PKR Savings" /></div>
     </div>
   </div>
 
@@ -566,6 +586,102 @@ def api_vrp_solve(
         "n_riders": n_riders,
         "baseline_km": base_km,
         "optimized_km": opt_km,
-        "km_saved_pct": round((base_km - opt_km) / max(base_km, 0.1) * 100.0, 2),
+    "km_saved_pct": round((base_km - opt_km) / max(base_km, 0.1) * 100.0, 2),
         "route_stop_counts": [len(r) for r in routes],
     }
+
+
+@app.get("/metrics")
+def monitoring_metrics() -> dict:
+    return {
+        "uptime_s": round(time.time() - _START_TS, 1),
+        "total_http_requests": _REQUEST_COUNT,
+        "tracker_backend": _tracker.backend_name,
+        "active_tracked_riders": len(_tracker.get_all_riders(limit=800)),
+    }
+
+
+@app.post("/api/realtime/ping")
+def api_realtime_ping(
+    rider_id: str = Query("RDR-0001"),
+    lat: float = Query(31.5110),
+    lon: float = Query(74.3440),
+    order_id: str = Query("ORD-0000001"),
+) -> dict:
+    return _tracker.ingest_ping(rider_id=rider_id, lat=lat, lon=lon, order_id=order_id)
+
+
+@app.get("/api/realtime/order/{order_id}")
+def api_realtime_order(order_id: str) -> dict:
+    st = _tracker.get_order_state(order_id)
+    if not st:
+        st = _tracker.ingest_ping("RDR-0001", 31.5095, 74.3420, order_id=order_id)
+    return st
+
+
+@app.websocket("/ws/tracking/{order_id}")
+async def ws_tracking(websocket: WebSocket, order_id: str):
+    await websocket.accept()
+    try:
+        st = _tracker.get_order_state(order_id) or _tracker.ingest_ping("RDR-0001", 31.5095, 74.3420, order_id=order_id)
+        await websocket.send_json(st)
+        while True:
+            _ = await websocket.receive_text()
+            st = _tracker.ingest_ping("RDR-0001", 31.5100, 74.3432, order_id=order_id, elapsed_min=14.0)
+            await websocket.send_json(st)
+    except WebSocketDisconnect:
+        pass
+
+
+@app.get("/ops", response_class=HTMLResponse)
+def ops_live_view() -> str:
+    hubs_html = "".join(
+        f"<tr><td>{h['hub_id']}</td><td>{h['name']}</td><td>{h['area']}</td><td>{h['capacity_riders']}</td></tr>"
+        for h in HUBS
+    )
+    return f"""<!DOCTYPE html><html><head><title>RaftarExpress Ops Live Map</title>
+    <style>body{{font-family:sans-serif;max-width:1050px;margin:24px auto;padding:0 16px;}} table{{width:100%;border-collapse:collapse;margin:14px 0;}} th,td{{border:1px solid #e2e8f0;padding:8px;text-align:left;}} .btn{{padding:8px 14px;background:#2563eb;color:#fff;text-decoration:none;border-radius:6px;display:inline-block;margin-bottom:12px;}}</style>
+    </head><body>
+    <a class="btn" href="/">Back to Management Dashboard</a>
+    <h2>Operations Live Control Tower (7 Lahore Hubs, 800 Riders)</h2>
+    <table><tr><th>Hub ID</th><th>Name</th><th>Area</th><th>Rider Capacity</th></tr>{hubs_html}</table>
+    <iframe src="/maps/order-heatmap" width="100%" height="520" style="border:1px solid #cbd5e1;border-radius:8px;"></iframe>
+    </body></html>"""
+
+
+@app.get("/rider", response_class=HTMLResponse)
+def rider_app_view() -> str:
+    return """<!DOCTYPE html><html><head><title>RaftarExpress Rider App</title>
+    <style>body{font-family:sans-serif;max-width:600px;margin:24px auto;padding:0 16px;background:#f8fafc;} .card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:12px;} .badge{background:#dc2626;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;} .btn{padding:8px 14px;background:#2563eb;color:#fff;text-decoration:none;border-radius:6px;display:inline-block;border:none;cursor:pointer;}</style>
+    </head><body>
+    <a class="btn" href="/">Back to Dashboard</a>
+    <h2>Rider View — RDR-0001 (Gulberg Hub)</h2>
+    <div class="card"><b>Bike Load:</b> 19 / 25 kg | <b>Break:</b> 13:00–13:30 PKT (Dhuhr/Lunch)</div>
+    <div class="card"><b>Stop #1:</b> ORD-0000001 — Gulberg III <span class="badge">EXPRESS &lt;1PM</span><br>COD: PKR 2,450 (OTP Confirmed)</div>
+    <div class="card"><b>Stop #2:</b> ORD-0000004 — Liberty Market (1.4 km)<br>Geofence Status: <span id="gf">EN_ROUTE</span><br><br><button class="btn" onclick="sendPing()">Send GPS Ping</button></div>
+    <script>async function sendPing(){const r=await fetch('/api/realtime/ping?lat=31.5101&lon=74.3435',{method:'POST'});const d=await r.json();document.getElementById('gf').textContent=d.geofence.event+' ('+d.geofence.distance_to_target_m+'m)';}</script>
+    </body></html>"""
+
+
+@app.get("/track", response_class=HTMLResponse)
+def customer_tracking_view() -> str:
+    return """<!DOCTYPE html><html><head><title>Track Your RaftarExpress Parcel</title>
+    <style>body{font-family:sans-serif;max-width:640px;margin:24px auto;padding:0 16px;background:#f8fafc;} .card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:14px;} input{width:70%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;} .btn{padding:8px 14px;background:#2563eb;color:#fff;text-decoration:none;border-radius:6px;border:none;cursor:pointer;}</style>
+    </head><body>
+    <a class="btn" href="/">Back to Dashboard</a>
+    <h2>Customer Live Tracking &amp; UrduLish Support</h2>
+    <div class="card">
+      <input id="oid" value="ORD-0000002" /> <button class="btn" onclick="track()">Track Order</button>
+      <pre id="tout" style="white-space:pre-wrap;margin-top:10px;">Enter an Order ID (e.g. ORD-0000002)...</pre>
+    </div>
+    <script>
+      async function track(){
+        const id=document.getElementById('oid').value;
+        const r=await fetch('/api/agent/chat?message=Status%20and%20ETA%20for%20'+encodeURIComponent(id));
+        const d=await r.json();
+        const rt=await fetch('/api/realtime/order/'+encodeURIComponent(id));
+        const rtd=await rt.json();
+        document.getElementById('tout').textContent=d.reply+'\\nLive Geofence: '+rtd.geofence.event+' ('+rtd.geofence.distance_to_target_m+'m)';
+      }
+    </script>
+    </body></html>"""

@@ -63,9 +63,10 @@ def main() -> None:
     rl_res = train_and_evaluate_rl(total_timesteps=20_000)
     print(json.dumps(rl_res, indent=2))
 
-    print("\n=== [4/5] Testing Grounded UrduLish Delivery Agent (5 Tools) ===")
+    print("\n=== [4/5] Testing Grounded UrduLish Delivery Agent (6 Tools) ===")
     agent_demos = [
         run_urdulish_agent("Mera order ORD-0000001 kahan pohancha hai? ETA kya hai?", use_llm=True),
+        run_urdulish_agent("ORD-0000002 delay kyun hai?", use_llm=True),
         run_urdulish_agent("ORD-0000002 ka COD confirm kar dein", use_llm=True),
         run_urdulish_agent("ORD-0000001 ko kal evening reschedule kar dein", use_llm=True),
         run_urdulish_agent("ORD-9999999 ka status batayein", use_llm=True),  # Must NOT invent ETA!
@@ -75,8 +76,10 @@ def main() -> None:
 
     print("\n=== [5/5] Testing Operations Copilot & Daily Summary ===")
     copilot_res = ask_ops_copilot("Aaj DHA hub mein late deliveries kyun barh gayi?", use_llm=True)
+    copilot_cancel = ask_ops_copilot("Kal kitne orders cancel hue?", use_llm=False)
     summary_path = generate_daily_ops_summary()
     print(f"Copilot Answer: {copilot_res['answer']}")
+    print(f"Copilot Cancel Answer: {copilot_cancel['answer']}")
     print(f"Saved daily summary to: {summary_path}")
 
     metrics = {
@@ -94,8 +97,8 @@ def main() -> None:
     report_md = f"""# RaftarExpress Lahore — Day 4: Digital Twin, RL Dispatch & AI Agents Report
 
 ## 1. SimPy Digital Twin Validation
-- **Historical PostGIS:** On-Time `{twin_val['historical_postgis'].get('hist_on_time_pct')}%`, Mean Delivery `{twin_val['historical_postgis'].get('hist_mean_delivery_min')} min`, COD Failure `{twin_val['historical_postgis'].get('hist_cod_failure_pct')}%`
-- **Digital Twin Sim:** On-Time `{twin_val['digital_twin_sim']['sim_on_time_pct']}%`, Mean Delivery `{twin_val['digital_twin_sim']['sim_mean_delivery_min']} min`, COD Failure `{twin_val['digital_twin_sim']['sim_cod_failure_pct']}%`
+- **Historical PostGIS:** On-Time `{twin_val['historical_postgis'].get('hist_on_time_pct')}%`, Mean Delivery `{twin_val['historical_postgis'].get('hist_mean_delivery_min')} min`, Utilisation `{twin_val['historical_postgis'].get('hist_utilisation_pct')}%`, COD Failure `{twin_val['historical_postgis'].get('hist_cod_failure_pct')}%`
+- **Digital Twin Sim:** On-Time `{twin_val['digital_twin_sim']['sim_on_time_pct']}%`, Mean Delivery `{twin_val['digital_twin_sim']['sim_mean_delivery_min']} min`, Utilisation `{twin_val['digital_twin_sim']['sim_utilisation_pct']}%`, COD Failure `{twin_val['digital_twin_sim']['sim_cod_failure_pct']}%`
 
 ## 2. 10-Day Dispatch Policy Comparison
 | Policy | On-Time % | Mean Delivery (min) | km / Order | Utilisation % | Cost / Order (PKR) |
@@ -103,6 +106,8 @@ def main() -> None:
 | Greedy | {s10['greedy']['on_time_pct']}% | {s10['greedy']['mean_delivery_min']} | {s10['greedy']['km_per_order']} | {s10['greedy']['utilisation_pct']}% | {s10['greedy']['cost_per_order_pkr']} |
 | Hungarian Batch | {s10['hungarian']['on_time_pct']}% | {s10['hungarian']['mean_delivery_min']} | {s10['hungarian']['km_per_order']} | {s10['hungarian']['utilisation_pct']}% | {s10['hungarian']['cost_per_order_pkr']} |
 | OR-Tools Rolling | {s10['ortools']['on_time_pct']}% | {s10['ortools']['mean_delivery_min']} | {s10['ortools']['km_per_order']} | {s10['ortools']['utilisation_pct']}% | {s10['ortools']['cost_per_order_pkr']} |
+
+- **Why OR-Tools Rolling Batching Trails Greedy/Hungarian on On-Time %:** Holding orders for a 4-min batch window and dispatching multi-stop routes together adds queuing/sequencing delay for later stops when the fleet is not saturated (`68.1%` vs `83.5%` utilisation). Multi-stop OR-Tools excels during peak saturation or dense hub waves (Day 3), whereas 4-min Hungarian matching is best for off-peak single-order speed.
 
 ![Day 4 Policy Comparison](day4_policy_comparison.png)
 

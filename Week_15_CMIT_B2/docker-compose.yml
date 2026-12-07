@@ -9,7 +9,33 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-raftar_secret}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
-    volumes:
+      redis:
+    image: redis:7-alpine
+    container_name: raftar_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    container_name: raftar_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      OSRM_URL: http://osrm:5000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-raftar}:${POSTGRES_PASSWORD:-raftar_secret}@postgres:5432/${POSTGRES_DB:-raftar_logistics}
+    depends_on:
+      - redis
+      - postgres
+
+volumes:
       - pgdata:/var/lib/postgresql/data
       - ./src/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
     healthcheck:
@@ -24,7 +50,33 @@ services:
     restart: unless-stopped
     ports:
       - "5000:5000"
-    volumes:
+      redis:
+    image: redis:7-alpine
+    container_name: raftar_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    container_name: raftar_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      OSRM_URL: http://osrm:5000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-raftar}:${POSTGRES_PASSWORD:-raftar_secret}@postgres:5432/${POSTGRES_DB:-raftar_logistics}
+    depends_on:
+      - redis
+      - postgres
+
+volumes:
       - ./data/osrm:/data
     command: osrm-routed --algorithm mld --max-table-size 1000 /data/lahore-latest.osrm
     healthcheck:
@@ -32,6 +84,32 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: raftar_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    container_name: raftar_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      OSRM_URL: http://osrm:5000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-raftar}:${POSTGRES_PASSWORD:-raftar_secret}@postgres:5432/${POSTGRES_DB:-raftar_logistics}
+    depends_on:
+      - redis
+      - postgres
 
 volumes:
   pgdata:

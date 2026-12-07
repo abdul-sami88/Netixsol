@@ -1,8 +1,8 @@
 # RaftarExpress Lahore — Day 4: Digital Twin, RL Dispatch & AI Agents Report
 
 ## 1. SimPy Digital Twin Validation
-- **Historical PostGIS:** On-Time `91.35%`, Mean Delivery `28.38 min`, COD Failure `5.81%`
-- **Digital Twin Sim:** On-Time `99.31%`, Mean Delivery `24.75 min`, COD Failure `5.66%`
+- **Historical PostGIS:** On-Time `91.35%`, Mean Delivery `28.38 min`, Utilisation `99.0%`, COD Failure `5.81%`
+- **Digital Twin Sim:** On-Time `99.31%`, Mean Delivery `24.75 min`, Utilisation `84.79%`, COD Failure `5.66%`
 
 ## 2. 10-Day Dispatch Policy Comparison
 | Policy | On-Time % | Mean Delivery (min) | km / Order | Utilisation % | Cost / Order (PKR) |
@@ -10,6 +10,8 @@
 | Greedy | 97.48% | 26.75 | 3.856 | 82.65% | 99.54 |
 | Hungarian Batch | 97.64% | 26.73 | 3.9 | 83.47% | 100.15 |
 | OR-Tools Rolling | 94.02% | 28.0 | 3.95 | 68.07% | 100.86 |
+
+- **Why OR-Tools Rolling Batching Trails Greedy/Hungarian on On-Time %:** Holding orders for a 4-min batch window and dispatching multi-stop routes together adds queuing/sequencing delay for later stops when the fleet is not saturated (`68.1%` vs `83.5%` utilisation). Multi-stop OR-Tools excels during peak saturation or dense hub waves (Day 3), whereas 4-min Hungarian matching is best for off-peak single-order speed.
 
 ![Day 4 Policy Comparison](day4_policy_comparison.png)
 
@@ -27,5 +29,5 @@
 
 ## 4. Grounded UrduLish Delivery Agent & Operations Copilot
 - **Strict Grounding:** Tested with unknown `ORD-9999999` — refused to invent ETA/status.
-- **Copilot SQL Answer (`HUB-02` DHA):** HUB-02 mein 309,712 orders par mean delivery time 27.37 min aur late rate 6.06% hai (Lahore average 8.65%). Mean road distance 3.07 km aur COD refusal 3.8% hai. Sale/peak hours mein rider utilisation >140% hone aur congestion se delays barhte hain — OR-Tools batching (62.92% fewer km) aur RL pre-positioning se backlog kam hota hai.
+- **Copilot SQL Answer (`HUB-02` DHA):** Day 60 mein HUB-02 (4,888 orders) ka mean delivery time 26.17 min aur late rate 4.15% hai — jo Lahore average (6.34%) se KAM hai (increase nahi hua). Mean road distance 3.11 km aur COD refusal 3.93% hai.
 - **Automatic Daily Summary:** Generated at [day4_daily_ops_summary.md](day4_daily_ops_summary.md).

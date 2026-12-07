@@ -1,0 +1,14 @@
+{
+  "backend": "in_memory_dict",
+  "riders_simulated": 800,
+  "ping_interval_s": 10,
+  "required_steady_state_pings_per_sec": 80.0,
+  "total_pings_tested": 8000,
+  "total_elapsed_s": 0.239,
+  "achieved_throughput_pings_per_sec": 33533.9,
+  "capacity_headroom_x": 419.2,
+  "p50_latency_ms": 0.0177,
+  "p95_latency_ms": 0.0476,
+  "p99_latency_ms": 0.0617,
+  "geofence_arrivals_detected": 43
+}

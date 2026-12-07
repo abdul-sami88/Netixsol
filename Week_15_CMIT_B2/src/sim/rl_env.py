@@ -109,10 +109,26 @@ class LahoreRepositionEnv(gym.Env):
 
 
 def train_and_evaluate_rl(total_timesteps: int = 20_000) -> dict:
-    """Train PPO repositioning agent and compare against Static & Heuristic baselines."""
+    """Train PPO repositioning agent, track learning curve, and compare against baselines."""
+    from stable_baselines3.common.callbacks import BaseCallback
+
+    class _CurveCB(BaseCallback):
+        def __init__(self):
+            super().__init__()
+            self.ep_rewards = []
+            self._cur = 0.0
+
+        def _on_step(self) -> bool:
+            self._cur += float(self.locals["rewards"][0])
+            if bool(self.locals["dones"][0]):
+                self.ep_rewards.append(self._cur)
+                self._cur = 0.0
+            return True
+
     env = LahoreRepositionEnv(seed=42)
+    cb = _CurveCB()
     model = PPO("MlpPolicy", env, learning_rate=3e-4, n_steps=512, batch_size=64, verbose=0, seed=42)
-    model.learn(total_timesteps=total_timesteps)
+    model.learn(total_timesteps=total_timesteps, callback=cb)
     model.save(str(ROOT_DIR / "models" / "ppo_reposition.zip"))
 
     def _eval_policy(mode: str, n_episodes: int = 15) -> dict:
@@ -156,14 +172,23 @@ def train_and_evaluate_rl(total_timesteps: int = 20_000) -> dict:
     rewards = [res_static["mean_episode_reward"], res_heur["mean_episode_reward"], res_ppo["mean_episode_reward"]]
     lates = [res_static["mean_late_backlog"], res_heur["mean_late_backlog"], res_ppo["mean_late_backlog"]]
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.2))
     axes[0].bar(labels, rewards, color=["#94a3b8", "#3b82f6", "#16a34a"])
-    axes[0].set_title("RL Repositioning: Mean Episode Reward (higher is better)")
+    axes[0].set_title("RL Repositioning: Mean Episode Reward")
     axes[0].set_ylabel("Episode Reward")
 
     axes[1].bar(labels, lates, color=["#94a3b8", "#3b82f6", "#16a34a"])
-    axes[1].set_title("Mean Late Backlog Units / Day (lower is better)")
+    axes[1].set_title("Mean Late Backlog Units / Day")
     axes[1].set_ylabel("Late Backlog")
+
+    if cb.ep_rewards:
+        s = np.array(cb.ep_rewards, dtype=float)
+        win = max(1, min(20, len(s) // 5))
+        smooth = np.convolve(s, np.ones(win) / win, mode="valid")
+        axes[2].plot(smooth, color="#16a34a", linewidth=2.0)
+        axes[2].set_title("PPO Training Reward Curve (Smoothed)")
+        axes[2].set_xlabel("Episode")
+        axes[2].set_ylabel("Episode Reward")
     plt.tight_layout()
     plt.savefig(OUTPUTS_DIR / "day4_rl_training.png", dpi=150)
     plt.close(fig)

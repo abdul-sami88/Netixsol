@@ -1,0 +1,38 @@
+{
+  "comparison": {
+    "km_per_order": {
+      "current": 3.85,
+      "ai_platform": 2.62
+    },
+    "eta_mae_min": {
+      "current": 13.527,
+      "ai_platform": 6.176
+    },
+    "eta_within_5min_pct": {
+      "current": 8.28,
+      "ai_platform": 48.38
+    },
+    "on_time_pct": {
+      "current": 91.35,
+      "ai_platform": 97.64
+    },
+    "rider_curb_wait_min": {
+      "current": 11.39,
+      "ai_platform": 1.57
+    },
+    "riders_needed_at_25k_day": {
+      "current": 800,
+      "ai_platform": 670
+    }
+  },
+  "monthly_savings_pkr": {
+    "monthly_orders": 750000,
+    "fuel_and_routing_savings_pkr": 12915000,
+    "failed_cod_savings_pkr": 920700,
+    "fleet_capacity_savings_pkr": 6444375,
+    "total_monthly_savings_pkr": 20280075,
+    "total_annual_savings_pkr": 243360900,
+    "avoided_failed_cod_orders_month": 5115,
+    "rider_hours_saved_month": 122750.0
+  }
+}
