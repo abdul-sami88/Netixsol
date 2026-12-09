@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shoppulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shoppulse_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-shoppulse}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/init_rls.sql:/docker-entrypoint-initdb.d/init_rls.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shoppulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://shoppulse:shoppulse_dev_pass@db:5432/shoppulse
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
